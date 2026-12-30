@@ -64,7 +64,7 @@ internal host name. Its 27 planted violations are spread from the first page to 
 
 - 3 of the 5 debatable passages were shown, all "to verify". Every block has a verdict and every quote is real.
 - The independent review alone took 91 seconds and wrote 14,080 tokens. Our earlier limit was 16,000 for one answer, so a
-  slightly longer document would have failed. The limit is now 64,000, with streaming.
+  longer document could have failed. The limit is now 64,000, with streaming.
 - One run, on passages that the checker had already found in the separate documents. It measures the effect of length, not
   new kinds of violations.
 
