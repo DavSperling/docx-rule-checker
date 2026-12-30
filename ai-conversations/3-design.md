@@ -2709,9 +2709,9 @@ Tab Context:
 
 ## Assistant · 11:51
 
-Le choix d'exemple fonctionne en local (10 pages : 115 blocs, 3 règles chargées). Je relance les tests puis je déploie.
+The sample choice works locally (10 pages: 115 blocks, 3 rules loaded). I run the tests again, then I deploy.
 
-<details><summary><b>Action</b> · 11:51 · Bash · Lancer les tests, déployer en production et vérifier que les nouveaux fichiers sont servis</summary>
+<details><summary><b>Action</b> · 11:51 · Bash · Run the tests, deploy to production and check that the new files are served</summary>
 
 ```
 npm test 2>&1 | grep -E "Tests|Test Files|FAIL" && npx --yes vercel@latest deploy --prod --yes 2>&1 | grep -E '"message"|Error|error' ; for p in / /samples/proposal.docx /samples/proposal-rules.txt; do printf "%s -> " $p; curl -s -o /dev/null -w "%{http_code}\n" [address of the online app]$p; done; curl -s [address of the online app] | grep -o 'Choose a sample document' | head -1; git status --short
@@ -2720,7 +2720,138 @@ npm test 2>&1 | grep -E "Tests|Test Files|FAIL" && npx --yes vercel@latest deplo
 Result:
 
 ```
-(no output)
+Test Files  10 passed (10)
+      Tests  72 passed (72)
+  "message": "Deployment [address of the online app] ready. Production URL: [address of the online app]",
+/ -> 200
+/samples/proposal.docx -> 200
+/samples/proposal-rules.txt -> 200
+Choose a sample document
+ M README.md
+ M app/DocumentView.tsx
+ M app/globals.css
+ M app/page.tsx
+?? public/samples/proposal-rules.txt
+?? public/samples/proposal.docx
 ```
 
 </details>
+
+## Assistant · 11:51
+
+It is online at [address of the online app]: the link is now called "Try a sample document" and opens a window with two choices.
+
+- **1 page**: the existing system description, with its 4 rules (about 15 seconds and $0.15).
+- **10 pages**: the commercial proposal of the long test (`tests/long/proposal.docx`, 115 blocks), with its 3 rules: no price or cost, no promise of a result to the client, validity period of the offer stated (about 30 seconds and $0.50, according to your measurements in `tests/long/RESULTS.md`).
+
+**Behaviour of the rules**: choosing a sample replaces the rules in the list with those of that sample, unless you wrote rules yourself. In that case they are kept and only the document is loaded. Before, the sample rules only filled an empty list; without this change, the 10-page document would have been checked with the rules of the other sample.
+
+**Checked**: locally, the window opens, the "10 pages" choice loads the document and its 3 rules, and the 72 tests pass. In production, the page and the two new files respond.
+
+**Not checked**: I did not run the check of the 10-page document (about $0.50 on your key), nor click in the window on the production site.
+
+The 10-page document in `public/samples/` is a copy of the one in `tests/long/`: if you regenerate the original, the copy does not follow. I also updated the README sentence about the samples.
+
+Nothing is committed: four modified files and two new ones in `public/samples/`. You can tell me to commit, or not yet.
+
+Do I commit these changes?
+
+## User · 11:54
+
+> Commit the changes in the working tree with a relevant message.
+
+<details><summary><b>Action</b> · 11:54 · Bash · Commit the six files of the 10-page sample</summary>
+
+```
+git status --short && git add README.md app/DocumentView.tsx app/globals.css app/page.tsx public/samples/proposal.docx public/samples/proposal-rules.txt && git commit -q -m "Add a sample chooser with a 10-page document
+
+\"Try a sample document\" now opens a dialog with two samples, each with
+its own rules: the 1-page system description and the 10-page commercial
+proposal from tests/long. Sample rules replace an empty list or the
+rules of another sample, never rules the user wrote.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" && git log --oneline | head -3 && git status --short
+```
+
+Result:
+
+```
+MM README.md
+ M app/DocumentView.tsx
+ M app/globals.css
+ M app/page.tsx
+M  tests/long/RESULTS.md
+A  tests/long/all.docx
+M  tests/long/build.ts
+A  tests/long/results/all-any.json
+M  tests/long/run.ts
+?? public/samples/proposal-rules.txt
+?? public/samples/proposal.docx
+9c1cf7f Add a sample chooser with a 10-page document
+47260bd Add the conversations with the AI tools
+affcbea DOCX rule checker: web app, Agent Skill, tests and documentation
+```
+
+</details>
+
+<details><summary><b>Action</b> · 11:55 · Bash · See what the commit really contains</summary>
+
+```
+git show --stat --format='%h %s' HEAD | tail -15 && git diff HEAD~1 HEAD -- README.md | grep '^[+-]' | cut -c1-160
+```
+
+Result:
+
+```
+0697e30 Test the checker on a document of 60 pages
+
+ tests/long/RESULTS.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+</details>
+
+<details><summary><b>Action</b> · 11:55 · Bash · Read again the history and the content of my commit</summary>
+
+```
+git log --format='%h %an %s' | head -6 && git show --stat --format='%h %s' 9c1cf7f | tail -14 && git status --short
+```
+
+Result:
+
+```
+0697e30 DavSperling Test the checker on a document of 60 pages
+9c1cf7f DavSperling Add a sample chooser with a 10-page document
+47260bd DavSperling Add the conversations with the AI tools
+affcbea DavSperling DOCX rule checker: web app, Agent Skill, tests and documentation
+9c1cf7f Add a sample chooser with a 10-page document
+
+ README.md                         |    7 +-
+ app/DocumentView.tsx              |   37 +-
+ app/globals.css                   |   12 +
+ app/page.tsx                      |   20 +-
+ public/samples/proposal-rules.txt |    3 +
+ public/samples/proposal.docx      |  Bin 0 -> 20515 bytes
+ tests/long/RESULTS.md             |   20 +-
+ tests/long/all.docx               |  Bin 0 -> 59126 bytes
+ tests/long/build.ts               |   14 +-
+ tests/long/results/all-any.json   | 7576 +++++++++++++++++++++++++++++++++++++
+ tests/long/run.ts                 |    7 +-
+ 11 files changed, 7676 insertions(+), 20 deletions(-)
+```
+
+</details>
+
+## Assistant · 11:55
+
+The changes are committed, but my commit contains more than expected.
+
+The commit `9c1cf7f` ("Add a sample chooser with a 10-page document") does contain the six files of the 10-page sample. It also contains five files of `tests/long/` (the test on a 60-page document) and a part of the README, which do not come from me. They were already in the git staging area at the time of the commit, and I had not checked it before.
+
+Since then, another commit has arrived on top: `0697e30` ("Test the checker on a document of 60 pages"). So someone else, you or another session, is working on this repository at the same time.
+
+I did not rewrite the history to separate the two, because that would touch the next commit. Nothing is lost: everything is in the history, the working tree is clean, and only the message of `9c1cf7f` does not describe all of its content.
+
+The commit is on `main`, like the previous ones, and nothing is pushed since the repository has no remote.
+
+If you want a clean history, I can split `9c1cf7f` into two commits, but it is better to do it when the other session has finished.

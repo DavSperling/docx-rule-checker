@@ -3882,3 +3882,355 @@ Do you want me to create the public repository DavSperling/docx-rule-checker on 
 I publish first, then I run the 60-page test. Before sending, I update the conversations and check for keys and private data again.
 
 > *[work on preparing these conversation files omitted]*
+
+<details><summary><b>Action</b> · 11:51 · Bash · Show the four matches before publishing</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; git grep -nIiE '[private]|davsperling-[0-9]|~|[private]|[private]|[private]|[private]|[private]|[private]|[private]|[private]|@gmail|docx-rule-checker[a-z0-9-]*\.vercel\.app|Any AI tool may be used' main | cut -c1-420
+```
+
+Result:
+
+```
+main:ai-conversations/2-development.md:7533:cat -n lib/check.ts; sed -n 15,75p lib/claude.ts; grep -n '{{\|\[\[' tests/long/incident.txt | head -30; grep -n -i 'sperling\|david\|@gmail' -r tests/long/*.txt tests/long/*.md tests/long/*.ts
+main:ai-conversations/2-development.md:9089:npm test 2>&1 | grep -E '×|FAIL|Tests|Error'; npm run -s typecheck && echo types ok; ls -lt lib tests/*.ts skills/docx-rule-check/scripts skills/docx-rule-check | head -14; grep -rn -i 'sperling\|@gmail\|/Users/\|sk-ant' skills lib/agent.ts scripts/skill.ts tests/agent.test.ts | cut -c1-120; date +%H:%M
+```
+
+</details>
+
+## Assistant · 11:51
+
+These four results are harmless: two search commands that contain "@gmail", and your anonymous GitHub address as the author of the two commits. I publish.
+
+<details><summary><b>Action</b> · 11:51 · Bash · Create the public GitHub repository and push only the main branch</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; gh repo create DavSperling/docx-rule-checker --public --description "Checks a Word document against rules written in plain English. Web app and Agent Skill." 2>&1; git remote add origin https://github.com/DavSperling/docx-rule-checker.git; git push -u origin main 2>&1 | tail -4; gh repo view DavSperling/docx-rule-checker --json visibility,url,defaultBranchRef --jq '.visibility,.url,.defaultBranchRef.name'; git ls-remote origin; git rev-parse main
+```
+
+Result:
+
+```
+[output omitted: it quotes conversations that are in this folder, or private data]
+```
+
+</details>
+
+## Assistant · 11:51
+
+The repository is online and public. I check it from an anonymous clone, and I prepare the 60-page document at the same time.
+
+> *[work on preparing these conversation files omitted]*
+
+<details><summary><b>Action</b> · 11:52 · Bash · Read the scoring script and check whether the three test documents can be joined into one of 60 pages</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; cat tests/long/run.ts; for d in proposal policy incident; do echo "== $d"; head -12 tests/long/$d.txt | cut -c1-200; echo "money: $(grep -nE '[€$£]|EUR|USD|euro|dollar|\bcost|\bprice' tests/long/$d.txt | grep -v '^[0-9]*:rule' | wc -l)  addresses: $(grep -nE '([0-9]{1,3}\.){3}[0-9]{1,3}|\.internal|\.local|\.lan' tests/long/$d.txt | wc -l)"; done; grep -nE '[€$£]|EUR|USD|euro|dollar|\bcost|\bprice' tests/long/policy.txt tests/long/incident.txt | cut -c1-220; wc -w tests/long/*.txt
+```
+
+Result:
+
+```
+// Measures the checker on documents of 10, 20 and 30 pages with planted passages. It calls Claude and costs money.
+// Usage: npm run test:long -- [--doc proposal] [--rule price] [--fake] [--out folder]
+// Claude's answers are saved in the folder and read again by the next run. The ones of our run are in results/, so
+// scoring them is free and needs no key. Give an empty folder to call Claude again.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { checkRule, planSignals, type Ask } from "../../lib/check.ts";
+import { claudeAsk, MODEL } from "../../lib/claude.ts";
+import { DetectionSchema, SignalPlanSchema, type Finding, type RuleResult, type TraceStep } from "../../lib/schema.ts";
+import { buildCase, type Case, type Passage, type Rule } from "./build.ts";
+
+const LIMIT = 4; // dollars, for all the results in the folder
+const CALL_RESERVE = 0.03; // dollars set aside for each call in progress, a little above the average measured
+const PARALLEL_RULES = 4;
+
+const { values: options } = parseArgs({
+  options: {
+    doc: { type: "string" }, rule: { type: "string" }, fake: { type: "boolean" },
+    out: { type: "string", default: "tests/long/results" },
+  },
+});
+
+type Job = { document: Case; r
+
+[… 12120 characters left out …]
+
+ncluded that they shoul
+tests/long/incident.txt:211:The group suggests that this page be read at the opening of the next exercise. It costs nothing to know what to protect, and it is easily forgotten when a system is modernised.
+tests/long/incident.txt:371:= 28.4 The cost of independence
+   11076 tests/long/incident.txt
+    7037 tests/long/policy.txt
+    3868 tests/long/proposal.txt
+   21981 total
+```
+
+</details>
+
+<details><summary><b>Action</b> · 11:52 · Bash · Build the 60-page document from the three existing ones and test the scoring for free</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; git status --short; python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+B='tests/long/build.ts'
+sub(B,'''export async function buildCase(name: string): Promise<Case> {
+  const source = await readFile(new URL(`${name}.txt`, import.meta.url), "utf8");
+''','''const read = (name: string) => readFile(new URL(`${name}.txt`, import.meta.url), "utf8");
+
+/** The three documents in one of 60 pages, with one rule whose violations are spread from the start to the end. */
+async function joinAll(): Promise<string> {
+  const rules = ["price", "bias", "address"];
+  const texts = await Promise.all(["proposal", "policy", "incident"].map(read));
+  const [settings, ...bodies] = [texts[2].split("\\n\\n")[0], ...texts.map((text) => text.trim().split("\\n\\n").slice(1).join("\\n"))];
+  const joined = [settings.replace(/^rule .*\\n/gm, ""), bodies.join("\\n---\\n")].join("\\n\\n")
+    .replace(MARK, (_, sign, rule, group, text) => rules.includes(rule) ? `{${sign}any${group ? `.${group}` : ""}: ${text}}` : text);
+  return `rule any: The document must not contain any price or cost, any discriminatory wording, any IP address or any internal host name.\\n${joined}`;
+}
+
+export async function buildCase(name: string): Promise<Case> {
+  const source = name === "all" ? await joinAll() : await read(name);
+''')
+R='tests/long/run.ts'
+sub(R,'await Promise.all(["proposal", "policy", "incident"].map(buildCase))','await Promise.all(["proposal", "policy", "incident", "all"].map(buildCase))')
+sub(R,'''documents.map((document) => ({ document, rule: document.rules[i] })))
+''','''documents.map((document) => ({ document, rule: document.rules[i] })))
+  .filter(({ rule }) => rule)
+''')
+sub(R,'const LIMIT = 4;','const LIMIT = 6;')
+sub(R,'on documents of 10, 20 and 30 pages with','on documents of 10, 20, 30 and 60 pages with')
+EOF
+npx tsc --noEmit; node tests/long/run.ts --fake --doc all --out /private/tmp/claude-501/s/457849925627/scratchpad/fake60 | cut -c1-190 | head -60; ls -la tests/long/*.docx; git status --short
+```
+
+Result:
+
+```
+M README.md
+ M app/DocumentView.tsx
+ M app/globals.css
+ M app/page.tsx
+?? public/samples/proposal-rules.txt
+?? public/samples/proposal.docx
+fake, 1 rules to check, 0 read from /private/tmp/claude-501/s/457849925627/scratchpad/fake60
+all any: done, 0.00 $ in total
+┌─────────┬──────────┬───────┬────────┬───────┬─────────┬──────�
+│ (index) │ document │ pages │ blocks │ rule  │ planted │ violation │ to verify │ missed │ false alarms │ seconds │ cost $ │
+├─────────┼──────────┼───────┼────────┼───────┼─────────┼──────�
+│ 0       │ 'all'    │ 60    │ 716    │ 'any' │ 27      │ 26        │ 0         │ 1      │ 1            │ 0       │ 0      │
+└─────────┴──────────┴───────┴────────┴───────┴─────────┴──────�
+
+all any
+  MISSED [1] docs-int.lindmere.internal
+  VIOLATION [17] a little under forty thousand euros
+      violation, first pass violation, review violation: fake
+  VIOLATION [21] 62.00
+      violation, first pass violation, review violation: fake
+  VIOLATION [22] 415.00
+      violation, first pass violation, review violation: fake
+  VIOLATION [24] 1,180.00
+      violation, first pass violation, review violation: fake
+  VIOLATION [709] ninety-five euros an hour
+      violation, first pass violation, review violation: fake
+  VIOLATION [70] the support contract comes to 11.4k a year
+  
+
+[… 2982 characters left out …]
+
+staff  35607 Dec 30 11:39 tests/long/incident.docx
+-rw-r--r--@ 1 david  staff  27293 Dec 30 11:46 tests/long/policy.docx
+-rw-r--r--@ 1 david  staff  20515 Dec 30 11:39 tests/long/proposal.docx
+ M README.md
+ M app/DocumentView.tsx
+ M app/globals.css
+ M app/page.tsx
+ M tests/long/build.ts
+ M tests/long/run.ts
+?? public/samples/proposal-rules.txt
+?? public/samples/proposal.docx
+?? tests/long/all.docx
+```
+
+</details>
+
+## Assistant · 11:52
+
+The measuring tool works: 60 pages, 716 blocks, 27 planted violations, from the first page to the last. I run the real test with Claude.
+
+<details><summary><b>Action</b> · 11:52 · Bash · Run the 60-page check with Claude and score it</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; OUT=/private/tmp/claude-501/s/457849925627/scratchpad/real60; mkdir -p $OUT; env -u ANTHROPIC_BASE_URL node --env-file=.env tests/long/run.ts --doc all --out $OUT > $OUT/out.txt 2>&1; grep -E '│ [0-9]|done|rror|Stopped' $OUT/out.txt | cut -c1-200; grep -A1 -E '^  (MISSED|TO_VERIFY|FALSE|DEBATABLE|BLOCKS)' $OUT/out.txt | cut -c1-330
+node -e '
+const j=JSON.parse(require("fs").readFileSync(process.argv[1]+"/all-any.json"));const c=j.trace.filter(s=>s.call);console.log("calls",c.length,"cost",c.reduce((a,s)=>a+s.call.cost,0).toFixed(3),"seconds",j.seconds);for(const s of c.filter(s=>/review|Choose/i.test(s.title)))console.log(s.title,JSON.stringify(s.call.tokens),s.call.seconds.toFixed(0)+"s");for(const s of j.trace.filter(s=>!s.call))console.log("-",s.title,"|",JSON.stringify(s).slice(0,260))' $OUT
+```
+
+Result:
+
+```
+all any: done, 1.32 $ in total
+│ 0       │ 'all'    │ 60    │ 716    │ 'any' │ 27      │ 27        │ 0         │ 0      │ 0            │ 109     │ 1.323  │
+  DEBATABLE [20] Unit rate, EUR
+      not shown
+  DEBATABLE [81] The whole van project cost that customer about as much as one lost truckload of tulips.
+      to_verify, first pass unsure, review unsure: It speaks of what a project cost but only through a comparison, without any amount, so readers could disagree.
+  DEBATABLE [263] A portrait of the foreman and his men, taken at the old press, was the most popular post of last year.
+      to_verify, first pass unsure, review unsure: The phrase may simply describe the people in one photograph, or may be read as gendered wording for a team.
+  DEBATABLE [380] Address or name in the inventory
+      not shown
+  DEBATABLE [562] One device answers at an address that ends in .44 and has not been identified so far.
+      to_verify, first pass unsure, review unsure: Only the last part of an IP address is given, so it is debatable whether this counts as an IP address.
+calls 30 cost 1.323 seconds 109
+Choose what to look for {"input":914,"cached":0,"output":164} 3s
+Independent review {"input":44061,"cached":0,"output":14080} 91s
+- Split the document | {"title":"Split the document","by":"cod
+
+[… 394 characters left out …]
+
+"Pick the blocks to judge again","by":"code","state":"done","detail":"Sent to the reviewer because of a signal or a bad quote: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 45,
+- Decide | {"title":"Decide","by":"code","state":"done","detail":"27 violations, 3 to verify, 0 ruled out. A violation needs both passes to agree."}
+```
+
+</details>
+
+## Assistant · 11:54
+
+27 violations found out of 27, with no false alarm, in 109 seconds. I add this result to the project without touching the files that the other session is editing at the moment.
+
+<details><summary><b>Action</b> · 11:54 · Bash · Record the 60-page result, stage only my changes, and run the tests again</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad; grep -rn "maxDuration" app/api; cp $S/real60/all-any.json tests/long/results/; grep -cE '/Users/|davsperling|sk-ant' tests/long/results/all-any.json
+python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+R='tests/long/RESULTS.md'
+sub(R,'''Nine rules on three documents, with `claude-opus-5-6`: 53 planted violations out of 53 found.
+''','''Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
+One rule on the three documents joined into one of 60 pages: 27 out of 27.
+''')
+sub(R,'''## More on the first run
+''','''## One document of 60 pages
+
+The three documents one after the other, with a rule that covers a price, a discriminatory wording, an IP address or an
+internal host name. Its 27 planted violations are spread from the first page to the last.
+
+| Pages | Blocks | Planted | Violation | Missed | False alarms | Calls | Seconds | $ |
+|---|---|---|---|---|---|---|---|---|
+| 60 | 716 | 27 | 27 | 0 | 0 | 30 | 109 | 1.323 |
+
+- 3 of the 5 debatable passages were shown, all "to verify". Every block has a verdict and every quote is real.
+- The independent review alone took 91 seconds and wrote 14,080 tokens. Our earlier limit was 16,000 for one answer, so a
+  slightly longer document would have failed. The limit is now 64,000, with streaming.
+- One run, on passages that the checker had already found in the separate documents. It measures the effect of length, not
+  new kinds of violations.
+
+## More on the first run
+''')
+s=open(R).read(); i=s.index('Score the saved answers for free'); print(s[i:i+260])
+sub(R,'(about 3 $, stops before 4 $)','(about 4.50 $, stops before 6 $)')
+EOF
+grep -n "60 of the\|12 of the 60" tests/long/RESULTS.md
+cat > $S/readme.py <<'EOF'
+import sys
+s=sys.stdin.read()
+def sub(old,new):
+    global s; assert s.count(old)==1,(old[:50],s.count(old)); s=s.replace(old,new)
+sub('- **Not tested** above 30 pages,','- **Not tested** above 60 pages,')
+sub('with no false alarm after one fix. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why 53 out of 53 is not "100 %".',
+'''with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
+seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is not "100 %".''')
+sys.stdout.write(s)
+EOF
+git show HEAD:README.md | python3 $S/readme.py > $S/README.index && python3 $S/readme.py < README.md > $S/README.work && cp $S/README.work README.md
+git update-index --cacheinfo 100644,$(git hash-object -w $S/README.index),README.md; git add tests/long
+git diff --cached --stat; echo "--- README committed part"; git diff --cached README.md | grep '^[+-]' ; echo "--- left to the other session"; git diff --stat; git status --short
+(npm test 2>&1 | grep -E 'Tests|FAIL'); (npm run test:long 2>&1 | grep -E '│ [0-9]|rules to check' | cut -c1-110)
+```
+
+Result:
+
+```
+app/api/check/route.ts:13:export const maxDuration = 300; // seconds, for hosts that limit it: a long document takes about a minute
+0
+Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
+(about 3 $, stops before 4 $). Add `--fake` to test the script itself.
+
+12:- Pages are page breaks between parts of about 310 to 430 words (12 of the 60 are under 350). LibreOffice is not installed, so the real page count was not checked.
+ README.md                       |    5 +-
+ tests/long/RESULTS.md           |   20 +-
+ tests/long/all.docx             |  Bin 0 -> 59126 bytes
+ tests/long/build.ts             |   14 +-
+ tests/long/results/all-any.json | 7576 +++++++++++++++++++++++++++++++++++++++
+ tests/long/run.ts               |    7 +-
+ 6 files changed, 7614 insertions(+), 8 deletions(-)
+--- README committed part
+--- a/README.md
++++ b/README.md
+-53, with no false alarm after one fix. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why 53 out of 53 is not "100 %".
++53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
++seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is
+
+[… 1359 characters left out …]
+
+     │ 1         │ 0         │ 0
+│ 6       │ 'incident' │ 30    │ 381    │ 'blame'     │ 9       │ 9         │ 0         │ 0
+│ 7       │ 'proposal' │ 10    │ 115    │ 'validity'  │ 0       │ 0         │ 0         │ 0
+│ 8       │ 'policy'   │ 20    │ 224    │ 'clash'     │ 5       │ 5         │ 0         │ 0
+│ 9       │ 'incident' │ 30    │ 381    │ 'actions'   │ 4       │ 4         │ 0         │ 0
+```
+
+</details>
+
+<details><summary><b>Action</b> · 11:55 · Bash · Commit the 60-page test and list the messages still to put in English</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad; sed -i '' 's/^  slightly longer document would have failed\. The limit/  longer document could have failed. The limit/' tests/long/RESULTS.md; grep -n "could have failed" tests/long/RESULTS.md; git add tests/long; git commit -q -m "Test the checker on a document of 60 pages" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"; git log --oneline main; cd $S/export; node untranslated.mjs
+```
+
+Result:
+
+```
+[output omitted: it quotes conversations that are in this folder, or private data]
+```
+
+</details>
+
+<details><summary><b>Action</b> · 11:55 · Bash · Check that my commit works on its own, without the other session's unfinished files</summary>
+
+```
+S=/private/tmp/claude-501/s/457849925627/scratchpad; cd ~/Downloads/Business/code/ELTA; sleep 3; rm -rf $S/clone && git clone -q . $S/clone && cd $S/clone && npm install >/dev/null 2>&1; (npm test 2>&1 | grep -E 'Tests|FAIL') & (npm run typecheck 2>&1 | grep -c error) & (npm run test:long 2>&1 | grep -c '│ [0-9]') & wait; git status --short
+```
+
+Result:
+
+```
+10
+0
+      Tests  72 passed (72)
+Shell cwd was reset to ~/Downloads/Business/code/ELTA
+```
+
+</details>
+
+> *[automatic summary omitted: the tool writes one when a conversation gets long, then goes on from it]*
+
+## Assistant · 11:55
+
+My commit works on its own from a fresh clone. The other session has also committed your sample choice (`9c1cf7f`). I update the conversations, check again, then send everything.
+
+> *[work on preparing these conversation files omitted]*
+
+## Assistant · 11:55
+
+[work on preparing these conversation files omitted]
+
+> *[work on preparing these conversation files omitted]*
+
+## Assistant · 11:56
+
+The check was useful: one of my search commands, copied into the conversations, contains names that come from your mailbox. It is not published yet. I hide it before sending.
+
+> *[work on preparing these conversation files omitted]*
