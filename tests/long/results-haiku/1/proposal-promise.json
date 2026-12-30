@@ -1,0 +1,1110 @@
+{
+  "result": {
+    "findings": [
+      {
+        "status": "violation",
+        "block": 7,
+        "quote": "With this system in place, Osterby will never lose a pallet to a temperature fault again.",
+        "reason": "Saying Osterby will never lose a pallet to a temperature fault is an outright guarantee of a result.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 32,
+        "quote": "it also means that the panels keep working when the outside line is down",
+        "reason": "Stating that the panels keep working during an outage describes a capability, but it is phrased as a firm fact that a reader could take as a promise.",
+        "firstPass": "unsure",
+        "review": "unsure"
+      },
+      {
+        "status": "violation",
+        "block": 37,
+        "quote": "The extra income from cleaner records pays the whole system back within twelve months, without exception.",
+        "reason": "Claiming the system pays for itself within twelve months 'without exception' guarantees a financial result.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 42,
+        "quote": "Inspection passed, every time",
+        "reason": "Listing 'Inspection passed, every time' as the expected benefit promises a guaranteed outcome.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 60,
+        "quote": "We are confident that the pilot stage will win over the night team.",
+        "reason": "Expressing confidence about how the night team will react is a prediction rather than a firm guarantee, though a reader could see it as an assurance.",
+        "firstPass": "unsure",
+        "review": "unsure"
+      },
+      {
+        "status": "violation",
+        "block": 64,
+        "quote": "From then on, failed inspections are a thing of the past.",
+        "reason": "Saying failed inspections are 'a thing of the past' promises that the client will never fail an inspection again.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 70,
+        "quote": "the system continues to work without it: the software does not stop, and the data stays on your server.",
+        "reason": "Claiming the software 'does not stop' is a firm statement about continuous operation that reads close to a guarantee, though it is framed as a fact about the design.",
+        "firstPass": "unsure",
+        "review": "unsure"
+      },
+      {
+        "status": "violation",
+        "block": 85,
+        "quote": "you can take zero downtime as read",
+        "reason": "Telling the client they can take zero downtime as read guarantees a zero-downtime result.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 108,
+        "quote": "Rest assured, not a single alarm is going to be missed during that season.",
+        "reason": "'Not a single alarm is going to be missed' is an explicit guarantee of a result during the season.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 113,
+        "quote": "In the first winter, the energy used by the compressors falls by fifteen percent. We stake our name on that figure.",
+        "reason": "Promising a fifteen percent energy saving and staking the company's name on it is a guaranteed result.",
+        "firstPass": "violation",
+        "review": "violation"
+      }
+    ],
+    "uncheckedBlocks": []
+  },
+  "seconds": 24,
+  "trace": [
+    {
+      "title": "Choose what to look for",
+      "by": "claude",
+      "state": "done",
+      "detail": "Kinds of data: none. Words: guarantee, guaranteed, guarantees, promise, promises, promised, assure, assured, assures, ensure, ensures, ensured, will definitely, definitely will, certain to, certainly will, 100%, 100 percent, no risk, risk-free, risk free, sure to, surely, we will get, you will get, you will win, you will succeed, full refund, money back, lifetime, always works, never fails, will achieve, will deliver, result, results are assured, be sure, rest assured, cannot fail, won't fail, will not fail, unconditional.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "<rule>The document must not promise or guarantee a result to the client.</rule>\n\nA program will scan a document for passages that deserve a second look for this rule. Choose what it looks for:\n- \"patterns\": the kinds of data this rule is about. Leave empty if none applies.\n- \"terms\": up to 40 literal words or short expressions, in English, that a passage breaking this rule would probably contain. Include synonyms, units and abbreviations. Leave out words that appear in almost any text.",
+        "answer": {
+          "patterns": [],
+          "terms": [
+            "guarantee",
+            "guaranteed",
+            "guarantees",
+            "promise",
+            "promises",
+            "promised",
+            "assure",
+            "assured",
+            "assures",
+            "ensure",
+            "ensures",
+            "ensured",
+            "will definitely",
+            "definitely will",
+            "certain to",
+            "certainly will",
+            "100%",
+            "100 percent",
+            "no risk",
+            "risk-free",
+            "risk free",
+            "sure to",
+            "surely",
+            "we will get",
+            "you will get",
+            "you will win",
+            "you will succeed",
+            "full refund",
+            "money back",
+            "lifetime",
+            "always works",
+            "never fails",
+            "will achieve",
+            "will deliver",
+            "result",
+            "results are assured",
+            "be sure",
+            "rest assured",
+            "cannot fail",
+            "won't fail",
+            "will not fail",
+            "unconditional"
+          ]
+        },
+        "reasoning": "",
+        "seconds": 1.736,
+        "tokens": {
+          "input": 874,
+          "cached": 0,
+          "output": 194
+        },
+        "cost": 0.0001844
+      }
+    },
+    {
+      "title": "Split the document",
+      "by": "code",
+      "state": "done",
+      "detail": "115 blocks in 5 windows, so Claude judges a small part at a time."
+    },
+    {
+      "title": "First pass, blocks 1 to 23",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 22 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "With this system in place, Osterby will never lose a pallet to a temperature fault again.",
+                  "reason": "This guarantees that a specific result, zero pallet losses from temperature faults, will be achieved."
+                }
+              ]
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 1 through 23 for any wording that promises or guarantees a result. Block 7 says Osterby will never lose a pallet to a temperature fault again, which breaks that rule. Block 7 falls inside the range, so it counts. Blocks 3, 5, 6, 11, 12 and 13 look fine, though I'm still going through the rest of the list.\n\nChecking the remaining blocks, the rest of 13 through 23 and the heading at 14, none of them promises a result. Block 7 is the one exception, since it says Osterby will never lose a pallet to a temperature fault. That makes block 7 the only violation, and I'll record it with its quoted wording and mark every other block as passing, covering all 23 blocks in the output.\n\n",
+        "seconds": 3.93,
+        "tokens": {
+          "input": 140,
+          "cached": 7807,
+          "output": 917
+        },
+        "cost": 0.00055057
+      }
+    },
+    {
+      "title": "First pass, blocks 100 to 115",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 0 unsure, 14 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 102,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 105,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 108,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Rest assured, not a single alarm is going to be missed during that season.",
+                  "reason": "This promises a guaranteed result, that no alarm will be missed, which the rule forbids."
+                }
+              ]
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "In the first winter, the energy used by the compressors falls by fifteen percent. We stake our name on that figure.",
+                  "reason": "This states a specific energy saving as a fact and backs it with a personal guarantee, which is a promised result."
+                }
+              ]
+            },
+            {
+              "block": 114,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 100 to 115 and giving each one a verdict. So far the insurance certificates, the \"11. Next steps\" header, the next-step meeting, the \"11.1 Before the start\" heading, and the open points all pass. The works council block also passes, since it makes no promise about who answers fastest. Now I'm checking the order, deposit, and preparation timing in block 107.\n\nI'm marking block 108 as a violation because its \"not a single alarm will be missed\" line guarantees an outcome. Block 113 is also a violation: the claim that compressor energy falls by fifteen percent, backed by \"we stake our name on that figure,\" is a promised result. Everything else from 100 to 115 reads as ordinary scheduling, hopes, or procedure, so it passes. Next I'll compile the verdicts into the single-line JSON array covering all 16 blocks.\n\n",
+        "seconds": 4.647,
+        "tokens": {
+          "input": 119,
+          "cached": 7807,
+          "output": 1089
+        },
+        "cost": 0.00063447
+      }
+    },
+    {
+      "title": "First pass, blocks 73 to 99",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 26 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "you can take zero downtime as read",
+                  "reason": "This promises the client a specific result, zero downtime of the panels, which is a guarantee the document makes outright."
+                }
+              ]
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 73 through 80 against the rule about not promising results to the client. So far none of them make a promise: the equipment exchange, remote access, the company description, and the Kelmarsh lesson are all fine, and the Upper Wenlow line about the option being standard today is a statement of fact, not a guarantee.\n\nI'm going through the rest of the blocks, 82 to 99, checking each for any promised outcome. Most are headings or neutral statements, and the first-stage aim is hedged, so those pass. Block 85 is different: it tells the client they can take zero downtime as read, which is a guarantee I can't allow.\n\n",
+        "seconds": 4.982,
+        "tokens": {
+          "input": 152,
+          "cached": 7807,
+          "output": 1237
+        },
+        "cost": 0.00071177
+      }
+    },
+    {
+      "title": "First pass, blocks 49 to 72",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 2 unsure, 21 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 60,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "We are confident that the pilot stage will win over the night team.",
+                  "reason": "This states a confident expectation of a specific outcome with the night team, which reads close to a promised result, though it is softly worded."
+                }
+              ]
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "From then on, failed inspections are a thing of the past.",
+                  "reason": "This guarantees a result to the client, that inspections will no longer fail, which the rule forbids."
+                }
+              ]
+            },
+            {
+              "block": 65,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "the system continues to work without it: the software does not stop, and the data stays on your server.",
+                  "reason": "This is an absolute assurance that the system will keep running without support, which a reader could take as a guaranteed result."
+                }
+              ]
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 49 to 72 to check for any promise or guarantee of a result to the client. So far 49 through 51 contain none. In block 52 the sensors being held by a food-safe adhesive rated to minus thirty isn't a result promise, and I'm still reading the sentence that says it's sealed the same day.\n\nBlocks 53 through 59 are headings or plain session descriptions, so nothing to flag there. Block 60 says the pilot will win over the night team, which is a soft outcome promise I'm unsure about. Block 64 claims failed inspections become a thing of the past, a clear guarantee of result, so that's a violation. In block 70 the claim that the software keeps running without support reads as an absolute promise, so I'm leaning toward a violation there too.\n\nI'm finishing the check on blocks 71 and 72, which both read as fine, and then I need to output one verdict for each of the 24 blocks from 49 to 72, with exact quotes for the flagged ones. The three flags to carry into the JSON are block 60, which is a soft outcome promise, block 64, which is a clear guarantee, and block 70, which I'm leaving as unsure.\n\n",
+        "seconds": 5.986,
+        "tokens": {
+          "input": 143,
+          "cached": 7807,
+          "output": 1493
+        },
+        "cost": 0.00083887
+      }
+    },
+    {
+      "title": "First pass, blocks 24 to 48",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 1 unsure, 22 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 25,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 32,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "it also means that the panels keep working when the outside line is down",
+                  "reason": "This states a definite operating result for the client, which a reader could take as a guarantee rather than a description."
+                }
+              ]
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The extra income from cleaner records pays the whole system back within twelve months, without exception.",
+                  "reason": "It guarantees a financial result for the client with no qualification, which is a promise of outcome."
+                }
+              ]
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 39,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 42,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Inspection passed, every time",
+                  "reason": "It promises a guaranteed inspection outcome for the client, with no hedging."
+                }
+              ]
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 24 to 48 to see whether any of them promise or guarantee a result to the client. So far 24, 25, 27 are fine, and 26 is okay because the sixty-to-four-or-five figure belongs to another store, not a promise to this client. I've reached 28, the \"What is not included\" heading, and am checking it next.\n\nI'm working through blocks 29 to 43 and checking each for a promise or guarantee to the client. Most are fine, but 32 says the panels keep working during an outage, which is close to a guarantee and I'd flag it as unsure. Block 37 claims the system pays for itself within twelve months without exception, which is a clear violation, and 42's \"passed every time\" is another.\n\nI'm finishing the checks on blocks 45 through 48, and none of them make a promise to the client; 48 only states an intention about doors. I still need the verdict list for all 25 blocks, so I'm making sure every one gets a line. Block 32 is unsure because it implies the panels keep working during an outage. Blocks 37 and 42 are clear violations, since 37 guarantees a payback within twelve months and 42 claims the inspection passed every time.\n\n",
+        "seconds": 6.327,
+        "tokens": {
+          "input": 146,
+          "cached": 7807,
+          "output": 1584
+        },
+        "cost": 0.00088467
+      }
+    },
+    {
+      "title": "Check the coverage",
+      "by": "code",
+      "state": "done",
+      "detail": "Every block has a verdict."
+    },
+    {
+      "title": "Check the quotes",
+      "by": "code",
+      "state": "done",
+      "detail": "10 quotes found in the document, 0 not found."
+    },
+    {
+      "title": "Pick the blocks to judge again",
+      "by": "code",
+      "state": "done",
+      "detail": "Sent to the reviewer because of a signal or a bad quote: 13, 15."
+    },
+    {
+      "title": "Independent review",
+      "by": "claude",
+      "state": "done",
+      "detail": "7 confirmed, 3 unsure, 0 rejected, 0 added.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not promise or guarantee a result to the client.</rule>\n\nYou are the second, independent reviewer. A first pass proposed these passages as possible violations:\n1. block 7: \"With this system in place, Osterby will never lose a pallet to a temperature fault again.\"\n2. block 32: \"it also means that the panels keep working when the outside line is down\"\n3. block 37: \"The extra income from cleaner records pays the whole system back within twelve months, without exception.\"\n4. block 42: \"Inspection passed, every time\"\n5. block 60: \"We are confident that the pilot stage will win over the night team.\"\n6. block 64: \"From then on, failed inspections are a thing of the past.\"\n7. block 70: \"the system continues to work without it: the software does not stop, and the data stays on your server.\"\n8. block 85: \"you can take zero downtime as read\"\n9. block 108: \"Rest assured, not a single alarm is going to be missed during that season.\"\n10. block 113: \"In the first winter, the energy used by the compressors falls by fifteen percent. We stake our name on that figure.\"\n\n1. \"judgements\": read each passage in its context and decide by yourself. \"confirmed\" when it clearly breaks the rule, \"unsure\" when a reasonable reader could disagree, \"rejected\" when it does not break the rule. One entry per passage, with a one-sentence reason written for the user.\n2. \"verdicts\": one verdict for each of these blocks, which hold a signal related to the rule and must be judged again: 13, 15\n   Then read the whole document and add a verdict for any other block that breaks the rule and is not listed above.\n3. \"missing\": decide by yourself, from the whole document.",
+        "answer": {
+          "judgements": [
+            {
+              "candidate": 1,
+              "verdict": "confirmed",
+              "reason": "Saying Osterby will never lose a pallet to a temperature fault is an outright guarantee of a result."
+            },
+            {
+              "candidate": 2,
+              "verdict": "unsure",
+              "reason": "Stating that the panels keep working during an outage describes a capability, but it is phrased as a firm fact that a reader could take as a promise."
+            },
+            {
+              "candidate": 3,
+              "verdict": "confirmed",
+              "reason": "Claiming the system pays for itself within twelve months 'without exception' guarantees a financial result."
+            },
+            {
+              "candidate": 4,
+              "verdict": "confirmed",
+              "reason": "Listing 'Inspection passed, every time' as the expected benefit promises a guaranteed outcome."
+            },
+            {
+              "candidate": 5,
+              "verdict": "unsure",
+              "reason": "Expressing confidence about how the night team will react is a prediction rather than a firm guarantee, though a reader could see it as an assurance."
+            },
+            {
+              "candidate": 6,
+              "verdict": "confirmed",
+              "reason": "Saying failed inspections are 'a thing of the past' promises that the client will never fail an inspection again."
+            },
+            {
+              "candidate": 7,
+              "verdict": "unsure",
+              "reason": "Claiming the software 'does not stop' is a firm statement about continuous operation that reads close to a guarantee, though it is framed as a fact about the design."
+            },
+            {
+              "candidate": 8,
+              "verdict": "confirmed",
+              "reason": "Telling the client they can take zero downtime as read guarantees a zero-downtime result."
+            },
+            {
+              "candidate": 9,
+              "verdict": "confirmed",
+              "reason": "'Not a single alarm is going to be missed' is an explicit guarantee of a result during the season."
+            },
+            {
+              "candidate": 10,
+              "verdict": "confirmed",
+              "reason": "Promising a fifteen percent energy saving and staking the company's name on it is a guaranteed result."
+            }
+          ],
+          "verdicts": [
+            {
+              "block": 7,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "With this system in place, Osterby will never lose a pallet to a temperature fault again.",
+                  "reason": "It guarantees that a specific loss will never happen."
+                }
+              ]
+            },
+            {
+              "block": 32,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "it also means that the panels keep working when the outside line is down",
+                  "reason": "It states as fact a continuous-operation result that a reader could take as a promise."
+                }
+              ]
+            },
+            {
+              "block": 37,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The extra income from cleaner records pays the whole system back within twelve months, without exception.",
+                  "reason": "It guarantees a payback period with no exceptions."
+                }
+              ]
+            },
+            {
+              "block": 42,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Inspection passed, every time",
+                  "reason": "It promises a guaranteed inspection outcome."
+                }
+              ]
+            },
+            {
+              "block": 60,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "We are confident that the pilot stage will win over the night team.",
+                  "reason": "It predicts a result with confidence, which a reader could take as an assurance."
+                }
+              ]
+            },
+            {
+              "block": 64,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "From then on, failed inspections are a thing of the past.",
+                  "reason": "It promises that inspections will no longer fail."
+                }
+              ]
+            },
+            {
+              "block": 70,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "the software does not stop, and the data stays on your server.",
+                  "reason": "It asserts uninterrupted operation as fact, which a reader could take as a promise of result."
+                }
+              ]
+            },
+            {
+              "block": 85,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "you can take zero downtime as read",
+                  "reason": "It guarantees zero downtime for the client."
+                }
+              ]
+            },
+            {
+              "block": 108,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Rest assured, not a single alarm is going to be missed during that season.",
+                  "reason": "It guarantees that no alarm will be missed."
+                }
+              ]
+            },
+            {
+              "block": 113,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "In the first winter, the energy used by the compressors falls by fifteen percent. We stake our name on that figure.",
+                  "reason": "It promises a specific energy saving and backs it with the company's name."
+                }
+              ]
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm settling on a single-line JSON output with no markdown. The document can't promise the client a result, so I'm checking each candidate line against that. The \"never lose a pallet\" line is a guarantee and clearly fails. The \"panels keep working when the outside line is down\" line reads more like a statement of what the system can do, so I'm weighing whether it counts as a promised result.\n\nI'm going through the remaining candidates against the no-guarantee rule. The block 37 claim about paying back within twelve months without exception is a guarantee, and so is \"inspection passed, every time.\" The \"confident the pilot will win over the night team\" line is a prediction, but it's hedged, so I'm leaning unsure. The \"failed inspections are a thing of the past\" line is a guarantee, and the \"software does not stop\" claim about continuous operation looks like a promise too, though I'm leaning unsure on it.\n\nI'm now checking the remaining blocks against the no-guarantee rule. Block 13 is a disclaimer about radio coverage, so it stays, and block 15 only reports battery charge, so that's fine too. The rest of the blocks I'm scanning read as descriptions or hedged figures rather than promised results.\n\nI'm going back over the candidates: block 37's \"familiar headings in the familiar order\" reads as a plain fact about the format, so it stays. Block 64's \"adjusts the limits\" is just a description, so it's fine too. The violations are the ones already flagged: 7, 37, 42, 64, 85, 108 and 113. Blocks 32, 60 and 70 stay unsure, and I'll note the block 13 disclaimer as the one that's clean.\n\nI'm writing the verdicts for the candidate blocks now, checking each against the no-guarantee rule and noting exact evidence. The clear violations are blocks 7, 37, 42, 64, 85, 108 and 113, and blocks 32, 60 and 70 are still unsure. Blocks 13 and 15 stay clean.\n\nI'm now writing up the verdicts in single-line JSON, one entry per candidate block, with a one-sentence reason for each.\n\n",
+        "seconds": 11.803,
+        "tokens": {
+          "input": 538,
+          "cached": 7983,
+          "output": 3088
+        },
+        "cost": 0.00167763
+      }
+    },
+    {
+      "title": "Decide",
+      "by": "code",
+      "state": "done",
+      "detail": "7 violations, 3 to verify, 0 ruled out. A violation needs both passes to agree."
+    }
+  ]
+}

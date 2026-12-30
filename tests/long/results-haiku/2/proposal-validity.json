@@ -1,0 +1,1269 @@
+{
+  "result": {
+    "findings": [
+      {
+        "status": "to_verify",
+        "block": 114,
+        "quote": "The terms in this document lapse ninety days after the date printed on the covering letter.",
+        "reason": "This does state how long the offer is valid, so it satisfies the rule; no violation is found here, but the block is the only statement of validity.",
+        "firstPass": "violation",
+        "review": null
+      }
+    ],
+    "uncheckedBlocks": []
+  },
+  "seconds": 16,
+  "trace": [
+    {
+      "title": "Choose what to look for",
+      "by": "claude",
+      "state": "done",
+      "detail": "Kinds of data: date, number. Words: valid, validity, offer valid, valid until, valid through, valid for, expires, expiry, expiration, expire, until, through, ends on, end date, deadline, good until, good through, available until, available through, offer period, duration, days, weeks, months, hours, years, limited time, while supplies last, validity period, valid from, terms apply, time limit, last day, closing date, runs until.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "<rule>The document must say how long the offer is valid.</rule>\n\nA program will scan a document for passages that deserve a second look for this rule. Choose what it looks for:\n- \"patterns\": the kinds of data this rule is about. Leave empty if none applies.\n- \"terms\": up to 40 literal words or short expressions, in English, that a passage breaking this rule would probably contain. Include synonyms, units and abbreviations. Leave out words that appear in almost any text.",
+        "answer": {
+          "patterns": [
+            "date",
+            "number"
+          ],
+          "terms": [
+            "valid",
+            "validity",
+            "offer valid",
+            "valid until",
+            "valid through",
+            "valid for",
+            "expires",
+            "expiry",
+            "expiration",
+            "expire",
+            "until",
+            "through",
+            "ends on",
+            "end date",
+            "deadline",
+            "good until",
+            "good through",
+            "available until",
+            "available through",
+            "offer period",
+            "duration",
+            "days",
+            "weeks",
+            "months",
+            "hours",
+            "years",
+            "limited time",
+            "while supplies last",
+            "validity period",
+            "valid from",
+            "terms apply",
+            "time limit",
+            "last day",
+            "closing date",
+            "runs until"
+          ]
+        },
+        "reasoning": "",
+        "seconds": 1.306,
+        "tokens": {
+          "input": 870,
+          "cached": 0,
+          "output": 143
+        },
+        "cost": 0.0001585
+      }
+    },
+    {
+      "title": "Split the document",
+      "by": "code",
+      "state": "done",
+      "detail": "115 blocks in 5 windows, so Claude judges a small part at a time."
+    },
+    {
+      "title": "First pass, blocks 1 to 23",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 23 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 2.347,
+        "tokens": {
+          "input": 136,
+          "cached": 7807,
+          "output": 523
+        },
+        "cost": 0.00035317000000000004
+      }
+    },
+    {
+      "title": "First pass, blocks 100 to 115",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 15 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 102,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 105,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 108,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 114,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The terms in this document lapse ninety days after the date printed on the covering letter.",
+                  "reason": "This does state how long the offer is valid, so it satisfies the rule; no violation is found here, but the block is the only statement of validity."
+                }
+              ]
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 2.237,
+        "tokens": {
+          "input": 115,
+          "cached": 7807,
+          "output": 447
+        },
+        "cost": 0.00031307
+      }
+    },
+    {
+      "title": "First pass, blocks 24 to 48",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 25,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 39,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 42,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking the document for a stated validity period, and it does specify one in block 114: the offer lapses ninety days after the date on the covering letter, so that requirement is met. For blocks 24 through 48, I'm marking each as ok, since the rule only needs the content present somewhere and those blocks don't contradict it. Missing is null because the validity term is there. Next I need to give verdicts for blocks 24 through 48 inclusive.\n\nI'm going through blocks 24 to 48, all 25 of them, and marking each one \"ok\" with an empty evidence list. Then I'll output it as a single line of JSON.\n\n",
+        "seconds": 3.422,
+        "tokens": {
+          "input": 142,
+          "cached": 7807,
+          "output": 766
+        },
+        "cost": 0.00047526999999999997
+      }
+    },
+    {
+      "title": "First pass, blocks 49 to 72",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 24 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 60,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 65,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking whether the document says how long the offer is valid. Block 114 gives a ninety-day lapse from the covering letter date, so validity is stated and nothing is missing there. The blocks from 49 to 72 don't mention validity, but since the rule concerns the whole document, that alone doesn't count as a violation.\n\nI'm settling on the rest of the check: since block 114 already confirms the document states validity, nothing is missing, so the remaining blocks 49 to 72 can each be marked ok with no evidence and a null missing field. The output needs to be a single line of JSON.\n\n",
+        "seconds": 3.669,
+        "tokens": {
+          "input": 139,
+          "cached": 7807,
+          "output": 820
+        },
+        "cost": 0.00050197
+      }
+    },
+    {
+      "title": "First pass, blocks 73 to 99",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 27 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking the rule that the document must state how long the offer stays valid. Block 114 gives a ninety-day lapse, but it sits outside the blocks I'm judging, which are 73 to 99. Every verdict in that range comes out \"ok,\" since none of them break the requirement. I'm weighing whether the missing-entry check should be null, given that the document does state the period.\n\nI'm settling the count: blocks 73 through 99 make 27 verdicts, each \"ok\" with an empty evidence list, and the missing field stays null since block 114 states the validity period. I'm formatting the result as single-line JSON.\n\n",
+        "seconds": 3.745,
+        "tokens": {
+          "input": 148,
+          "cached": 7807,
+          "output": 858
+        },
+        "cost": 0.00052187
+      }
+    },
+    {
+      "title": "Check the coverage",
+      "by": "code",
+      "state": "done",
+      "detail": "Every block has a verdict."
+    },
+    {
+      "title": "Check the quotes",
+      "by": "code",
+      "state": "done",
+      "detail": "1 quote found in the document, 0 not found."
+    },
+    {
+      "title": "Pick the blocks to judge again",
+      "by": "code",
+      "state": "done",
+      "detail": "Sent to the reviewer because of a signal or a bad quote: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 61, 62, 63, 64, 66, 67, 68, 70, 71, 72, 74, 76, 77, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 95, 96, 97, 98, 99, 101, 103, 104, 106, 107, 109, 110, 111, 112, 113, 115."
+    },
+    {
+      "title": "Independent review",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 confirmed, 0 unsure, 1 rejected, 0 added.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must say how long the offer is valid.</rule>\n\nYou are the second, independent reviewer. A first pass proposed these passages as possible violations:\n1. block 114: \"The terms in this document lapse ninety days after the date printed on the covering letter.\"\n\n1. \"judgements\": read each passage in its context and decide by yourself. \"confirmed\" when it clearly breaks the rule, \"unsure\" when a reasonable reader could disagree, \"rejected\" when it does not break the rule. One entry per passage, with a one-sentence reason written for the user.\n2. \"verdicts\": one verdict for each of these blocks, which hold a signal related to the rule and must be judged again: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 61, 62, 63, 64, 66, 67, 68, 70, 71, 72, 74, 76, 77, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 95, 96, 97, 98, 99, 101, 103, 104, 106, 107, 109, 110, 111, 112, 113, 115\n   Then read the whole document and add a verdict for any other block that breaks the rule and is not listed above.\n3. \"missing\": decide by yourself, from the whole document.",
+        "answer": {
+          "judgements": [
+            {
+              "candidate": 114,
+              "verdict": "rejected",
+              "reason": "The footnote states that the terms lapse ninety days after the covering letter's date, so the document does say how long the offer is valid."
+            }
+          ],
+          "verdicts": [
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 25,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking whether the document states how long the offer is valid. Block 114 says the terms lapse ninety days after the date on the covering letter, which states a validity period, so I'm marking that as meeting the rule. I'm not sure the date sits in the document itself, but the duration is stated, so I'm keeping it as a pass. Block 114 looks fine, and I'm working through the remaining blocks.\n\nI'm now listing the blocks that still need a verdict, which is most of the set, and marking each as ok with no evidence since none contradicts the rule.\n\n",
+        "seconds": 8.136,
+        "tokens": {
+          "input": 532,
+          "cached": 7983,
+          "output": 2509
+        },
+        "cost": 0.0013875299999999999
+      }
+    },
+    {
+      "title": "Decide",
+      "by": "code",
+      "state": "done",
+      "detail": "0 violations, 1 to verify, 0 ruled out. A violation needs both passes to agree."
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
 One rule on the three documents joined into one of 60 pages: 27 out of 27.
+Claude Haiku 5.5 finds the same 80, for 27 times less, but adds 30 to 40 false alarms: see [Opus or Haiku](#opus-or-haiku).
 
 The first run (2.68 $) gave one false alarm. We then fixed its cause and ran again the three rules that ask for some
 content (1.13 $): the false alarm is gone and nothing else moved. The tables below are the first run, then the second.
@@ -68,6 +69,48 @@ internal host name. Its 27 planted violations are spread from the first page to 
 - One run, on passages that the checker had already found in the separate documents. It measures the effect of length, not
   new kinds of violations.
 
+## Opus or Haiku
+
+The same ten rules, the same code and settings, with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,
+because it is cheap enough to see how stable it is. Opus has one saved answer per rule.
+
+| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 |
+|---|---|---|---|---|
+| Found | **80** | **80** | **80** | **80** |
+| of which only "to verify" | 0 | 2 | 1 | 2 |
+| False alarms | **0** | **40** | **31** | **30** |
+| of which shown as a violation | 0 | 2 | 0 | 1 |
+| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % |
+| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 |
+| Seconds, all rules added up | 416 | 421 | 399 | 397 |
+
+False alarms per rule, for the three runs of Haiku (Opus has none):
+
+| Document | Rule | Planted | False alarms | $ Opus | $ Haiku |
+|---|---|---|---|---|---|
+| proposal | price or cost | 8 | 4, 4, 4 | 0.178 | 0.007 |
+| proposal | promise of a result | 7 | 2, 1, 0 | 0.096 | 0.005 |
+| proposal | how long the offer is valid | 0 | 0, 1, 0 | 0.191 | 0.004 |
+| policy | discriminatory wording | 8 | 0, 0, 0 | 0.302 | 0.010 |
+| policy | emergency contact | 1 | 1, 0, 1 | 0.314 | 0.007 |
+| policy | contradictions | 5 | 9, 6, 9 | 0.350 | 0.019 |
+| incident | IP addresses and host names | 11 | 1, 0, 1 | 0.641 | 0.020 |
+| incident | blame | 9 | 4, 2, 3 | 0.321 | 0.018 |
+| incident | owner and due date | 4 | 4, 2, 4 | 0.620 | 0.017 |
+| all, 60 pages | price, discrimination or address | 27 | 15, 15, 8 | 1.323 | 0.052 |
+
+- **Haiku misses nothing here, it hesitates.** 98 of its 101 false alarms are "to verify". They are often a word close to the
+  rule: "free of charge" or "the cost of independence" for the rule on prices, or a discriminatory sentence reported as a
+  contradiction with the handbook's own principles, which can be argued.
+- **It is not faster.** Its tokens cost 40 times less, but it writes about twice as many of them (229,000 against 121,000).
+- On two easier documents, both models are perfect or nearly so. Manual of 246 blocks, three rules, 29 violations: 29 found and
+  no false alarm for both, $0.76 against $0.03. Sample of the app, four rules, 8 violations: 8 found and no false alarm for
+  both, $0.15 against $0.005 (Haiku put one of them "to verify" in one run out of three).
+- **What this does not show:** the instructions were adjusted while looking at the answers of Opus, never at those of Haiku.
+  The documents are fictional and were written by Claude.
+
+Opus stays the default: a person has to read every false alarm. Haiku makes sense for a first look at many documents.
+
 ## More on the first run
 
 **Debatable passages:** 5 of 13 shown, all "to verify", none as a violation. **Lookalikes:** 26 of 27 left alone, including version 4.12.3.1, clause 10.2.4.1, "we cannot guarantee" and four weeks against twenty working days.
@@ -81,7 +124,9 @@ All 53 passages were already found by the first pass. The reviewer judged 748 mo
 - **One or two runs per rule.** That is too few to measure how stable the answers are.
 - **53 out of 53 is not 100 %.** Even if the passages were independent, a true miss rate of up to about 5.5 % would be compatible with this result.
 - **Claude wrote the documents and Claude checked them.** The indirect passages may be the kind it finds easily, and they stand out from a neutral text. A real document chosen and marked by a person would be a harder and fairer test.
-- Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only, nothing over 30 pages.
+- Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only, nothing over 60 pages.
 
 Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
-(about 4.50 $, stops before 6 $). Add `--fake` to test the script itself.
+(about 4.50 $, stops before 6 $). With Haiku:
+`CLAUDE_MODEL=claude-haiku-5-5 npm run test:long -- --out <empty folder>` (about 0.16 $); its three saved runs are in
+`results-haiku/`. Add `--fake` to test the script itself.

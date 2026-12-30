@@ -138,7 +138,7 @@ for (const job of jobs) {
 spent = [...saved.values()].reduce((sum, { trace }) => sum + cost(trace), 0);
 
 const queue = jobs.filter((job) => !saved.has(job));
-console.log(`${options.fake ? "fake" : MODEL}, ${queue.length} rules to check, ${saved.size} read from ${options.out}`);
+console.log(`${queue.length} rules to check with ${options.fake ? "a fake" : MODEL}, ${saved.size} read from ${options.out}`);
 await Promise.all(Array.from({ length: PARALLEL_RULES }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
     const outcome = await check(job);

@@ -7,6 +7,7 @@ import type { Observe } from "./schema.ts";
 export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-6";
 
 // Dollars per million tokens: input, cache write, cache read, output.
+// shortcut: Haiku costs 5 times more for a prompt above 100,000 tokens, far above our 60 pages. Add it for longer files.
 const PRICES: Record<string, [number, number, number, number]> = {
   "claude-opus-5-6": [4, 5, 0.2, 20],
   "claude-sonnet-5-6": [2, 2.5, 0.1, 10],

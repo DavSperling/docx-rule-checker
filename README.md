@@ -104,6 +104,10 @@ On three fictional documents of 10, 20 and 30 pages with nine rules, the checker
 53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
 seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is not "100 %".
 
+**A cheaper model.** Claude Haiku 5.5 also found the 80 planted violations, three times out of three, for 27 times less ($0.16
+instead of $4.34 for the ten rules). But it added 30 to 40 false alarms each time, where Opus had none, almost all shown as "to
+verify". Opus is the default for that reason; set `CLAUDE_MODEL=claude-haiku-5-5` in `.env` to change.
+
 `npm run benchmark` compares this check with one simple call to Claude. It calls the API and costs money. On our
 246-block manual, with Opus, both found the 29 planted violations, and the full check cost about 4 times more. What the
 extra steps buy is a guarantee that every block was judged and every quote exists, and fewer misses with a small model
