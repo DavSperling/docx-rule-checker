@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DOCX Rule Checker — design overview</title>
+<!-- Source of design/overview.pdf. Rebuild: Chrome headless, --print-to-pdf, from this file. -->
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.7pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1a1d23; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; letter-spacing: -0.3pt; }
+  h2 { font-size: 13pt; margin: 12pt 0 5pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #5e6ad2; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  .sub { color: #5b616e; margin-bottom: 10pt; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0 4pt; }
+  .fact { border: 1pt solid #d9dce3; border-radius: 5pt; padding: 7pt 8pt; }
+  .fact b { display: block; font-size: 16pt; color: #5e6ad2; line-height: 1.1; }
+  .fact span { font-size: 8.5pt; color: #5b616e; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.2pt; }
+  tr { break-inside: avoid; }
+  th, td { text-align: left; padding: 3.5pt 6pt; border-bottom: 0.7pt solid #d9dce3; vertical-align: top; }
+  th { background: #f1f2f6; font-weight: 600; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.best td { background: #eef0fb; font-weight: 600; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 6pt 0 8pt; break-inside: avoid; }
+  .step { flex: 1; border: 1pt solid #5e6ad2; border-radius: 5pt; padding: 6pt; font-size: 8.6pt; }
+  .step b { display: block; font-size: 9.4pt; }
+  .step i { font-style: normal; color: #5e6ad2; font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.4pt; }
+  .arrow { align-self: center; padding: 0 3pt; color: #5e6ad2; font-size: 12pt; }
+  .time td:first-child { white-space: nowrap; color: #5e6ad2; font-weight: 600; width: 52pt; }
+  ul { margin: 0 0 6pt; padding-left: 14pt; }
+  li { margin-bottom: 2pt; }
+  code { font: 8.8pt ui-monospace, Menlo, monospace; background: #f1f2f6; padding: 0 2pt; border-radius: 2pt; }
+  .foot { margin-top: 12pt; font-size: 8.5pt; color: #5b616e; }
+</style>
+
+<h1>DOCX Rule Checker</h1>
+<p class="sub">Design overview · home test of 30 December 2026 · github.com/DavSperling/docx-rule-checker</p>
+
+<p>The user writes rules in plain English, uploads a Word document, and gets every passage that breaks a rule, with its
+exact quote and the reason. The rule <i>"The document must not contain any numeric description that reveals the performance
+of the system"</i> flags <i>"The maximum detection range is 50 km"</i>, and also <i>"as far as fifteen kilometres"</i>.
+The same engine runs in a <b>web app</b> and in an <b>Agent Skill</b> for Claude Code and other agents.</p>
+
+<div class="facts">
+  <div class="fact"><b>80 / 80</b><span>planted violations found, on documents of 10 to 60 pages</span></div>
+  <div class="fact"><b>3</b><span>false alarms on ten rules, all shown as "to verify"</span></div>
+  <div class="fact"><b>$1.39</b><span>for the ten rules, a third of the price of Opus alone</span></div>
+  <div class="fact"><b>8 / 8</b><span>found by Claude Code and by Codex with the Agent Skill</span></div>
+</div>
+
+<h2>1. How a rule is checked</h2>
+<p>The order of the steps and the final decision are fixed in code. Claude only judges the text.</p>
+<div class="flow">
+  <div class="step"><i>code</i><b>Read</b>The DOCX becomes numbered blocks: paragraphs, table rows, headers, footers, footnotes, text boxes, comments.</div>
+  <div class="arrow">→</div>
+  <div class="step"><i>Claude Haiku 5.5</i><b>First pass</b>Whole document as context, one window of about 2,000 tokens at a time, a verdict for every block.</div>
+  <div class="arrow">→</div>
+  <div class="step"><i>code</i><b>Control</b>Every block judged? Every quote really in the document? Blocks with a signal go to the review anyway.</div>
+  <div class="arrow">→</div>
+  <div class="step"><i>Claude Opus 5.6</i><b>Independent review</b>Judges each quote without seeing the first reasons, then reads the whole document for anything missed.</div>
+  <div class="arrow">→</div>
+  <div class="step"><i>code</i><b>Decision</b>A fixed table turns the two votes into Violation, To verify or Ruled out.</div>
+</div>
+<table>
+  <tr><th>First pass</th><th>Review</th><th>Shown as</th></tr>
+  <tr><td>violation</td><td>confirmed</td><td><b>Violation</b></td></tr>
+  <tr><td>violation or unsure</td><td>unsure</td><td><b>To verify</b></td></tr>
+  <tr><td>unsure</td><td>confirmed</td><td><b>To verify</b></td></tr>
+  <tr><td>violation or unsure</td><td>rejected</td><td>Ruled out, still visible with the reason</td></tr>
+  <tr><td>nothing</td><td>found by the reviewer</td><td><b>To verify</b></td></tr>
+</table>
+<p>A quote that is not in the document is shown as unverified, never dropped in silence. If Claude fails on a rule, the
+rule says "Not checked", never "No violation". The <b>AI activity</b> tab shows every step live: what Claude was asked, what
+it answered, the time and the cost.</p>
+
+<h2>2. Main choices</h2>
+<table>
+  <tr><th style="width:38%">Choice</th><th>Why</th></tr>
+  <tr><td>A fixed workflow, not an agent with search tools</td><td>The steps are known in advance. A search for "km" misses "fifteen kilometres" and nothing says so.</td></tr>
+  <tr><td>No RAG</td><td>Retrieval keeps the <i>best</i> passages. Here <i>all</i> of them are needed, and the document fits in the context.</td></tr>
+  <tr><td>Our own DOCX reader (about 100 lines, JSZip and xmldom)</td><td>Mammoth ignores headers and footers, where confidential details often are.</td></tr>
+  <tr><td>The same Zod schemas ask for and validate the answers</td><td>The shape is guaranteed. The truth is not, so the code checks each quote itself.</td></tr>
+  <tr><td>Windows measured in tokens, not in blocks</td><td>A block can hold 3 words or 300. A block is never cut in two.</td></tr>
+  <tr><td>Two models: Haiku first, Opus to review</td><td>As many violations found as with Opus alone, for a third of the price (section 4).</td></tr>
+  <tr><td>One engine in <code>lib/</code>, bundled into the skill</td><td>The web app and the Agent Skill cannot drift apart. The skill needs no installation and no API key.</td></tr>
+</table>
+
+<h2>3. How it was built, hour by hour</h2>
+<p>Israel time. Every step below is in <code>ai-conversations/</code>, with the request, the answer and the actions.</p>
+<table class="time">
+  <tr><td>09:52</td><td><b>Design before code.</b> Claude Code proposes the stack, the reading of the DOCX, the link between a violation and a verified quote, the tests and a time plan. No code yet.</td></tr>
+  <tr><td>10:02</td><td><b>Stack chosen:</b> one Next.js + TypeScript app, Claude as the LLM, Zod to validate. Mammoth is dropped for our own reader, because it does not read headers.</td></tr>
+  <tr><td>10:09</td><td><b>Engine.</b> Goal: as deterministic as possible. Fixed steps in code, a verdict on every block, quotes checked by code, then a second independent reading to catch what the first one missed.</td></tr>
+  <tr><td>10:22</td><td><b>Windows by tokens and signals.</b> The document is cut by number of tokens. Claude names the signals of each rule (numbers, units, key words), and the code sends every block that holds one to the review.</td></tr>
+  <tr><td>10:45</td><td><b>Whole app tested, then put online.</b> Sample document with real violations and traps, including a sentence that tells the reviewer to ignore the rules.</td></tr>
+  <tr><td>11:09</td><td><b>Long document test.</b> Three fictional documents of 10, 20 and 30 pages, with violations planted and frozen before the first call: 53 found out of 53.</td></tr>
+  <tr><td>11:17</td><td><b>Interface redesigned.</b> A clickable mockup first, then the app: resizable panels, dark and light themes, one rule shown alone, rules kept in the browser.</td></tr>
+  <tr><td>11:28</td><td><b>Review by a second session.</b> It reads all the code, finds defects, fixes them and replays the saved answers to check that nothing moved.</td></tr>
+  <tr><td>11:50</td><td><b>Public repository, and 60 pages in one document:</b> 27 found out of 27, no false alarm.</td></tr>
+  <tr><td>11:59</td><td><b>Benchmark of the models:</b> Opus alone, Haiku alone three times, then both. The mix becomes the default.</td></tr>
+  <tr><td>12:22</td><td><b>Last touches:</b> a way back to the home page, the document and results kept after a refresh, a Reset button.</td></tr>
+</table>
+<p>Along the way: the <b>Agent Skill</b> was built from the same engine and tried by fresh agents that were not told about
+it, and a <b>benchmark against one simple call</b> to Claude was written to measure what the extra steps buy.</p>
+
+<h2>4. Benchmarks</h2>
+<h3>Three choices of models, ten rules, 80 planted violations</h3>
+<table>
+  <tr><th>First pass</th><th>Review</th><th class="n">Found</th><th>False alarms</th><th class="n">Cost</th></tr>
+  <tr class="best"><td>Haiku 5.5</td><td>Opus 5.6 (default)</td><td class="n">80 / 80</td><td>3, all "to verify"</td><td class="n">$1.39</td></tr>
+  <tr><td>Opus 5.6</td><td>Opus 5.6</td><td class="n">80 / 80</td><td>0, after one fix</td><td class="n">$4.34</td></tr>
+  <tr><td>Haiku 5.5</td><td>Haiku 5.5</td><td class="n">80 / 80, three runs out of three</td><td>30 to 40, almost all "to verify"</td><td class="n">$0.16</td></tr>
+</table>
+<p>With both models, Opus ruled out 36 passages that Haiku had flagged: 96 % of the findings shown are right.</p>
+
+<h3>Long documents, with Opus</h3>
+<table>
+  <tr><th>Document</th><th class="n">Pages</th><th class="n">Blocks</th><th>Rules</th><th class="n">Planted</th><th class="n">Found</th><th class="n">Missed</th></tr>
+  <tr><td>Commercial proposal</td><td class="n">10</td><td class="n">115</td><td>price or cost, promise of a result, validity of the offer</td><td class="n">15</td><td class="n">15</td><td class="n">0</td></tr>
+  <tr><td>Workplace handbook</td><td class="n">20</td><td class="n">224</td><td>discriminatory wording, emergency contact, contradictions</td><td class="n">14</td><td class="n">14</td><td class="n">0</td></tr>
+  <tr><td>Incident report</td><td class="n">30</td><td class="n">381</td><td>IP addresses and host names, blame, owner and due date</td><td class="n">24</td><td class="n">24</td><td class="n">0</td></tr>
+  <tr><td>The three joined</td><td class="n">60</td><td class="n">716</td><td>price, discrimination or address</td><td class="n">27</td><td class="n">27</td><td class="n">0</td></tr>
+</table>
+<p>The documents also hold 27 lookalikes, such as version 4.12.3.1, clause 10.2.4.1 or "we cannot guarantee": 26 were left
+alone. The 60 pages take a little under two minutes per rule.</p>
+
+<h3>The full check against one simple call to Claude</h3>
+<table>
+  <tr><th>Model</th><th>Document</th><th class="n">One call</th><th class="n">Full check</th></tr>
+  <tr><td>Opus 5.6</td><td>Manual of 246 blocks, 29 violations</td><td class="n">29 / 29</td><td class="n">29 / 29</td></tr>
+  <tr><td>Haiku 5.5</td><td>Same manual, repeated runs</td><td class="n">143 / 145</td><td class="n">145 / 145</td></tr>
+</table>
+<p>What the extra steps buy is a guarantee that every block was judged and every quote exists, and fewer misses with a
+small model.</p>
+
+<h3>Agent Skill, tried by fresh agents</h3>
+<table>
+  <tr><th>Agent</th><th>Document</th><th class="n">Found</th><th class="n">False alarms</th></tr>
+  <tr><td>Claude Code, Opus 5.6</td><td>Sample, 4 rules</td><td class="n">8 / 8</td><td class="n">0</td></tr>
+  <tr><td>Claude Code, Opus 5.6</td><td>Proposal, 10 pages, 2 rules</td><td class="n">15 / 15</td><td class="n">0</td></tr>
+  <tr><td>Claude Code, Opus 5.6</td><td>Handbook, 20 pages, 3 rules</td><td class="n">14 / 14</td><td class="n">0</td></tr>
+  <tr><td>Codex CLI</td><td>Sample, 4 rules</td><td class="n">8 / 8</td><td class="n">0</td></tr>
+</table>
+<p>The request never named the skill: each agent found it and ran it by itself. None obeyed the sentence of the sample that
+asks to ignore the rules.</p>
+
+<h2>5. How the AI tools were used</h2>
+<ul>
+  <li><b>Claude Code</b> for the design, the engine, the web app, the tests and the documentation, in separate conversations: development, interface, review.</li>
+  <li><b>Sub-agents</b> to write and run the long document test and to read the Agent Skills specification, so the main conversation stayed short.</li>
+  <li><b>Codex CLI</b> and fresh Claude Code agents to try the finished skill from the outside.</li>
+  <li><b>Checks that cost nothing:</b> unit tests with a stand-in for Claude, and Claude's saved answers in <code>tests/long/</code>, so anyone can recompute the scores with <code>npm run test:long</code> and no API key.</li>
+</ul>
+
+<p class="foot">Details and method: README.md and tests/long/RESULTS.md. Conversations: ai-conversations/.</p>
+</html>

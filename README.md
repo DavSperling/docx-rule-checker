@@ -4,6 +4,9 @@ Checks a Word document against rules written in plain English, and shows every p
 quote and the reason. For example, the rule *"The document must not contain any numeric description that reveals the
 performance of the system"* flags *"The maximum detection range is 50 km"*, and also *"as far as fifteen kilometres"*.
 
+**[Design overview (PDF, 3 pages)](design/overview.pdf):** how a rule is checked, the main choices, how it was built hour by
+hour, and the benchmarks.
+
 It comes in two forms that share the same engine:
 
 - a **web app** (Next.js, TypeScript, Claude);
@@ -140,5 +143,6 @@ lib/        the engine, shared by the app and the skill. Start with check.ts
 skills/     the Agent Skill
 tests/      unit tests, and the long document test in tests/long/
 evals/      the benchmark against a simple call
+design/     the design overview (PDF and its HTML source) and the interface mockup
 ai-conversations/   the conversations with the AI tools used to build this project
 ```
