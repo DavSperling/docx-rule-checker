@@ -13,6 +13,7 @@ Israel time, 30 December 2026.
 | [3b-design-side-question.md](3b-design-side-question.md) | Claude Code | One question about the assignment |
 | [4-subagent-long-document-test.md](4-subagent-long-document-test.md) | Claude Code sub-agent | Writing and running the test on 10, 20 and 30 pages |
 | [5-subagent-skill-format.md](5-subagent-skill-format.md) | Claude Code sub-agent | Reading the Agent Skills specification |
+| [6-refresh-and-reset.md](6-refresh-and-reset.md) | Claude Code | Keeping the document and results after a refresh, and a Reset button |
 | [skill-trials/](skill-trials/NOTES.md) | Claude Code, Codex CLI | Fresh agents trying the finished skill |
 
 ## About these files
