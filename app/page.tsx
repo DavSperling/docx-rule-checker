@@ -14,6 +14,9 @@ import { RuleCard, type Outcome, type Rule } from "./RuleCard.tsx";
 
 const STORAGE_KEY = "docx-rule-checker.rules";
 const THEME_KEY = "docx-rule-checker.theme";
+const DOCUMENT_KEY = "docx-rule-checker.document";
+const OUTCOMES_KEY = "docx-rule-checker.outcomes";
+const read = (key: string) => JSON.parse(localStorage.getItem(key) ?? "null");
 const newRule = (text = ""): Rule => ({ id: crypto.randomUUID(), text });
 
 export default function Home() {
@@ -37,14 +40,34 @@ export default function Home() {
   }, [theme]);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    setRules(saved ? JSON.parse(saved) : [newRule()]);
+    setRules(read(STORAGE_KEY) ?? [newRule()]);
+    setDocument(read(DOCUMENT_KEY));
+    setOutcomes(read(OUTCOMES_KEY) ?? {});
   }, []);
   useEffect(() => {
     if (rules) localStorage.setItem(STORAGE_KEY, JSON.stringify(rules));
   }, [rules]);
 
   const busy = Object.values(outcomes).some((outcome) => outcome.state === "running");
+  const loaded = rules !== null;
+  // shortcut: a document too large for localStorage (about 5 MB) is not kept after a refresh. Move it to IndexedDB if that happens.
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(DOCUMENT_KEY, JSON.stringify(document));
+    } catch {
+      localStorage.removeItem(DOCUMENT_KEY);
+    }
+  }, [loaded, document]);
+  // Saved once the checks end: a check cut by a refresh cannot be resumed.
+  useEffect(() => {
+    if (!loaded || busy) return;
+    try {
+      localStorage.setItem(OUTCOMES_KEY, JSON.stringify(outcomes));
+    } catch {
+      localStorage.removeItem(OUTCOMES_KEY);
+    }
+  }, [loaded, busy, outcomes]);
   const ready = (rules ?? []).filter((rule) => rule.text.trim() && !rule.off);
   const checked = (rules ?? []).flatMap((rule, i) =>
     outcomes[rule.id] && !rule.off ? [{ number: i + 1, rule, outcome: outcomes[rule.id] }] : [],
@@ -71,6 +94,12 @@ export default function Home() {
     setFocused(null);
     setClosed({});
     setTab("findings");
+  }
+
+  function reset() {
+    if (!confirm("Clear the rules, the document and the results?")) return;
+    goHome();
+    setRules([newRule()]);
   }
 
   async function openSample(sample: Sample) {
@@ -208,6 +237,9 @@ export default function Home() {
             : busy ? "Claude reads each rule twice. A long document can take a minute."
             : ""}
         </p>
+        <button className="ghost text" disabled={busy} title="Clear the rules, the document and the results" onClick={reset}>
+          <Icon name="trash" /> Reset
+        </button>
         <button
           className="ghost"
           aria-label={theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme"}
