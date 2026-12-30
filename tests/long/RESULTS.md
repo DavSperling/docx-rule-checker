@@ -141,7 +141,7 @@ All 53 passages were already found by the first pass. The reviewer judged 748 mo
 - **One or two runs per rule.** That is too few to measure how stable the answers are.
 - **53 out of 53 is not 100 %.** Even if the passages were independent, a true miss rate of up to about 5.5 % would be compatible with this result.
 - **Claude wrote the documents and Claude checked them.** The indirect passages may be the kind it finds easily, and they stand out from a neutral text. A real document chosen and marked by a person would be a harder and fairer test.
-- Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only, nothing over 60 pages.
+- Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only.
 
 Score the saved answers for free, or give an empty folder to call Claude again (it stops before 6 $):
 

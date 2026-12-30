@@ -127,7 +127,6 @@ extra steps buy is a guarantee that every block was judged and every quote exist
   sample, can be shown in one run and not in the next.
 - **Not read:** images, charts and diagrams (the app says how many there are), text deleted with tracked changes, the numbers
   Word adds by itself, and the file properties, where Word stores the author's name. Deleted text stays in the file until the change is accepted, so accept the changes first.
-- **Not tested** above 60 pages, on files saved by Word itself, or outside macOS with Node.js 26.
 - **English only**, for the documents and the rules.
 - **No login and no spending limit.** The server listens on localhost. If you put it online, protect it: every visitor
   uses your API key.
