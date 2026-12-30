@@ -7,8 +7,8 @@ export type Mark = { key: string; block: number; quote: string; status: "violati
 
 // The long sample is tests/long/proposal.docx with its three rules, copied to public/samples.
 export const SAMPLES = [
-  { file: "sample.docx", rules: "rules.txt", title: "1 page", detail: "A system description, 4 rules. About 15 seconds and $0.15." },
-  { file: "proposal.docx", rules: "proposal-rules.txt", title: "10 pages", detail: "A commercial proposal, 3 rules. About 30 seconds and $0.50." },
+  { file: "sample.docx", rules: "rules.txt", title: "1 page", detail: "A system description, 4 rules. About 12 seconds and $0.05." },
+  { file: "proposal.docx", rules: "proposal-rules.txt", title: "10 pages", detail: "A commercial proposal, 3 rules. About 25 seconds and $0.15." },
 ];
 export type Sample = (typeof SAMPLES)[number];
 

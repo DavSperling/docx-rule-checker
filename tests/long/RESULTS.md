@@ -1,10 +1,10 @@
 # Long document test, 30 December 2026
 
+The app now uses Haiku for the first pass and Opus for the review: 80 planted violations out of 80, 3 false alarms, $1.39. See
+[Opus, Haiku, or both](#opus-haiku-or-both). The engine was first built and measured with Opus alone, as told below.
+
 Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
 One rule on the three documents joined into one of 60 pages: 27 out of 27.
-Claude Haiku 5.5 finds the same 80, for 27 times less, but adds 30 to 40 false alarms.
-Haiku for the first pass with Opus for the review finds the same 80 with 3 false alarms, for 3 times less than Opus alone: see
-[Opus, Haiku, or both](#opus-haiku-or-both).
 
 The first run (2.68 $) gave one false alarm. We then fixed its cause and ran again the three rules that ask for some
 content (1.13 $): the false alarm is gone and nothing else moved. The tables below are the first run, then the second.
@@ -75,7 +75,7 @@ internal host name. Its 27 planted violations are spread from the first page to 
 
 The same ten rules, the same code and settings, with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,
 because it is cheap enough to see how stable it is. Opus has one saved answer per rule. "Both" is one run where Haiku makes the
-first pass and Opus the independent review (`CLAUDE_REVIEW_MODEL`).
+first pass and Opus the independent review.
 
 | 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 | Both |
 |---|---|---|---|---|---|
@@ -124,8 +124,9 @@ False alarms per rule, for the three runs of Haiku and the run with both (Opus h
 - Manual: 29 out of 29, no false alarm, $0.13. Sample: 8 out of 8, $0.03, plus the debatable 24 V supply "to verify".
 - One run only, so 3 false alarms is an order of magnitude, not a rate.
 
-Opus alone is the default, because it was the most exact here. Both together is the best trade-off when the cost matters. Haiku
-alone makes sense for a first look at many documents, if a person reads what it marks "to verify".
+Both together is the default: as many violations found as with Opus alone for a third of the price, against a few more passages
+to read. Opus alone (`CLAUDE_MODEL=claude-opus-5-6`) was the most exact here. Haiku alone (`CLAUDE_REVIEW_MODEL=claude-haiku-5-5`)
+makes sense for a first look at many documents, if a person reads what it marks "to verify".
 
 ## More on the first run
 
@@ -142,7 +143,12 @@ All 53 passages were already found by the first pass. The reviewer judged 748 mo
 - **Claude wrote the documents and Claude checked them.** The indirect passages may be the kind it finds easily, and they stand out from a neutral text. A real document chosen and marked by a person would be a harder and fairer test.
 - Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only, nothing over 60 pages.
 
-Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
-(about 4.50 $, stops before 6 $). With Haiku:
-`CLAUDE_MODEL=claude-haiku-5-5 npm run test:long -- --out <empty folder>` (about 0.16 $); its three saved runs are in
-`results-haiku/`. Add `CLAUDE_REVIEW_MODEL=claude-opus-5-6` for both models (about 1.40 $), saved in `results-haiku-opus/`. Add `--fake` to test the script itself.
+Score the saved answers for free, or give an empty folder to call Claude again (it stops before 6 $):
+
+| Models | Saved answers | Score them | To call Claude again, add | $ |
+|---|---|---|---|---|
+| Both (default) | `results-haiku-opus/` | `npm run test:long` | | 1.40 |
+| Opus alone | `results/` | `npm run test:long -- --out tests/long/results` | `CLAUDE_MODEL=claude-opus-5-6` | 4.50 |
+| Haiku alone | `results-haiku/1` to `3` | `npm run test:long -- --out tests/long/results-haiku/1` | `CLAUDE_REVIEW_MODEL=claude-haiku-5-5` | 0.16 |
+
+Add `--fake` to test the script itself.

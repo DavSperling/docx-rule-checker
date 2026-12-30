@@ -20,15 +20,16 @@ npm run build
 npm start                 # http://localhost:3000
 ```
 
-Click **Try a sample document** and choose **1 page** or **10 pages**, then **Check the document**. The short sample takes about 15 seconds and costs about $0.15, the long one about 30 seconds and $0.50.
+Click **Try a sample document** and choose **1 page** or **10 pages**, then **Check the document**. The short sample takes about 12 seconds and costs about $0.05,
+the long one about 25 seconds and $0.15.
 It holds real violations (in a paragraph, a table, a footnote and the header) and traps, such as a delivery date and a
 sentence that tells the reviewer to ignore the rules.
 
 In the rules panel you can paste a list (one rule per line), turn a rule off without deleting it, and click the result of a
 rule to see its problems alone. Your rules stay in your browser. Panels can be resized or hidden, in a dark or light theme.
 
-`npm run dev` starts the development server. Set `CLAUDE_MODEL` in `.env` to use another Claude model, and `CLAUDE_REVIEW_MODEL`
-to use a different one for the independent review.
+`npm run dev` starts the development server. Claude Haiku 5.5 makes the first pass and Claude Opus 5.6 the independent
+review. Set `CLAUDE_MODEL` and `CLAUDE_REVIEW_MODEL` in `.env` to use other Claude models.
 
 ## How a rule is checked
 
@@ -101,19 +102,18 @@ npm run typecheck
 npm run test:long     # scores the saved answers of the long document test: free, no key needed
 ```
 
-On three fictional documents of 10, 20 and 30 pages with nine rules, the checker found the 53 planted violations out of
-53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
-seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is not "100 %".
-
-**A cheaper model.** The same ten rules, 80 planted violations:
+We planted 80 violations in three fictional documents of 10, 20 and 30 pages, and in the three joined into one of 60 pages, which
+repeats 27 of them. Ten rules, three choices of models:
 
 | First pass | Review | Found | False alarms | Cost |
 |---|---|---|---|---|
-| Opus 5.6 (default) | Opus 5.6 | 80 | 0 | $4.34 |
-| Haiku 5.5 | Opus 5.6 | 80 | 3, all "to verify" | $1.39 |
+| **Haiku 5.5** | **Opus 5.6** (default) | 80 | 3, all "to verify" | $1.39 |
+| Opus 5.6 | Opus 5.6 | 80 | 0, after one fix | $4.34 |
 | Haiku 5.5 | Haiku 5.5 | 80, three times out of three | 30 to 40, almost all "to verify" | $0.16 |
 
-To choose the second line, put `CLAUDE_MODEL=claude-haiku-5-5` and `CLAUDE_REVIEW_MODEL=claude-opus-5-6` in `.env`.
+The default finds as much as Opus alone for a third of the price, and leaves a few more passages for a person to read. For the
+fewest false alarms, set `CLAUDE_MODEL=claude-opus-5-6`. The 60 pages take a little under two minutes per rule. See
+[tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the details, and why this is not "100 %".
 
 `npm run benchmark` compares this check with one simple call to Claude. It calls the API and costs money. On our
 246-block manual, with Opus, both found the 29 planted violations, and the full check cost about 4 times more. What the

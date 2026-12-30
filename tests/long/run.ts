@@ -1,6 +1,6 @@
 // Measures the checker on documents of 10, 20, 30 and 60 pages with planted passages. It calls Claude and costs money.
 // Usage: npm run test:long -- [--doc proposal] [--rule price] [--fake] [--out folder]
-// Claude's answers are saved in the folder and read again by the next run. The ones of our run are in results/, so
+// Claude's answers are saved in the folder and read again by the next run. The ones of our runs are in results*/, so
 // scoring them is free and needs no key. Give an empty folder to call Claude again.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,7 +17,7 @@ const PARALLEL_RULES = 4;
 const { values: options } = parseArgs({
   options: {
     doc: { type: "string" }, rule: { type: "string" }, fake: { type: "boolean" },
-    out: { type: "string", default: "tests/long/results" },
+    out: { type: "string", default: "tests/long/results-haiku-opus" },
   },
 });
 
