@@ -1,0 +1,3 @@
+The document must not contain any price or cost.
+The document must not promise or guarantee a result to the client.
+The document must say how long the offer is valid.

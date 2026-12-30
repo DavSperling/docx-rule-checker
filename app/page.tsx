@@ -6,7 +6,7 @@ import type { ExtractedDocument } from "../lib/extract.ts";
 import { splitRules } from "../lib/rules.ts";
 import type { TraceStep } from "../lib/schema.ts";
 import { ActivityPanel } from "./ActivityPanel.tsx";
-import { DocumentView, type Mark } from "./DocumentView.tsx";
+import { DocumentView, SAMPLES, type Mark, type Sample } from "./DocumentView.tsx";
 import { FindingsPanel } from "./FindingsPanel.tsx";
 import { Handle } from "./Handle.tsx";
 import { Icon } from "./icons.tsx";
@@ -63,14 +63,18 @@ export default function Home() {
     }
   }
 
-  async function openSample() {
-    const [file, text] = await Promise.all([
-      fetch("/samples/sample.docx").then((response) => response.blob()),
-      fetch("/samples/rules.txt").then((response) => response.text()),
+  async function openSample(sample: Sample) {
+    const [file, ...lists] = await Promise.all([
+      fetch(`/samples/${sample.file}`).then((response) => response.blob()),
+      ...SAMPLES.map(({ rules }) => fetch(`/samples/${rules}`).then((response) => response.text())),
     ]);
-    // The sample rules only fill an empty list, they never replace the user's own.
-    if (ready.length === 0) setRules(splitRules(text).map(newRule));
-    await openFile(new File([file], "sample.docx"));
+    // Sample rules replace an empty list or the rules of another sample, never rules the user wrote.
+    const known = new Set(lists.flatMap(splitRules));
+    const written = (rules ?? []).filter((rule) => rule.text.trim());
+    if (written.every((rule) => known.has(rule.text.trim()))) {
+      setRules(splitRules(lists[SAMPLES.indexOf(sample)]).map(newRule));
+    }
+    await openFile(new File([file], sample.file));
   }
 
   function changeRule(id: string, text: string) {

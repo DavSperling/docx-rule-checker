@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ExtractedDocument } from "../lib/extract.ts";
 import { splitByMarks } from "../lib/highlight.ts";
 import { Icon } from "./icons.tsx";
 
 export type Mark = { key: string; block: number; quote: string; status: "violation" | "to_verify" };
+
+// The long sample is tests/long/proposal.docx with its three rules, copied to public/samples.
+export const SAMPLES = [
+  { file: "sample.docx", rules: "rules.txt", title: "1 page", detail: "A system description, 4 rules. About 15 seconds and $0.15." },
+  { file: "proposal.docx", rules: "proposal-rules.txt", title: "10 pages", detail: "A commercial proposal, 3 rules. About 30 seconds and $0.50." },
+];
+export type Sample = (typeof SAMPLES)[number];
 
 type Props = {
   document: (ExtractedDocument & { name: string }) | null;
@@ -12,13 +19,14 @@ type Props = {
   error: string | null;
   locked: boolean;
   onFile: (file: File) => void;
-  onSample: () => void;
+  onSample: (sample: Sample) => void;
 };
 
 const SOURCE_LABELS = { header: "Header", body: null, footnote: "Footnote", endnote: "Endnote", comment: "Comment", footer: "Footer" };
 
 export function DocumentView({ document, marks, focused, error, locked, onFile, onSample }: Props) {
   const [dragging, setDragging] = useState(false);
+  const samples = useRef<HTMLDialogElement>(null);
 
   const picker = (label: string) => (
     <label className="file">
@@ -92,9 +100,32 @@ export function DocumentView({ document, marks, focused, error, locked, onFile, 
           <h2>Drop a Word document here</h2>
           <p>The file stays on your computer. Only its text is sent to Claude for the check, and this app does not store it.</p>
           {picker("Choose a file")}
-          <button className="link" disabled={locked} onClick={onSample}>Try the sample document</button>
+          <button className="link" disabled={locked} onClick={() => samples.current!.showModal()}>
+            Try a sample document
+          </button>
         </div>
       )}
+      <dialog ref={samples} className="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title">Choose a sample document</h2>
+        <p>Each one comes with its own rules. They replace the rules in the list, unless you wrote some yourself.</p>
+        <ul>
+          {SAMPLES.map((sample) => (
+            <li key={sample.file}>
+              <button
+                onClick={() => {
+                  samples.current!.close();
+                  onSample(sample);
+                }}
+              >
+                <Icon name="document" />
+                <b>{sample.title}</b>
+                <span>{sample.detail}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button className="link" onClick={() => samples.current!.close()}>Cancel</button>
+      </dialog>
     </section>
   );
 }

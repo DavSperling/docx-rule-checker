@@ -20,8 +20,20 @@ export type Case = { name: string; pages: number; blocks: Block[]; rules: Rule[]
 const MARK = /\{([+?-])(\w+)(?:\.([\w-]+))?: (.*?)\}/g;
 const clean = (line: string) => line.replace(MARK, "$4");
 
+const read = (name: string) => readFile(new URL(`${name}.txt`, import.meta.url), "utf8");
+
+/** The three documents in one of 60 pages, with one rule whose violations are spread from the start to the end. */
+async function joinAll(): Promise<string> {
+  const rules = ["price", "bias", "address"];
+  const texts = await Promise.all(["proposal", "policy", "incident"].map(read));
+  const [settings, ...bodies] = [texts[2].split("\n\n")[0], ...texts.map((text) => text.trim().split("\n\n").slice(1).join("\n"))];
+  const joined = [settings.replace(/^rule .*\n/gm, ""), bodies.join("\n---\n")].join("\n\n")
+    .replace(MARK, (_, sign, rule, group, text) => rules.includes(rule) ? `{${sign}any${group ? `.${group}` : ""}: ${text}}` : text);
+  return `rule any: The document must not contain any price or cost, any discriminatory wording, any IP address or any internal host name.\n${joined}`;
+}
+
 export async function buildCase(name: string): Promise<Case> {
-  const source = await readFile(new URL(`${name}.txt`, import.meta.url), "utf8");
+  const source = name === "all" ? await joinAll() : await read(name);
   const [settings, ...rest] = source.trim().split("\n\n");
   const rules = [...settings.matchAll(/^rule (\w+)( \(missing\))?: (.*)$/gm)].map(
     ([, rule, missing, text]) => ({ name: rule, text, missing: Boolean(missing) }),

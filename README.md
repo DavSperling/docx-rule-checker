@@ -20,7 +20,7 @@ npm run build
 npm start                 # http://localhost:3000
 ```
 
-Click **Try the sample document**, then **Check the document**. The sample takes about 15 seconds and costs about $0.15.
+Click **Try a sample document** and choose **1 page** or **10 pages**, then **Check the document**. The short sample takes about 15 seconds and costs about $0.15, the long one about 30 seconds and $0.50.
 It holds real violations (in a paragraph, a table, a footnote and the header) and traps, such as a delivery date and a
 sentence that tells the reviewer to ignore the rules.
 
@@ -101,7 +101,8 @@ npm run test:long     # scores the saved answers of the long document test: free
 ```
 
 On three fictional documents of 10, 20 and 30 pages with nine rules, the checker found the 53 planted violations out of
-53, with no false alarm after one fix. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why 53 out of 53 is not "100 %".
+53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
+seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is not "100 %".
 
 `npm run benchmark` compares this check with one simple call to Claude. It calls the API and costs money. On our
 246-block manual, with Opus, both found the 29 planted violations, and the full check cost about 4 times more. What the
@@ -114,7 +115,7 @@ extra steps buy is a guarantee that every block was judged and every quote exist
   sample, can be shown in one run and not in the next.
 - **Not read:** images, charts and diagrams (the app says how many there are), text deleted with tracked changes, the numbers
   Word adds by itself, and the file properties, where Word stores the author's name. Deleted text stays in the file until the change is accepted, so accept the changes first.
-- **Not tested** above 30 pages, on files saved by Word itself, or outside macOS with Node.js 26.
+- **Not tested** above 60 pages, on files saved by Word itself, or outside macOS with Node.js 26.
 - **English only**, for the documents and the rules.
 - **No login and no spending limit.** The server listens on localhost. If you put it online, protect it: every visitor
   uses your API key.

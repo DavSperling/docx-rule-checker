@@ -1,6 +1,7 @@
 # Long document test, 30 December 2026
 
-Nine rules on three documents, with `claude-opus-5-6`: 53 planted violations out of 53 found.
+Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
+One rule on the three documents joined into one of 60 pages: 27 out of 27.
 
 The first run (2.68 $) gave one false alarm. We then fixed its cause and ran again the three rules that ask for some
 content (1.13 $): the false alarm is gone and nothing else moved. The tables below are the first run, then the second.
@@ -52,6 +53,21 @@ answers of the first run: the findings are identical.
 
 `results/` holds Claude's saved answers: the first run for six rules, the second for these three.
 
+## One document of 60 pages
+
+The three documents one after the other, with a rule that covers a price, a discriminatory wording, an IP address or an
+internal host name. Its 27 planted violations are spread from the first page to the last.
+
+| Pages | Blocks | Planted | Violation | Missed | False alarms | Calls | Seconds | $ |
+|---|---|---|---|---|---|---|---|---|
+| 60 | 716 | 27 | 27 | 0 | 0 | 30 | 109 | 1.323 |
+
+- 3 of the 5 debatable passages were shown, all "to verify". Every block has a verdict and every quote is real.
+- The independent review alone took 91 seconds and wrote 14,080 tokens. Our earlier limit was 16,000 for one answer, so a
+  slightly longer document would have failed. The limit is now 64,000, with streaming.
+- One run, on passages that the checker had already found in the separate documents. It measures the effect of length, not
+  new kinds of violations.
+
 ## More on the first run
 
 **Debatable passages:** 5 of 13 shown, all "to verify", none as a violation. **Lookalikes:** 26 of 27 left alone, including version 4.12.3.1, clause 10.2.4.1, "we cannot guarantee" and four weeks against twenty working days.
@@ -68,4 +84,4 @@ All 53 passages were already found by the first pass. The reviewer judged 748 mo
 - Clean DOCX files made by a library: no tracked changes, text boxes, images, nested tables or scanned pages. English only, nothing over 30 pages.
 
 Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
-(about 3 $, stops before 4 $). Add `--fake` to test the script itself.
+(about 4.50 $, stops before 6 $). Add `--fake` to test the script itself.

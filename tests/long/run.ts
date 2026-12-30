@@ -1,4 +1,4 @@
-// Measures the checker on documents of 10, 20 and 30 pages with planted passages. It calls Claude and costs money.
+// Measures the checker on documents of 10, 20, 30 and 60 pages with planted passages. It calls Claude and costs money.
 // Usage: npm run test:long -- [--doc proposal] [--rule price] [--fake] [--out folder]
 // Claude's answers are saved in the folder and read again by the next run. The ones of our run are in results/, so
 // scoring them is free and needs no key. Give an empty folder to call Claude again.
@@ -10,7 +10,7 @@ import { claudeAsk, MODEL } from "../../lib/claude.ts";
 import { DetectionSchema, SignalPlanSchema, type Finding, type RuleResult, type TraceStep } from "../../lib/schema.ts";
 import { buildCase, type Case, type Passage, type Rule } from "./build.ts";
 
-const LIMIT = 4; // dollars, for all the results in the folder
+const LIMIT = 6; // dollars, for all the results in the folder
 const CALL_RESERVE = 0.03; // dollars set aside for each call in progress, a little above the average measured
 const PARALLEL_RULES = 4;
 
@@ -121,9 +121,10 @@ function score({ document, rule }: Job, { result, error, seconds, trace }: Saved
   };
 }
 
-const documents = await Promise.all(["proposal", "policy", "incident"].map(buildCase));
+const documents = await Promise.all(["proposal", "policy", "incident", "all"].map(buildCase));
 // First rule of each document, then the second ones: a document keeps its cache warm between two rules.
 const jobs = [0, 1, 2].flatMap((i) => documents.map((document) => ({ document, rule: document.rules[i] })))
+  .filter(({ rule }) => rule)
   .filter(({ document, rule }) => (options.doc ?? document.name) === document.name && (options.rule ?? rule.name) === rule.name);
 
 const path = ({ document, rule }: Job) => join(options.out, `${options.fake ? "fake-" : ""}${document.name}-${rule.name}.json`);
