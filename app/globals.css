@@ -42,16 +42,17 @@ summary { cursor: pointer; }
 
 /* Top bar */
 .bar { grid-area: bar; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.75rem; border-bottom: 1px solid var(--border); background: var(--bg); }
-.bar h1 { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; white-space: nowrap; }
+.bar h1 button { display: flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.375rem; border-radius: 0.5rem; font-weight: 600; white-space: nowrap; }
+.bar h1 button:enabled:hover { background: var(--hover); }
 .bar h1 .icon { box-sizing: content-box; padding: 0.1875rem; border-radius: 0.375rem; background: var(--accent-soft); color: var(--accent); }
 .crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .crumb b { font-weight: 500; color: var(--text-2); }
 .bar p { min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; color: var(--muted); }
 .ghost { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 0.5rem; color: var(--muted); }
-.ghost:hover, .ghost[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+.ghost:enabled:hover, .ghost[aria-pressed="true"] { background: var(--hover); color: var(--text); }
 .primary, .file { height: 2rem; padding: 0 0.75rem; border-radius: 0.5rem; background: var(--ink); color: var(--on-ink); font-weight: 600; white-space: nowrap; }
 .primary:enabled:hover, .file:hover { opacity: 0.88; }
-.primary:disabled { opacity: 0.45; }
+.primary:disabled, .ghost:disabled { opacity: 0.45; }
 .link { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Side panels and their resize handles */

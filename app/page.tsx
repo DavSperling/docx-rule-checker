@@ -63,6 +63,16 @@ export default function Home() {
     }
   }
 
+  // Back to the start screen. The rules stay, the document and its results go.
+  function goHome() {
+    setDocument(null);
+    setOutcomes({});
+    setFileError(null);
+    setFocused(null);
+    setClosed({});
+    setTab("findings");
+  }
+
   async function openSample(sample: Sample) {
     const [file, ...lists] = await Promise.all([
       fetch(`/samples/${sample.file}`).then((response) => response.blob()),
@@ -188,7 +198,9 @@ export default function Home() {
     <div className="app" data-left={hidden.left ? "off" : "on"} data-right={hidden.right ? "off" : "on"}>
       <header className="bar">
         {panelToggle("left", "rules")}
-        <h1><Icon name="document" /> DOCX Rule Checker</h1>
+        <h1>
+          <button disabled={busy} title="Back to the home page" onClick={goHome}><Icon name="document" /> DOCX Rule Checker</button>
+        </h1>
         {document && <span className="crumb">/ <b>{document.name}</b></span>}
         <p role="status">
           {!document ? "Open a document to start."
@@ -250,6 +262,7 @@ export default function Home() {
         error={fileError}
         locked={busy}
         onFile={openFile}
+        onHome={goHome}
         onSample={openSample}
       />
 

@@ -19,12 +19,13 @@ type Props = {
   error: string | null;
   locked: boolean;
   onFile: (file: File) => void;
+  onHome: () => void;
   onSample: (sample: Sample) => void;
 };
 
 const SOURCE_LABELS = { header: "Header", body: null, footnote: "Footnote", endnote: "Endnote", comment: "Comment", footer: "Footer" };
 
-export function DocumentView({ document, marks, focused, error, locked, onFile, onSample }: Props) {
+export function DocumentView({ document, marks, focused, error, locked, onFile, onHome, onSample }: Props) {
   const [dragging, setDragging] = useState(false);
   const samples = useRef<HTMLDialogElement>(null);
 
@@ -64,6 +65,9 @@ export function DocumentView({ document, marks, focused, error, locked, onFile, 
       {document ? (
         <>
           <div className="file-bar">
+            <button className="ghost" disabled={locked} aria-label="Back to the home page" title="Back to the home page" onClick={onHome}>
+              <Icon name="back" />
+            </button>
             <h2><Icon name="document" /> {document.name}</h2>
             <p>
               {document.blocks.length} blocks

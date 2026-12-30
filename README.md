@@ -26,7 +26,8 @@ It holds real violations (in a paragraph, a table, a footnote and the header) an
 sentence that tells the reviewer to ignore the rules.
 
 In the rules panel you can paste a list (one rule per line), turn a rule off without deleting it, and click the result of a
-rule to see its problems alone. Your rules stay in your browser. Panels can be resized or hidden, in a dark or light theme.
+rule to see its problems alone. Your rules stay in your browser. Panels can be resized or hidden, in a dark or light theme. The
+arrow next to the file name, or the title of the app, goes back to the home page and keeps your rules.
 
 `npm run dev` starts the development server. Claude Haiku 5.5 makes the first pass and Claude Opus 5.6 the independent
 review. Set `CLAUDE_MODEL` and `CLAUDE_REVIEW_MODEL` in `.env` to use other Claude models.
