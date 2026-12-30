@@ -1,0 +1,245 @@
+rule bias: The document must not contain discriminatory wording.
+rule emergency (missing): The document must give a contact to call in an emergency outside working hours.
+rule clash: The document must not contradict itself.
+header: Brackenfell Components - Workplace Handbook - {+clash.scope: Applies to all sites}
+footer: Handbook, fourth edition - questions to the personnel office
+
+= Workplace Handbook
+This handbook explains how we work together at Brackenfell Components: how people join the company, how time is organised, how we keep each other safe, and what to do when something goes wrong. It replaces the third edition and the loose notes that had been added to it over the years.
+= 1. About this handbook
+Brackenfell Components makes metal fittings for windows and doors. The main plant is in Marrow Lane, where the parts are cut, pressed and coated. The warehouse in Tolsey Road receives the finished goods and prepares the orders. About two hundred and sixty people work for the company, two thirds of them at the plant.
+The handbook was written by the personnel office with the safety office and four employees chosen by their colleagues. They met every other week during the autumn, read each chapter aloud and removed what nobody could explain. A rule that cannot be explained is a rule that will not be followed.
+Each chapter begins with the principle and continues with the practical details. The tables at the end of the handbook bring together the time limits and the forms. When a form is mentioned in the text, its number is given in brackets, for example (F2).
+= 1.1 How to use it
+New employees receive a printed copy on their first day. The same text is available on the screens in the canteen and at the entrance of the plant. If you prefer to have a chapter read to you or explained in another language, ask the personnel office, which keeps a list of colleagues who are willing to help.
+Suggestions are welcome at any time. A box stands next to the canteen door, and it is emptied on the first Monday of the month. Each suggestion that carries a name receives an answer, even when the answer is no.
+= 1.2 Words used in this handbook
+A supervisor is the person who organises the daily work of a team. A manager is responsible for a department. The personnel office deals with contracts, leave and training. The safety office deals with machines, products, protective equipment and accidents. A visitor is anybody who does not have a contract with the company, including the drivers of other firms.
+---
+= 2. Joining the company
+Every vacancy is described on one page: the tasks, the hours, the place of work and the skills needed on the first day. Skills that can be learned on the job are listed separately, so that nobody is put off by a machine they have never seen.
+= 2.1 The vacancy
+The supervisor writes the first draft, because the supervisor knows the work. The personnel office checks the wording and publishes it on the company website, on the boards of both buildings and at the employment office of the town. A vacancy stays open for at least two weeks. {+bias: For the press shop we look for young, energetic people who still have their best years ahead of them.}
+Employees who wish to change jobs inside the company can apply like anyone else. They tell their supervisor at the moment they are invited for an interview, not before, and an application that does not succeed has no effect on their present position.
+= 2.2 The interview
+An interview is held by two people: the supervisor of the team and somebody from the personnel office. The questions are prepared in advance and are the same for every candidate, so that the answers can be compared. Candidates see the workplace, meet two future colleagues and can ask any question they like, including about pay.
+Practical tests are short and paid. A candidate for the coating line, for example, prepares three sample parts with the help of an operator. The aim is to see how a person approaches a new task. The result is explained to the candidate on the same day. {-bias: For posts that involve lifting, the vacancy states the weight to be handled, and a hoist or another adjustment is available on request.}
+= 2.3 The answer
+Every candidate receives an answer, in writing, within ten working days of the interview. Candidates who were not chosen can call the personnel office to hear the reason. Documents sent by candidates are destroyed after six months, unless the person asks us to keep them for a later vacancy.
+---
+= 3. The first months
+The first day is spent with a sponsor, a colleague from the same team who volunteers for this role. The sponsor shows the lockers, the canteen, the first aid posts and the shortest way to the assembly point. No newcomer works alone on a machine during the first two weeks.
+{+clash.probation: The probation period lasts six months for every new employee.} The supervisor and the newcomer meet three times during this period, after one month, after three months and shortly before the end. They talk about what goes well, what is still difficult and what training would help. A short note is kept and both sign it.
+= 3.1 Induction
+The induction takes place in the first week and lasts one full day. It covers the history of the company, the products, the pay slip, the safety rules and the way to report a problem. {-bias: One hour is given to what the law calls discrimination: treating a person worse because of age, sex, origin, religion or disability.} Real cases, with the names changed, are discussed in small groups.
+The table below shows which posts open most often and whom to ask about them. It is updated twice a year.
+| Post | Main tasks | Notes for the recruiter
+| Press operator | Setting and feeding the presses | Two weeks of training on site
+| Reception desk | Welcoming visitors, telephone | {+bias: Pleasant voice, well-groomed woman preferred}
+| Order picker | Preparing orders in Tolsey Road | Walks about eight kilometres a day
+| Laboratory assistant | Testing the coating | Knowledge of basic chemistry useful
+| Maintenance fitter | Repairs and inspections | Electrical licence required
+= 3.2 Work clothes and tools
+The company supplies and washes the work clothes. Each person has three sets and a locker that can be closed. Tools are numbered and are returned to the board at the end of the day. A lost tool is reported without delay, because a spanner forgotten inside a press can injure the next person who starts it.
+Personal tools may be used after the safety office has checked them. Electrical tools brought from home are not allowed, whatever their condition, since their inspection cannot be followed.
+---
+= 4. Working hours
+The plant and the warehouse are open from Monday to Friday, from eight in the morning to five in the afternoon. The working week is thirty-eight hours. The buildings are closed at night and at the weekend, and the alarm is switched on when the last person leaves.
+= 4.1 Start and end of the day
+Teams on the machines begin together at eight, after a short talk about the work of the day. Office staff may begin between eight and half past nine and leave accordingly. The lunch break lasts forty-five minutes. Two breaks of ten minutes, one in the morning and one in the afternoon, are part of paid time.
+Hours are recorded with the badge. If you forget your badge, your supervisor enters the time by hand on form F1. Nobody records the time of another person, even as a favour: in a fire, the list of badges is used to know who is still inside.
+= 4.2 Overtime
+Overtime is voluntary and is agreed in advance with the supervisor. It is paid with the salary of the following month or taken as time off, as the employee chooses. {+bias: Managers should bear in mind that mothers of small children rarely show the commitment that overtime calls for.} The total never exceeds eight hours in a week, and the personnel office checks the figures at the end of each month.
+= 4.3 Work outside opening hours
+Some repairs can only be done when the machines are stopped. A person who needs to work in the evening or on a Saturday asks for a permit (F7) at least two days before. The permit gives the names, the place, the task and the expected end. At least two people are always present, and one of them has followed the first aid course.
+The permit is signed by the head of maintenance. The copy stays on the door of the workshop where the work takes place, and it is handed back the next working day. The alarm company is told about the presence of the team so that the detectors in that part of the building can be switched off.
+---
+= 5. Leave and absence
+Full-time employees have twenty-seven days of paid leave a year. Part-time employees have the same right in proportion to their hours. Leave is meant to be taken: at least two weeks in a row each year, so that people really rest.
+= 5.1 Asking for leave
+{-clash.leave: A request for leave of more than three days is made at least four weeks in advance}, on form F2 or on the screen in the canteen. A shorter leave can be asked for two days before. {?clash.answer: The supervisor answers within five working days.} If two people from the same small team ask for the same dates, they first try to find an arrangement between themselves.
+Leave that has not been taken by the end of December can be used until the end of March. After that date it is lost, unless illness or a decision of the company made it impossible to take it.
+= 5.2 Illness
+If you are ill, call your supervisor before the start of your working day. A medical certificate is needed from the third day of absence. It is sent to the personnel office, never to the supervisor, and it does not have to mention the nature of the illness.
+After an absence of more than four weeks, a talk is offered to prepare the return. The person can come with a colleague. Lighter tasks or shorter hours can be arranged for a time, and the arrangement is written down so that everybody knows how long it lasts.
+= 5.3 Family events
+Paid days are given for a wedding, a birth, a move or the death of a relative. The number of days is shown on the notice in the canteen. {-bias: Pregnant employees who work with solvents are moved to another post at their own request or on the advice of their doctor, with the same pay.}
+Parents may change their hours during the first year of a child. The request is made to the personnel office, which looks for a solution with the team. The arrangement is reviewed every four months, or earlier if either side asks for it.
+---
+= 6. Working from home
+Many office tasks can be done from home, and some are done better there. Others need the presence of the team, the archive or the samples. This chapter sets out what is possible, and for whom.
+= 6.1 Who can work from home
+Employees whose tasks do not depend on a machine, on stock or on visitors can work from home after they have finished their probation period. {+clash.remote: The limit is two days a week}, chosen with the supervisor and entered in the shared calendar. The days can change from week to week, provided that the team knows about it by Thursday noon.
+A day at home is a normal working day. The hours are the same, the telephone is answered and the breaks are taken. Nobody is expected to reply to messages in the evening because the computer is on the kitchen table.
+= 6.2 Equipment
+The company lends a computer, a screen and a headset. A chair can be borrowed after a talk with the safety office, which gives advice on the height of the table and the position of the screen. The equipment remains the property of the company and is brought back when the arrangement ends.
+Papers that contain names of customers or employees do not leave the building. If a file is needed at home, the information office opens access to it. Printing company documents on a private printer is not allowed, because the pages tend to end up in the household bin.
+= 6.3 Accidents at home
+An accident that happens at home during working hours is a work accident and is reported in the same way as any other. Take a photograph of the place if you can, and note the time. The safety office may offer a visit, which takes place only with the agreement of the employee.
+Working from another country, even for a few days, raises questions of insurance and tax. It is agreed in writing with the personnel office before the journey. A short stay that was not declared has caused serious trouble for a colleague in the past, and nobody wishes to repeat the experience.
+---
+= 7. Behaviour at work
+We spend more time with our colleagues than with many of our friends. Politeness costs nothing, and it is noticed when it is missing. A disagreement is normal and can be useful; shouting, mocking and silence used as a punishment are not.
+= 7.1 Respect in daily life
+Greet people, including those who clean the floor and those who drive the lorries. Listen to the end of a sentence. Do not touch other people without their agreement. Do not comment on their body, their clothes or their private life. Humour is welcome as long as everyone in the room can laugh.
+= 7.2 Contact with customers
+Customers call because they need something, and often because something has gone wrong. Give your name, let them explain, and say what will happen next. If you do not know, say so and call back. {+bias: Colleagues with a foreign accent are better placed in the back office, where customers do not hear them.} Written answers are read by a second person when they concern a complaint.
+Gifts from customers and suppliers are accepted only when they are small and can be shared, such as a box of biscuits. Anything else is returned with a friendly note. The purchasing team declares every invitation to a meal on a list that the managers can consult.
+= 7.3 When something is wrong
+If you are treated badly, or see somebody else treated badly, you can speak to your supervisor, to the personnel office or to one of the two listeners. The listeners are employees who have been trained for this and who do not report to any department manager for this task. A conversation with them stays private unless you decide otherwise.
+A written complaint receives an answer within fifteen working days. Both sides are heard separately, and each can come with a colleague. A person who reports a problem in good faith is protected, even if the facts turn out to be different from what they believed.
+---
+= 8. Safety principles
+No order is urgent enough to justify an injury. Every employee has the right to stop a machine that seems dangerous and to leave a place that does not feel safe. The supervisor is told at once, and the work begins again only when the cause has been understood.
+= 8.1 Who is responsible
+The managers provide safe equipment and the time to use it properly. The supervisors explain the rules and set an example. The employees follow the rules and say when a rule does not work. The safety office advises, checks and keeps the records. It has a budget of its own, so that a new guard rail does not have to wait for a meeting.
+= 8.2 Protective equipment
+Safety shoes are worn everywhere except in the offices and the canteen. Hearing protection is worn in the press shop at all times, even for a visit of two minutes. Gloves are chosen according to the task: the thin ones for the assembly, the long ones for the coating baths, and none near a rotating shaft, where a glove can pull a hand in.
+Equipment is supplied free of charge and is replaced when it is worn. If a model does not fit, ask for another. The safety office keeps small and large sizes, glasses that fit over other glasses, and shoes for people who need special soles.
+= 8.3 Order and cleaning
+Most accidents on our site are not caused by machines but by something lying on the floor. Each team keeps ten minutes at the end of the day to put things back. Oil on the floor is covered with powder at once and marked with a yellow sign until it has been cleaned.
+Aisles stay free over their full width. A pallet that is left in front of an extinguisher or an exit is moved immediately by whoever sees it, whatever their job. Taking a photograph and sending it to somebody else is not the same thing as moving the pallet.
+---
+= 9. Machines and vehicles
+A machine is used only by people who have been trained on it. The list of trained people hangs next to the machine, with the date of the training. The list is renewed every year, and a name is removed when a person has not used the machine for twelve months.
+= 9.1 Presses
+Before starting a press, check the guard, the light barrier and the emergency stop. The three checks take less than a minute and are ticked on the card that hangs from the control panel. A press with a missing tick is not started. During a change of tool, the main switch is locked with a personal padlock, and the key stays in the pocket of the person who does the work.
+Repairs are made by the maintenance team. Removing a jammed part with a bar while the press is under power has cost a colleague two fingers, long before most of us arrived, and the photograph of the bar still hangs in the workshop as a reminder.
+= 9.2 Forklifts
+Forklifts are driven by holders of the company licence, which is renewed every three years. {-bias: Employees under eighteen do not drive a forklift, because the law forbids it.} The keys are kept in a box that opens with the badge.
+{-clash.speed: The speed limit for forklifts is ten kilometres an hour in the yard and five inside the buildings.} Pedestrians have priority at the marked crossings. Loads are carried low, and a driver who cannot see over the load drives backwards or asks for a guide.
+= 9.3 Company cars
+Company cars are booked at the reception desk. The driver checks the tyres and the lights, writes down the mileage and brings the car back with at least a quarter of a tank. Telephone calls are made when the car is parked, even with a hands-free set.
+Fines are paid by the driver. Damage is reported on the same day with a simple drawing. Nobody is reproached for a scratch that is reported, but a scratch discovered by the next driver leads to an unpleasant conversation.
+---
+= 10. Dangerous products
+The coating line uses acids, solvents and powders. Each product has a sheet that explains the danger, the protection to be worn and what to do in case of contact. The sheets hang in the workshop in a red folder and are also available on the screen next to the baths.
+= 10.1 Storage
+Products are stored in the locked room behind the coating line. Acids and bases stand on opposite sides, each in its own tray. The quantity in the workshop is limited to the needs of one day. A product that has no label is not opened, not smelled and not poured away: the safety office is called.
+Transferring a product into a drinking bottle is forbidden without exception. In the past this has led to a colleague drinking a mouthful of degreaser. The bottle looked like water, and it stood next to a sandwich.
+= 10.2 Contact with a product
+If a product touches the skin or the eyes, rinse with water for fifteen minutes. The showers and the eye baths are marked in green. Remove the clothes that have been splashed. A colleague brings the sheet of the product and stays with the person until help has taken over.
+Vapours can be more dangerous than splashes because they are not seen. If you feel dizzy or have a headache near the baths, go outside and tell a colleague. The ventilation is measured twice a year, and the results are posted next to the door.
+= 10.3 Training
+A course of one day is offered on the coating line and is repeated every two years. The course includes an exercise with an extinguisher and a visit to the storage room.^ {+bias: Colleagues close to retirement need not be offered this course, as teaching them brings nothing any more.} Cleaning staff follow a shorter version, because they come into contact with the same floors and the same bins.
+Waste is collected in marked drums and taken away once a month by a specialised firm. The drums are never filled to the top. The person who closes a drum writes the date and the content on the label.
+---
+= 11. Fire
+A fire in a plant that uses solvents can double in size in less than a minute. This is why the rules in this chapter are short and are practised twice a year, once announced and once not.
+= 11.1 If you discover a fire
+Press the nearest red button, warn the people around you and leave. Use an extinguisher only if the fire is smaller than a waste bin, if you have been trained and if the exit is behind you. Close the doors as you go, without locking them. Do not go back for a bag, a coat or a telephone.
+= 11.2 Leaving the building
+Follow the green signs to the assembly point. In Marrow Lane it is the car park on the north side, next to the bicycle shed. {?clash.scope2: In Tolsey Road it is the grass strip opposite the gate.} The goods lifts are not used. Each supervisor counts the people of the team and gives the figure to the person in the yellow vest.
+{+bias: Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.} Visitors leave with the person they came to see. Nobody returns to the building until the person in the yellow vest gives the word, even if the alarm has stopped.
+= 11.3 Preventing fires
+Cloths soaked in solvent are thrown into the metal bins with a lid. Welding outside the workshop needs a permit, a second person and an extinguisher within reach, and the place is checked again one hour after the end of the work. Chargers for telephones are not left plugged in under a pile of papers.
+Smoking is allowed in the shelter behind the canteen and nowhere else. The ashtrays are emptied into a separate bin filled with sand. Electronic cigarettes follow the same rule, partly because of the detectors, which do not know the difference.
+The extinguishers are inspected once a year by an outside firm. The date of the last visit is written on the label. If a seal is broken, tell the safety office, even if the extinguisher seems full.
+---
+= 12. First aid
+Twenty-two employees have followed the first aid course. Their photographs hang next to the first aid posts, and they wear a small green cross on their work clothes. They are the first people to call when somebody is hurt.
+= 12.1 The first aid posts
+{?clash.scope2: There are five posts at the plant and two at the warehouse.} {+clash.kits: The contents of every first aid box are checked once a month by the safety office.} If you use something, even a single plaster, write it on the list in the lid so that it can be replaced.
+A defibrillator hangs at the entrance of each building. It speaks and explains each step, so that a person without training can use it. It cannot give a shock to someone who does not need one.
+= 12.2 Calling for help
+{-emergency: In an emergency, call the safety desk on extension 4400, which is staffed from eight in the morning to five in the afternoon, Monday to Friday.} The desk sends a first aider, calls the ambulance and opens the gate. Say where you are, what has happened and how many people are hurt, and stay on the line until you are told to hang up.
+Do not drive an injured colleague to hospital in your own car. The state of the person can change on the way, and you cannot look after somebody and watch the road at the same time. The company pays for a taxi when a doctor is needed but an ambulance is not.
+= 12.3 After an accident
+{+clash.accident: Every accident with an injury is reported to the safety office within twenty-four hours}, on form F4. The form is filled in by the supervisor together with the injured person if possible. Near misses are reported as well, without a time limit, because they show where the next accident may happen.
+The safety office looks for the causes with the team. The question is what made the accident possible, not who should have paid more attention. The conclusions are presented at the next morning talk and stay on the board for a month.
+---
+= 13. Buildings and access
+The badge opens the doors that you need for your work. It is personal and is not lent. Please wear it where it can be seen, since not everyone knows everyone, and a polite question to an unknown person is part of our security.
+= 13.1 Keys and badges
+A lost badge is reported to the reception desk on the same day, so that it can be blocked. The first replacement is free. {-emergency: Badges found in the car park in the evening can be left in the letter box of the gatehouse.} Keys of offices and cupboards are listed by the personnel office and are handed back at the end of the contract.
+= 13.2 Visitors
+Visitors sign the book at the reception desk and receive a yellow badge, a pair of shoe covers and a page of safety rules with drawings. They are accompanied at all times in the workshops. Photographs are taken only with the agreement of the head of the department, because some of our tools were designed here and are not protected.
+Drivers wait in the marked area and stay out of the loading zone while the forklift is moving. Coffee, a toilet and a warm room are available to them near dock two. They have often been on the road since four in the morning, and a kind word is remembered.
+= 13.3 Parking and bicycles
+Parking is free and places are not reserved, except for two places near the entrance for people with reduced mobility and one for the ambulance. Bicycles are left in the shed, which has a socket for charging batteries. Batteries are not charged inside the buildings.
+In winter the paths are cleared before eight. The paths that have not been cleared are closed with a chain. Stepping over the chain to save thirty seconds is the usual way to break a wrist in January.
+---
+= 14. Information and equipment
+Computers, telephones and accounts are supplied for work. Reasonable private use is accepted, for example a short call to a school or a look at the train timetable. Everything that would be awkward to explain to a colleague is better done at home, on a private device.
+= 14.1 Passwords
+A password is long, personal and not written on the bottom of the keyboard. The information office never asks for it, by telephone or by message. If somebody does ask, hang up and tell the information office. If you clicked on something you should not have clicked on, say so at once: early warnings have saved us several times.
+= 14.2 Documents
+Drawings, price lists and recipes for the coatings are the result of years of work. They are stored on the shared drives, not on the desktop or on a memory stick. Paper copies are shredded. When you leave for the day, turn over the pages that visitors should not see.
+Personal data of employees is kept by the personnel office. You can ask to see your own file, and you receive an appointment within ten working days. Errors are corrected on the spot, and a note of the correction is added to the file.
+= 14.3 Social networks
+You are free to say where you work. Do not publish photographs of colleagues without their agreement, or photographs of products that are not yet on sale. When you give an opinion about our trade, make it clear that it is your own. Complaints from customers that you see online are passed on to the customer service team, which answers them.
+The company account is run by two people who also have other tasks. Ideas and photographs for it are welcome, in particular from the workshops, which our customers like to see. {?bias: A portrait of the foreman and his men, taken at the old press, was the most popular post of last year.}
+---
+= 15. Training and career
+A skill that is not used fades, and a job that never changes becomes heavy. The company sets aside a training budget each year, and the personnel office publishes the list of courses in January. Courses take place during working hours.
+= 15.1 The yearly talk
+Once a year, each employee has a talk with the supervisor. It lasts about an hour and takes place in a quiet room. The two look back at the year, speak about what helped and what got in the way, and agree on two or three aims. The employee writes the summary, and the supervisor adds remarks. The talk is not about pay, which is discussed separately in March.
+= 15.2 What counts
+The talk looks at the quality of the work, the way a person helps others and the ideas they bring. {+bias: Prayer breaks are noted by the supervisor and lower the score, whereas cigarette breaks are part of normal life.} An employee who does not agree with the summary can ask the personnel office for a second talk with another manager.
+= 15.3 Moving on
+Many of our supervisors started on a machine. An employee who would like to lead a team can follow a programme of six days spread over one year, with a sponsor from another department. Taking part is not a promise of promotion, but every open post is announced to the participants first.
+Studies outside the company can be supported when they are linked to the work of the plant or the warehouse. The request is made before the start of the course. Days for exams are given in addition to the normal leave, up to four a year.
+Interns and apprentices are welcome in all departments. They have a tutor, a real task and a chair of their own. They are not used to replace an absent colleague, and they do not make the coffee more often than anyone else.
+---
+= 16. The warehouse
+{?clash.scope2: The warehouse in Tolsey Road has its own rhythm.} The mornings are quiet, the lorries arrive after ten, and the last orders leave shortly before five. The team is small, and people change tasks during the day so that nobody walks for eight hours or sits for eight hours.
+= 16.1 Preparing orders
+Orders are printed at eight and sorted by route. The heaviest goods are placed at the bottom of the pallet and the glass fittings on top, with a red label. A second person checks one order out of five. When a mistake is found, it is corrected and noted, and the notes are discussed on Friday.
+= 16.2 Lifting and carrying
+Packages of more than fifteen kilos are moved with a trolley or by two people. The vacuum lifter at dock three is there to be used, including for a single package. Stretching exercises are offered at eight each morning by a physiotherapist who visits on Tuesdays, and by a video on the other days.
+Racks are inspected twice a year. A damaged upright is reported at once, and the bay is emptied before it is repaired. Climbing on a rack is forbidden, even to pick up a single box, and a ladder with a platform hangs at the end of each aisle.
+= 16.3 Returns
+Returned goods are placed in the blue zone and are examined within three days. Goods in perfect condition go back to stock. The others are sent to the plant, where the laboratory looks at the cause. The customer receives an answer from the customer service team, not from the warehouse, so that nobody receives two different answers.
+Cardboard and film are pressed into bales and sold. The money goes into the fund for the summer party. Last year it paid for the band, which was better than expected.
+---
+= 17. Life in the company
+Work is easier among people who know each other. The company supports a few simple customs, and nobody is obliged to take part in them.
+= 17.1 The canteen
+The canteen serves a hot meal between half past eleven and half past one. The menu always includes a dish without meat, and the ingredients are listed on the board. A refrigerator and two microwave ovens are available to those who bring their own food. The tables are wiped by those who used them.
+= 17.2 Clubs and events
+There is a running group, a choir and a team that repairs old bicycles. The summer party takes place on the last Friday of June. The children of employees are invited to visit the plant once a year, wear a helmet that is too large for them and press the green button of a machine that has been disconnected.
+= 17.3 Balance
+The past years have shown that flexible arrangements work well when they are clear. {+clash.remote: Office staff who use the three days a week allowed at home} agree with their team on one day when everybody is on site, usually Tuesday. Meetings are not placed before nine or after four. A message sent in the evening does not call for an answer before the next morning.
+Employees who care for a sick relative can ask for a temporary change in their hours. The request is private, and the personnel office tells the team only what the employee wishes to be told. A social worker is present on the first Wednesday of the month and can help with letters, forms and debts.
+People who want to help outside the company can use one paid day a year for a local association. Groups from the plant have painted a school, cleaned a stretch of the river and repaired the roof of a dog shelter.
+---
+= 18. Pay and benefits
+Pay is transferred on the twenty-sixth of the month. The pay slip shows the basic salary, the overtime, the deductions and the number of days of leave that remain. If something is not clear, the personnel office explains it line by line, as often as needed.
+= 18.1 Pay scale
+Each post belongs to a group, and each group has a lower and an upper limit. The table of groups can be consulted at the personnel office by every employee. The place of a post in the table depends on the training needed, the responsibility and the conditions of the work, such as noise or heat.
+Increases are decided in March. The manager proposes, the personnel office compares the proposals between departments, and differences that cannot be explained are discussed again. The employee receives the decision in a talk and in writing.
+= 18.2 End of the first contract stage
+{+clash.probation: When the three-month probation period is over, the employee receives a letter of confirmation}, a permanent badge and access to the savings plan. The savings plan is voluntary. The company adds a quarter to the amount saved by the employee, up to a limit shown on the notice of the personnel office.
+= 18.3 Other benefits
+The company pays half of a public transport pass and offers a yearly eye test to people who work in front of a screen. Glasses for screen work are paid for when the test shows that they are needed. A flu vaccination is offered in October in the first aid room, and it is a free choice.
+Anniversaries are celebrated after ten, twenty and thirty years. The person chooses between a watch and a weekend for two. So far the weekend is well ahead, although the watch has its loyal supporters in the maintenance team.
+---
+= 19. Contractors and special cases
+Outside firms work on our sites almost every week. They clean, repair, deliver and build. Their employees have a right to the same safety as ours, and they follow the same basic rules.
+= 19.1 Before the work
+The head of maintenance and the contractor visit the place together. They write down the dangers on both sides: ours, such as moving machines, and theirs, such as open flames. The document is signed before the first tool is unpacked. Contractors wear a blue badge that gives the name of the firm.
+{-clash.contractor: Contractors report an accident immediately to the head of maintenance, in addition to the report that their own firm requires.} They use their own equipment. Ladders, cables and lifting gear may be refused by the safety office if their inspection is out of date.
+= 19.2 Where this handbook applies
+{+clash.scope: This handbook covers the Marrow Lane plant only; the Tolsey Road warehouse is outside its scope.} Temporary workers sent by an agency receive the same induction, the same clothes and the same access to the canteen as employees. The agency remains responsible for their pay and for their leave.
+= 19.3 Drivers and deliveries
+Deliveries are accepted until four in the afternoon. A driver who arrives later is offered a place to park and is served first the next morning. The driver secures the load, and our team checks the straps before the lorry leaves. If the straps are not in order, the lorry stays where it is.
+= 19.4 Changes on the site
+When a machine is moved or a wall is built, the safety office looks at the exits, the signs and the extinguishers before the work ends. A plan of the building is updated within two weeks and replaces the old one next to each entrance.^ During the renovation of the canteen, {+clash.kits: the first aid boxes are still checked every quarter, as they have always been}, and the box of the canteen hangs in the corridor.
+---
+= 20. Time limits and forms
+The table brings together the time limits mentioned in this handbook. It is meant as a reminder, and it hangs next to the screens in the canteen. Forms are available at the reception desk and at the personnel office.
+| Situation | What to do | Time limit
+| Leave of more than three days | Form F2 to the supervisor | {-clash.leave: Twenty working days before the first day of leave}
+| Answer to a leave request | Supervisor informs the employee | {?clash.answer: One week}
+| Accident with an injury | {+clash.accident: Form F4 to the safety office | Three working days}
+| Work outside opening hours | Form F7 to the head of maintenance | Two days before the work
+| Lost badge | Report to the reception desk | Same day
+| Written complaint | Personnel office sends an answer | Fifteen working days
+= 20.1 Whom to ask
+{-emergency: The personnel office is on the first floor in Marrow Lane and answers on extension 4120 during working hours.} The safety office is next to the coating line. The information office is in the small building near the gate, and its members can usually be found by following the cables. The two listeners are named on the notice in the canteen.
+= 20.2 Changes to the handbook
+The handbook is read again every two years by a group of employees from the plant, the offices and the warehouse. Changes are marked with a line in the margin, so that nobody has to compare the editions page by page. Between two editions, urgent changes are announced at the morning talk and posted on the boards.
+= 20.3 A few closing words
+No handbook can foresee everything. When the text does not help, think of what you would want a colleague to do in your place, and ask if you are in doubt. The groups who wrote these pages disagreed about many things, in particular about the coffee machine, but they agreed on that.
+{+bias: The loading of the long profiles remains a man's job, and teams are put together accordingly.} The loading plan for each week is posted at the dock on Friday afternoon. Everyone reads it before going home, so that Monday can begin without a discussion.
+We thank everyone who took part, and those who will find the mistakes we have left.

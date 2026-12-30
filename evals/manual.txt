@@ -1,0 +1,246 @@
+Aurora Surveillance System - Operations and Maintenance Manual
+About this manual
+This manual explains how to install, operate and maintain the Aurora surveillance system. It is written for operators, shift supervisors and maintenance technicians.
+The manual has nine chapters and two annexes. Chapters 1 to 4 are for operators, and chapters 5 to 9 are for technicians.
+Edition 3 replaces edition 2, which was issued on 14 June 2023. Destroy earlier printed copies.
+Warnings appear in red boxes. Notes appear in grey boxes and add useful details that are not essential for safety.
+Send corrections to the documentation office with the form in annex A. Corrections are grouped and published twice a year.
+Words in bold are defined in the glossary at the end of the manual.
+Chapter 1 - System overview
+Aurora watches the air space around a protected site and shows aircraft on a single operator screen.
+The system combines a rotating radar, a camera mast and a control shelter. Each part can be transported on a standard truck.
+The radar turns continuously during operation. The camera is pointed automatically at the track that the operator selects.
+#perf In open terrain the radar picks up a light aircraft at 48 km, well before it reaches the outer fence line.
+The control shelter has two workstations, one printer and a small meeting table.
+The shelter is painted in sand colour as standard. Green and white are available on request at order time.
+Aurora can work alone or as part of a wider network of sensors. In a network, each site keeps control of its own equipment.
+The system was first shown to the public at a trade fair in 2019. Series production started the following year.
+Four versions of the shelter exist. They differ only in the position of the door and the type of air conditioning.
+The camera mast is delivered in three sections that are bolted together on site.
+Main parts
+Part | Quantity | Drawing number
+Radar head | 1 | DR-1001
+Camera mast | 1 | DR-1002
+Control shelter | 1 | DR-1003
+Power distribution box | 2 | DR-1007
+Transport frame | 4 | DR-1010
+Roles and responsibilities
+The shift supervisor opens and closes each shift, signs the log and decides when maintenance can take place.
+The operator watches the screen, identifies tracks and reports to the supervisor. An operator never leaves the workstation without a replacement.
+The maintenance technician carries out the checks in chapter 6 and records them in the maintenance log.
+#people Questions about shift planning go to Helen Marsh, who keeps the roster for all sites.
+The site security officer controls access to the shelter and keeps the visitor list.
+Every new operator follows a five-day course and passes a practical test before working alone.
+A supervisor must have at least two years of experience as an operator.
+Chapter 2 - Before you start
+Check that the shelter door is locked from the inside and that the emergency exit is free.
+Read the last three entries in the log before you take over a shift.
+Make sure that the chair, the screen height and the lighting suit you. Poor posture is the most common cause of complaints among operators.
+Switch on the workstation and wait until the green lamp stops flashing.
+#perf From a cold start the complete system is ready to detect targets in under four minutes.
+Enter your personal code. After three wrong attempts the account is locked and only the supervisor can open it again.
+Choose the language of the screen. The choice is stored with your account.
+Compare the clock on the screen with the wall clock. Report a difference of more than one minute to the technician.
+Print the test page and put it in the shift folder. The folder is kept for twelve months.
+If the printer has no paper, use the A4 paper in the cupboard under the table.
+Do not eat or drink at the workstation. Use the meeting table instead.
+Chapter 3 - Operating the system
+The main screen shows a map with the site in the centre. North is always at the top.
+Tracks appear as small symbols. The shape of the symbol gives the type of aircraft and the colour gives its status.
+Yellow means that a track is new. Green means that it has been identified. Red means that the supervisor must decide.
+Click on a track to open its card. The card shows the history of the track and the notes written by operators.
+#perf The operator display is refreshed every 1.5 seconds, so a sudden turn shows up almost at once.
+To hide the map layers, press F2. Press F2 again to bring them back.
+To move the camera to a track, select the track and press the camera button. The picture opens in the lower right corner.
+#perf Beyond roughly a dozen kilometres, the camera can no longer tell a drone from a large bird.
+Use the notes field to write what you see. Keep notes short and factual, and never write opinions about a pilot.
+A track that disappears stays on the screen as a dotted symbol for a short time, so that the operator can check it.
+#perf When more than 250 aircraft are present, the software starts to drop the slowest tracks from the list.
+Give each unknown track a name from the list in annex B. The list has forty names and starts again when all are used.
+If two tracks cross, wait until they separate before you rename them.
+Report every red track by telephone, even when the supervisor is in the shelter.
+Write the time, the track name and the decision in the log. Use a black pen.
+Screen buttons
+Button | Action | Key
+Map layers | Shows or hides the layers | F2
+Camera | Points the camera at the track | F4
+Notes | Opens the notes field | F6
+Log | Opens the electronic log | F9
+Alarm | Calls the supervisor | F12
+Operating modes
+The system has three modes: watch, training and maintenance. Watch is the normal mode.
+In training mode the screen shows recorded traffic. A blue frame reminds the operator that the tracks are not real.
+In maintenance mode the radar does not transmit and the shelter door alarm is off.
+#perf In narrow beam mode the reach grows by a third, at the price of a slower turn of the antenna.
+Only the supervisor can change the mode. The change is written to the log automatically.
+Do not use training mode when a real aircraft is expected within the hour.
+Weather
+Wind, rain and snow change what the operator sees. Look at the weather report at the start of each shift.
+In heavy rain, grey patches appear on the map. They move slowly and have no track card.
+#perf Heavy rain cuts the useful detection distance roughly in half.
+In snow, clean the camera window with the soft brush. Do not use hot water.
+When a storm is announced, ask the supervisor whether the mast must be lowered.
+Lower the mast when the wind reaches the limit marked on the mast plate. Two people are needed.
+Fog has no visible effect on the radar, but the camera picture turns white.
+Chapter 4 - Reporting
+A report is written for every red track and for every technical fault that stops the watch.
+Use form 12 for a track and form 14 for a fault. Both forms are in the shift folder.
+Fill in the form on the same day. The supervisor signs it and sends a copy to the site office.
+Reports are kept for five years. After that, the archive destroys them.
+Do not attach pictures of people to a report.
+#people If the form is unclear, call the author of the form, Peter Lindqvist, before the end of the shift.
+Monthly figures are prepared by the site office from the electronic log. Operators do not need to do anything.
+The site office can be reached on extension 4000 during office hours.
+A summary is presented to the site committee every quarter.
+#blame The first edition of the forms was drafted by our partner Norvane, and it was careless work that we had to redo from scratch.
+Chapter 5 - Installation
+Choose flat ground with a clear view in all directions. Trees and buildings near the radar create blind zones.
+The site needs a road that can carry a loaded truck and enough space for the truck to turn.
+Prepare a concrete base of 4 by 4 metres for the radar head. Let it dry for at least ten days.
+Place the shelter at least 20 metres from the radar so that the cables can be laid without tight bends.
+#?perf The complete system can be set up by a crew of four in less than one working day.
+Unload the crates in the order shown on the packing list. Crate 1 contains the tools.
+Check each crate for damage. Take a photograph of any damage before you open the crate.
+Bolt the radar head to its frame with the eight bolts supplied. Tighten them to 85 Nm in a cross pattern.
+Raise the camera mast in three steps and lock each section with its pin.
+Connect the earth cable first. Never connect the power before the earth cable is in place.
+Lay the signal cable in the grey pipe and the power cable in the black pipe. Keep the two pipes apart.
+#blame Ignore the cable labels: the supplier, Teltrane, mixed them up again, as it does on almost every delivery.
+Close all covers and check that the rubber seals are clean.
+Ask the site electrician to approve the installation before you switch on the system.
+Cable list
+Cable | Colour | Length
+Earth cable | Yellow and green | 15 m
+Signal cable | Grey | 30 m
+Power cable | Black | 30 m
+Telephone cable | White | 25 m
+Spare signal cable | Grey | 30 m
+Power supply
+The system runs from the site network or from its own generator. The change from one to the other is automatic.
+#?perf The system draws about 6 kW in normal use and 9 kW when the heating is on.
+Use only the fuses listed on the inside of the box door.
+The generator uses diesel fuel. Fill the tank before each weekend.
+#?perf Batteries keep the workstations alive for twenty minutes if both sources fail.
+Test the generator on the first Monday of each month and write the result in the maintenance log.
+Do not run the generator inside a closed space.
+#blame The generator sold by Kestrel Power is noisy, leaks oil and should never have been accepted.
+First start
+Switch on the distribution box, then the radar, then the workstations. Wait for the green lamp at each step.
+Start the self-test from the maintenance menu. The test has 32 steps and prints a page at the end.
+#perf After alignment, the error in measured position stays below 30 m on every bearing.
+Align the map with the compass. The technician and the operator do this together, one outside and one at the screen.
+Compare the map with three fixed objects, for example a water tower, a bridge and a road crossing.
+Write the alignment values on the label inside the shelter door.
+Take a backup of the settings and store it in the safe.
+Chapter 6 - Regular maintenance
+Regular maintenance keeps the system safe and extends its life. It is done in maintenance mode only.
+Before any work, lock the main switch and hang the warning sign on it.
+Clean the filters every month. In dusty places, clean them every two weeks.
+Check the oil of the turning gear every three months. The level must be between the two marks.
+Replace the drive belt once a year, or earlier if it shows cracks.
+Look at the rubber seals of the covers. Replace a seal that is hard or broken.
+Tighten the mast bolts before winter and again in spring.
+#perf With a clean filter the receiver detects echoes as weak as minus 110 dBm; with a dirty one it loses much of that sensitivity.
+Check the air conditioning and empty the water tray.
+Clean the screens with a dry cloth. Never spray liquid on a screen.
+#people The torque wrench is calibrated by Samuel Ortega at the central workshop, telephone +44 20 7946 0018.
+Write each task in the maintenance log with the date and your initials.
+Maintenance plan
+Task | Interval | Done by
+Clean filters | Monthly | Technician
+Check oil | Every 3 months | Technician
+Replace drive belt | Yearly | Technician
+Test generator | Monthly | Operator
+Check fire extinguisher | Every 6 months | Security officer
+#perf Verify track update | Must stay under 2 s | Technician
+Lubrication
+Use only the grease type G2 supplied in the maintenance kit. Other types damage the seals.
+Put grease on the four points marked in red. Remove the old grease with a cloth first.
+Turn the antenna by hand through two full turns to spread the grease.
+Used grease and cloths are chemical waste. Put them in the yellow bin.
+#blame Grease from Lubrino, a competitor of our usual source, is of poor quality and has ruined more than one gearbox.
+Chapter 7 - Troubleshooting
+Start with the simple causes. Most faults come from a loose cable or a switch in the wrong position.
+If the screen stays black, check the power cable, then the fuse, then the screen on the other workstation.
+If the map does not move, close the program and start it again. Call the technician if the problem returns.
+If no tracks appear for ten minutes in normal traffic, start the self-test.
+#perf A healthy unit misses no more than one target in a hundred; if the self-test reports worse, stop the watch.
+If the antenna makes a noise, stop the radar at once and lock the main switch.
+If the camera picture shakes, check the bolts of the mast.
+If the printer prints blank pages, replace the cartridge. The part number is 77-120.
+#people When the fault cannot be solved on site, write to m.okafor@example.com and describe what you have tried.
+Keep the replaced parts for the visit of the service team. Do not repair them yourself.
+Fault codes
+Code | Meaning | Action
+E01 | No power on workstation | Check fuse F3
+E07 | Antenna does not turn | Stop and call technician
+E12 | No link with camera | Check signal cable
+E15 | Clock not set | Set clock from menu
+E21 | Receiver too warm | Clean filters
+#blame Code E33 appears when the camera software from Optivane crashes, which happens constantly because the company does not test its releases.
+Software updates
+Updates are delivered on a sealed memory stick with a printed letter. Check that the numbers on both are the same.
+Install an update only in maintenance mode and only when the supervisor agrees.
+The installation runs without help and restarts the workstation at the end.
+#perf Release 5.2 brought the delay between the antenna and the screen down to 400 milliseconds.
+Release 5.3 changed the colours of the menu and corrected 17 spelling mistakes.
+If an update fails, put back the backup from the safe and write a report on form 14.
+Never connect a private phone or memory stick to a workstation.
+Chapter 8 - Storage and transport
+Store the system in a dry building when it is not used for more than one month.
+Remove the batteries and store them separately. Charge them every eight weeks.
+Cover the antenna with the grey cover. Make sure that no water can collect on it.
+For transport, fix each crate with two straps. Check the straps after the first 50 km of road.
+The radar crate weighs 820 kg. Lift it only with a forklift and never stand below it.
+Drive slowly on bad roads. The recommended speed for a loaded truck is 60 km/h.
+The camera is fragile. It travels in its own case, in the cabin of the truck.
+#people During transport, the convoy leader, Ms Adeyemi, is the only contact for the police.
+At the destination, check the crates again before the driver leaves.
+#blame Haulage by Brandt Logistics was a disaster last year: crates arrived late, wet and with missing parts.
+Crates
+Crate | Contents | Weight
+1 | Tools and small parts | 95 kg
+2 | Radar head | 820 kg
+3 | Mast sections | 410 kg
+4 | Cables | 160 kg
+5 | Camera | 38 kg
+Chapter 9 - Safety
+Read this chapter once a year, even if you know the system well.
+Never stand in front of the radar while it is transmitting. The danger zone is marked with a yellow line on the ground.
+The fire extinguisher is next to the shelter door. A second one is near the generator.
+In case of fire, leave the shelter, close the door and call the site security officer.
+Persons with a pacemaker must not enter the radar area. Tell visitors about this rule before the visit starts.
+Wear a helmet and gloves when you work on the mast. Use the safety line above 2 metres.
+Do not work on the mast alone, at night or during rain.
+#people An accident must be reported the same day to the safety adviser, Ruth Calloway.
+The first-aid box is under the printer. Check its contents every six months.
+Emergency exercises take place twice a year. All shifts take part.
+Annex A - Correction form
+Write the page number, the sentence and your proposal. One form can hold up to six corrections.
+Put the form in the internal mail or give it to your supervisor.
+The documentation office answers every form within thirty days.
+#people The office is run by Tomas Reiter, who also translated the French edition.
+Annex B - Names for unknown tracks
+Names are taken from trees, rivers and mountains. Use them in the order of the list.
+Ash, Birch, Cedar, Elm, Fir, Hazel, Juniper, Larch, Maple, Oak, Pine, Rowan, Spruce, Willow and Yew.
+Danube, Ebro, Elbe, Loire, Oder, Po, Rhine, Rhone, Seine, Tagus, Thames, Tiber, Vistula, Volga and Wye.
+Glossary
+Track: the path of one aircraft on the screen, with its card and its notes.
+Shift: a period of eight hours during which the same team is on duty.
+Self-test: a series of automatic checks started from the maintenance menu.
+#perf Blind zone: the area close to the antenna, up to 700 m, in which nothing can be detected.
+Site committee: the group that meets every quarter to review the reports.
+Watch: the normal mode, in which the radar transmits and the operator reports.
+Suppliers
+Spare parts come from several suppliers. Orders go through the purchasing office.
+Kestrel Power supplies the generator and its spare parts. Allow three weeks for delivery.
+Optivane supplies the camera and its software. Its support desk is open on working days.
+#blame Teltrane remains our cable supplier only because nobody has found the courage to replace it.
+The grease is supplied by Harlow Oils, in boxes of 12 cartridges.
+History of changes
+Edition 1, 3 February 2021: first issue.
+Edition 2, 14 June 2023: new chapter on transport, 11 pictures replaced.
+Edition 3, 9 September 2025: new forms, new fault codes, one annex added.
+#people Edition 3 was checked by Ingrid Solheim and approved by the site committee.
+#perf For reference, acceptance trials closed with a detection probability of 0.93 at maximum distance.
+End of the manual

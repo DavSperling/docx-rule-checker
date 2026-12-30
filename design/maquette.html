@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOCX Rule Checker — maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Static mockup: same fonts and class vocabulary as app/globals.css, so it ports over as a restyle. */
+:root {
+  --bg: #08090a; --panel: #0f1011; --raised: #16171a; --hover: #1c1d21;
+  --border: #23252a; --text: #f7f8f8; --text-2: #d0d6e0; --muted: #8a8f98;
+  --accent: #7c85e6; --accent-soft: rgb(94 106 210 / 0.18);
+  --red: #f0766d; --red-soft: rgb(235 87 87 / 0.16);
+  --amber: #e8b455; --amber-soft: rgb(242 180 76 / 0.15);
+  --green: #5cc394; --green-soft: rgb(76 183 130 / 0.15);
+  --ink: #f7f8f8; --on-ink: #08090a;
+  --glow: radial-gradient(60% 50% at 50% 100%, rgb(94 106 210 / 0.10), transparent);
+  --shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f3f4f6; --panel: #f9f9fb; --raised: #ffffff; --hover: #eeeff2;
+  --border: #e3e4e9; --text: #17181c; --text-2: #3c3f47; --muted: #666a73;
+  --accent: #4f5bc4; --accent-soft: rgb(94 106 210 / 0.12);
+  --red: #c2392f; --red-soft: #fde7e4; --amber: #96600a; --amber-soft: #fbefcf;
+  --green: #1d7a4f; --green-soft: #def4e7;
+  --ink: #17181c; --on-ink: #ffffff;
+  --glow: radial-gradient(60% 50% at 50% 100%, rgb(94 106 210 / 0.09), transparent);
+  --shadow: 0 0 0 1px var(--border), 0 12px 32px -24px rgb(23 24 28 / 0.35);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font: 400 14px/1.5 "Instrument Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+ol, ul { list-style: none; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; transition: background-color 0.15s, color 0.15s; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.app { --l: var(--left, 300px); --r: var(--right, 380px); display: grid; height: 100dvh; grid: "bar bar bar" 44px "rules document results" minmax(0, 1fr) / var(--l) minmax(0, 1fr) var(--r); }
+.app[data-left="off"] { --l: 0px; } .app[data-left="off"] .rules { display: none; }
+.app[data-right="off"] { --r: 0px; } .app[data-right="off"] .results { display: none; }
+
+/* Top bar: neutral chrome, colour only on data */
+.bar { grid-area: bar; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.brand i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.crumb { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb b { font-weight: 500; color: var(--text-2); }
+.bar .status { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ghost { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted); }
+.ghost:hover, .ghost[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+.primary { height: 32px; padding: 0 12px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-weight: 600; white-space: nowrap; }
+.primary:hover { opacity: 0.88; }
+kbd { margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(128 128 128 / 0.25); font: 500 13px "JetBrains Mono", monospace; }
+
+/* Side panels + resize handles */
+.panel { position: relative; min-width: 0; background: var(--panel); }
+.rules { grid-area: rules; } .results { grid-area: results; }
+.scroll { height: 100%; overflow-y: auto; padding: 12px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 8px; padding-left: 4px; }
+.panel-head h2 { font-size: 13px; font-weight: 600; color: var(--muted); }
+.handle { position: absolute; top: 0; bottom: 0; z-index: 2; width: 9px; cursor: col-resize; touch-action: none; }
+.rules .handle { right: -5px; } .results .handle { left: -5px; }
+.handle::after { content: ""; position: absolute; inset: 0 4px; background: var(--border); transition: inset 0.15s, background-color 0.15s; }
+.handle:hover::after, .handle:focus-visible::after, .handle.dragging::after { inset: 0 3px; background: var(--accent); }
+.handle:focus-visible { outline: 0; }
+
+/* Rules */
+.rules ol { display: grid; gap: 2px; }
+.rule { padding: 8px; border-radius: 8px; }
+.rule:hover, .rule:focus-within { background: var(--hover); }
+.rule-head { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font: 500 13px "JetBrains Mono", monospace; color: var(--muted); }
+.rule-head .chip { margin-left: auto; }
+textarea { display: block; width: 100%; resize: none; field-sizing: content; border: 0; background: none; outline: 0; color: var(--text-2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; font: 500 13px "Instrument Sans", sans-serif; white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.violation.chip { background: var(--red-soft); color: var(--red); }
+.to_verify.chip { background: var(--amber-soft); color: var(--amber); }
+.ok.chip { background: var(--green-soft); color: var(--green); }
+.add { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; margin-top: 4px; padding: 0 8px; border-radius: 8px; color: var(--muted); }
+.switch { appearance: none; position: relative; flex: none; width: 28px; height: 16px; margin-left: auto; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--muted); cursor: pointer; transition: background-color 0.15s; }
+.chip + .switch { margin-left: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); transition: translate 0.15s; }
+.switch:checked { background: var(--ink); box-shadow: none; }
+.switch:checked::after { translate: 12px; background: var(--on-ink); }
+.plan, .tip { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.plan b { font-weight: 500; }
+.tip { padding: 0 8px; }
+.rule.off textarea { color: var(--muted); text-decoration: line-through; }
+.rule.off .chip, .rule.off .plan { display: none; }
+.rule.off .switch { margin-left: auto; }
+.add:hover { background: var(--hover); color: var(--text); }
+
+/* Document: the work panel, raised on a soft glow */
+.desk { grid-area: document; min-width: 0; overflow-y: auto; padding: 16px 24px 48px; background: var(--glow) var(--bg); }
+.desk > * { max-width: 46rem; margin-inline: auto; }
+.file-bar { display: flex; align-items: center; gap: 12px; height: 32px; margin-bottom: 12px; }
+.file-bar > * { white-space: nowrap; }
+.file-bar h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 600; }
+.file-bar p { font-size: 13px; color: var(--muted); }
+.file { margin-left: auto; height: 28px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; font-weight: 500; }
+.file:hover { background: var(--hover); }
+.sheet { padding: 28px 40px 36px 12px; border-radius: 12px; background: var(--raised); box-shadow: var(--shadow); }
+.sheet li { display: grid; grid-template-columns: 32px 1fr; gap: 16px; }
+.sheet p { padding-block: 5px; font: 400 16.5px/1.7 "Source Serif 4", serif; color: var(--text-2); }
+.sheet .number { padding-top: 10px; text-align: right; font: 13px "JetBrains Mono", monospace; color: var(--muted); user-select: none; }
+.sheet .heading p { padding-top: 18px; font: 600 18px/1.4 "Instrument Sans", sans-serif; color: var(--text); }
+.sheet .heading .number { padding-top: 23px; }
+mark { padding: 0.1em 0.15em; border-radius: 3px; color: var(--text); cursor: pointer; }
+mark.violation { background: var(--red-soft); box-shadow: inset 0 -2px 0 var(--red); }
+mark.to_verify { background: var(--amber-soft); box-shadow: inset 0 -2px 0 var(--amber); }
+mark[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Results */
+.tabs { display: flex; gap: 2px; }
+.tabs button { height: 28px; padding: 0 10px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+.tabs span { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Tray: grey frame, title row, panel inside — one discrete summary card */
+.tray { margin-bottom: 16px; padding: 6px; border-radius: 12px; background: var(--hover); }
+.tray > h3 { display: flex; justify-content: space-between; padding: 6px 8px 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.tray > h3 span { font-family: "JetBrains Mono", monospace; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border); }
+.stats div { display: flex; flex-direction: column-reverse; padding: 10px 12px; }
+.stats div + div { border-left: 1px solid var(--border); }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { font-size: 22px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats .violation dd { color: var(--red); } .stats .to_verify dd { color: var(--amber); } .stats .ok dd { color: var(--green); }
+.group { margin-bottom: 16px; }
+.group summary { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 4px; border-radius: 6px; list-style: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted); }
+.group summary::-webkit-details-marker { display: none; }
+.group summary:hover { background: var(--hover); color: var(--text); }
+.group summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: -45deg; transition: rotate 0.15s; }
+.group[open] summary::before { rotate: 45deg; }
+.group:not([open]) { margin-bottom: 2px; }
+.group summary b { font: 500 13px "JetBrains Mono", monospace; }
+button.chip:hover, button.chip[aria-pressed="true"] { box-shadow: 0 0 0 1px currentColor; }
+mark.off { background: none; box-shadow: none; color: inherit; }
+.group ul { display: grid; gap: 6px; }
+.finding { display: grid; gap: 6px; width: 100%; padding: 10px 12px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border); text-align: left; }
+.finding:hover { background: var(--hover); }
+.finding[aria-current="true"] { box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft); }
+.finding-head { display: flex; justify-content: space-between; align-items: center; font: 13px "JetBrains Mono", monospace; color: var(--muted); }
+q { font: 15px/1.5 "Source Serif 4", serif; color: var(--text); }
+.reason { font-size: 13px; color: var(--muted); }
+.passed { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; color: var(--muted); }
+.passed svg { color: var(--green); }
+
+/* AI activity */
+.timeline li { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding-bottom: 16px; }
+.timeline li:not(:last-child)::before { content: ""; position: absolute; left: 11.5px; top: 26px; bottom: 2px; width: 1px; background: var(--border); }
+.actor { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hover); color: var(--muted); }
+.claude .actor { background: var(--accent-soft); color: var(--accent); }
+.step-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.step-head span { font: 13px "JetBrains Mono", monospace; color: var(--muted); }
+.timeline p { font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+
+@media (max-width: 860px) {
+  .app { height: auto; grid: "bar" 44px "rules" auto "document" auto "results" auto / minmax(0, 1fr); }
+  .handle, .crumb, .bar .status, kbd { display: none; }
+  .desk { padding-inline: 12px; } .sheet { padding: 16px 16px 20px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <button class="ghost" id="toggle-left" aria-pressed="true" aria-label="Show or hide the rules panel" title="Rules panel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+    </button>
+    <span class="brand"><i><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></svg></i>DOCX Rule Checker</span>
+    <span class="crumb">/ <b>services-agreement.docx</b></span>
+    <p class="status" role="status">Checked 12 s ago</p>
+    <button class="ghost" id="theme" aria-label="Switch between dark and light" title="Dark / light">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+    <button class="primary">Check the document<kbd>⌘↵</kbd></button>
+    <button class="ghost" id="toggle-right" aria-pressed="true" aria-label="Show or hide the results panel" title="Results panel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
+    </button>
+  </header>
+
+  <section class="panel rules" aria-labelledby="rules-title">
+    <div class="scroll">
+      <div class="panel-head"><h2 id="rules-title">Rules</h2></div>
+      <ol>
+        <li class="rule" data-rule="1"><div class="rule-head"><span class="num">01</span><button class="chip violation" data-solo="1" aria-pressed="false" title="Show only this rule">1 violation</button><input type="checkbox" class="switch" checked aria-label="Check rule 1" title="Check this rule"></div><textarea aria-label="Rule 1">Payment terms must not exceed 30 days.</textarea><p class="plan"><b>Understood as:</b> Finds every payment period and compares it with 30 days.</p></li>
+        <li class="rule" data-rule="2"><div class="rule-head"><span class="num">02</span><button class="chip to_verify" data-solo="2" aria-pressed="false" title="Show only this rule">1 to verify</button><input type="checkbox" class="switch" checked aria-label="Check rule 2" title="Check this rule"></div><textarea aria-label="Rule 2">Every amount must state its currency.</textarea><p class="plan"><b>Understood as:</b> Finds every amount of money and looks for a currency next to it.</p></li>
+        <li class="rule" data-rule="3"><div class="rule-head"><span class="num">03</span><button class="chip violation" data-solo="3" aria-pressed="false" title="Show only this rule">1 violation</button><input type="checkbox" class="switch" checked aria-label="Check rule 3" title="Check this rule"></div><textarea aria-label="Rule 3">Liability must be capped at a stated amount.</textarea><p class="plan"><b>Understood as:</b> Finds the liability clauses and looks for a stated maximum.</p></li>
+        <li class="rule" data-rule="4"><div class="rule-head"><span class="num">04</span><button class="chip ok" data-solo="4" aria-pressed="false" title="Show only this rule">OK</button><input type="checkbox" class="switch" checked aria-label="Check rule 4" title="Check this rule"></div><textarea aria-label="Rule 4">The agreement must name a governing law.</textarea><p class="plan"><b>Understood as:</b> Looks for a clause naming the law that governs the agreement.</p></li>
+      </ol>
+      <button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a rule</button>
+      <p class="tip">Paste a list to add one rule per line.</p>
+      <template id="rule"><li class="rule"><div class="rule-head"><span class="num"></span><input type="checkbox" class="switch" checked title="Check this rule"></div><textarea placeholder="The document must not contain…"></textarea><p class="plan">Not checked yet.</p></li></template>
+    </div>
+    <div class="handle" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the rules panel" data-side="left"></div>
+  </section>
+
+  <main class="desk">
+    <div class="file-bar"><h2>services-agreement.docx</h2><p>14 blocks</p><button class="file">Open another file</button></div>
+    <ol class="sheet">
+      <li class="heading"><span class="number">1</span><p>Master Services Agreement</p></li>
+      <li><span class="number">2</span><p>This Agreement is entered into between Northwind Labs Ltd (the “Provider”) and Halden Retail Group (the “Client”) and sets out the terms under which the Provider delivers the Services.</p></li>
+      <li class="heading"><span class="number">3</span><p>1. Fees and payment</p></li>
+      <li><span class="number">4</span><p>The Client shall pay the Provider <mark class="to_verify" data-key="b">a fee of 12,500 per month</mark> for the Services described in Schedule A, exclusive of applicable taxes.</p></li>
+      <li><span class="number">5</span><p>Invoices are issued monthly in arrears. The Client shall settle each undisputed invoice <mark class="violation" data-key="a">within sixty (60) days</mark> of the invoice date.</p></li>
+      <li><span class="number">6</span><p>Late amounts accrue interest at 4% per annum above the base rate, calculated daily until payment is received in full.</p></li>
+      <li class="heading"><span class="number">7</span><p>2. Liability</p></li>
+      <li><span class="number">8</span><p>Each party shall be liable to the other for direct losses arising from a breach of this Agreement. <mark class="violation" data-key="c">The Provider’s liability under this clause shall be unlimited.</mark></p></li>
+      <li><span class="number">9</span><p>Neither party is liable for loss of profit, loss of data or any indirect or consequential loss, however caused.</p></li>
+      <li class="heading"><span class="number">10</span><p>3. Term and termination</p></li>
+      <li><span class="number">11</span><p>This Agreement starts on the Effective Date and continues for an initial term of twenty-four months, renewing for successive twelve-month periods unless either party gives ninety days’ written notice.</p></li>
+      <li class="heading"><span class="number">12</span><p>4. General</p></li>
+      <li><span class="number">13</span><p>This Agreement is governed by the laws of England and Wales, and the parties submit to the exclusive jurisdiction of its courts.</p></li>
+      <li><span class="number">14</span><p>No variation of this Agreement is effective unless it is in writing and signed by both parties.</p></li>
+    </ol>
+  </main>
+
+  <section class="panel results" aria-label="Results">
+    <div class="handle" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the results panel" data-side="right"></div>
+    <div class="scroll">
+      <div class="panel-head">
+        <div class="tabs">
+          <button aria-pressed="true" data-tab="findings">Findings<span>3</span></button>
+          <button aria-pressed="false" data-tab="activity">AI activity</button>
+        </div>
+      </div>
+
+      <div id="findings">
+        <div class="tray">
+          <h3>Summary <span>4 rules · 38 s</span></h3>
+          <dl class="stats">
+            <div class="violation"><dt>Violations</dt><dd>2</dd></div>
+            <div class="to_verify"><dt>To verify</dt><dd>1</dd></div>
+            <div class="ok"><dt>Rules OK</dt><dd>1</dd></div>
+          </dl>
+        </div>
+        <details class="group" open data-rule="1"><summary><b>01</b>Payment terms must not exceed 30 days.</summary><ul>
+          <li><button class="finding" data-key="a"><span class="finding-head"><span class="chip violation">Violation</span>Block 5</span><q>within sixty (60) days</q><span class="reason">The payment period is 60 days, twice the 30-day limit.</span></button></li>
+        </ul></details>
+        <details class="group" open data-rule="2"><summary><b>02</b>Every amount must state its currency.</summary><ul>
+          <li><button class="finding" data-key="b"><span class="finding-head"><span class="chip to_verify">To verify</span>Block 4</span><q>a fee of 12,500 per month</q><span class="reason">No currency next to the amount. Schedule A may define it; the two readings disagreed.</span></button></li>
+        </ul></details>
+        <details class="group" open data-rule="3"><summary><b>03</b>Liability must be capped at a stated amount.</summary><ul>
+          <li><button class="finding" data-key="c"><span class="finding-head"><span class="chip violation">Violation</span>Block 8</span><q>The Provider’s liability under this clause shall be unlimited.</q><span class="reason">Liability is stated as unlimited, with no cap.</span></button></li>
+        </ul></details>
+        <details class="group" open data-rule="4"><summary><b>04</b>The agreement must name a governing law.</summary>
+          <p class="passed"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Nothing to report. Block 13 names England and Wales.</p>
+        </details>
+      </div>
+
+      <ol class="timeline" id="activity" hidden>
+        <li><span class="actor"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></svg></span><div><div class="step-head">Document split into windows <span>0.1 s</span></div><p>14 blocks, 1 window.</p></div></li>
+        <li class="claude"><span class="actor"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></span><div><div class="step-head">Claude planned the check <span>6.2 s</span></div><p>Look for payment periods in days, compare each with 30.</p></div></li>
+        <li class="claude"><span class="actor"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></span><div><div class="step-head">First reading <span>14.8 s</span></div><p>1 violation in block 5.</p></div></li>
+        <li class="claude"><span class="actor"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></span><div><div class="step-head">Second reading <span>15.1 s</span></div><p>Same finding. Both readings agree.</p></div></li>
+        <li><span class="actor"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><div class="step-head">Quotes located in the document <span>0.0 s</span></div><p>1 of 1 quote found word for word.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<script>
+const app = document.getElementById("app");
+const LIMITS = { left: [220, 520], right: [300, 640] };
+const saved = JSON.parse(localStorage.getItem("maquette.layout") ?? "{}");
+const save = () => localStorage.setItem("maquette.layout", JSON.stringify(saved));
+function resize(side, width) {
+  const [min, max] = LIMITS[side];
+  saved[side] = Math.round(Math.min(max, Math.max(min, width)));
+  app.style.setProperty(`--${side}`, `${saved[side]}px`);
+  save();
+}
+for (const side of ["left", "right"]) if (saved[side]) resize(side, saved[side]);
+
+for (const handle of document.querySelectorAll(".handle")) {
+  const side = handle.dataset.side;
+  const width = () => handle.parentElement.getBoundingClientRect().width;
+  handle.onpointerdown = (event) => {
+    handle.setPointerCapture(event.pointerId);
+    handle.classList.add("dragging");
+    handle.onpointermove = (move) => resize(side, side === "left" ? move.clientX : innerWidth - move.clientX);
+  };
+  handle.onpointerup = () => { handle.onpointermove = null; handle.classList.remove("dragging"); };
+  handle.ondblclick = () => { delete saved[side]; app.style.removeProperty(`--${side}`); save(); };
+  handle.onkeydown = (event) => {
+    const step = { ArrowLeft: -16, ArrowRight: 16 }[event.key];
+    if (step) resize(side, width() + (side === "left" ? step : -step));
+  };
+}
+
+for (const side of ["left", "right"]) {
+  const button = document.getElementById(`toggle-${side}`);
+  button.onclick = () => {
+    const off = app.dataset[side] !== "off";
+    app.dataset[side] = off ? "off" : "on";
+    button.setAttribute("aria-pressed", String(!off));
+  };
+}
+
+document.getElementById("theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+};
+
+for (const tab of document.querySelectorAll(".tabs button")) {
+  tab.onclick = () => {
+    for (const other of document.querySelectorAll(".tabs button")) {
+      other.setAttribute("aria-pressed", String(other === tab));
+      document.getElementById(other.dataset.tab).hidden = other !== tab;
+    }
+  };
+}
+
+function show(key) {
+  for (const element of document.querySelectorAll("mark, .finding")) {
+    const current = element.dataset.key === key;
+    element.setAttribute("aria-current", String(current));
+    if (current) {
+      const group = element.closest("details");
+      if (group) group.open = true;
+      element.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+}
+for (const element of document.querySelectorAll("mark, .finding")) element.onclick = () => show(element.dataset.key);
+
+// A closed rule also loses its highlights in the document.
+const groups = [...document.querySelectorAll("details.group")];
+const solos = [...document.querySelectorAll("[data-solo]")];
+function sync() {
+  for (const group of groups)
+    for (const finding of group.querySelectorAll(".finding"))
+      document.querySelector(`mark[data-key="${finding.dataset.key}"]`).classList.toggle("off", !group.open || group.hidden);
+  const open = groups.filter((group) => group.open && !group.hidden);
+  for (const chip of solos) chip.setAttribute("aria-pressed", String(open.length === 1 && open[0].dataset.rule === chip.dataset.solo));
+}
+for (const group of groups) group.ontoggle = sync;
+for (const chip of solos)
+  chip.onclick = () => {
+    const already = chip.getAttribute("aria-pressed") === "true"; // second click shows every rule again
+    for (const group of groups) group.open = already || group.dataset.rule === chip.dataset.solo;
+  };
+
+// Rules: add, paste a list, switch one off
+const list = document.querySelector(".rules ol");
+function addRule(text) {
+  const rule = document.getElementById("rule").content.firstElementChild.cloneNode(true);
+  const number = list.children.length + 1;
+  rule.querySelector(".num").textContent = String(number).padStart(2, "0");
+  rule.querySelector("textarea").value = text;
+  rule.querySelector("textarea").setAttribute("aria-label", `Rule ${number}`);
+  rule.querySelector(".switch").setAttribute("aria-label", `Check rule ${number}`);
+  list.append(rule);
+  return rule;
+}
+document.querySelector(".add").onclick = () => addRule("").querySelector("textarea").focus();
+list.onpaste = (event) => {
+  // Leading bullets and "1." / "2)" numbering are dropped, a single line pastes as usual.
+  const lines = event.clipboardData.getData("text").split("\n").map((line) => line.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, "").trim()).filter(Boolean);
+  if (lines.length < 2 || !(event.target instanceof HTMLTextAreaElement)) return;
+  event.preventDefault();
+  if (!event.target.value.trim()) event.target.value = lines.shift();
+  lines.forEach(addRule);
+};
+list.onchange = (event) => {
+  if (!event.target.matches(".switch")) return;
+  const rule = event.target.closest(".rule");
+  rule.classList.toggle("off", !event.target.checked);
+  const group = groups.find((group) => group.dataset.rule === rule.dataset.rule);
+  if (group) group.hidden = !event.target.checked;
+  sync();
+};
+</script>
+</body>
+</html>

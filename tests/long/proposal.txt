@@ -1,0 +1,125 @@
+rule price: The document must not contain any price or cost.
+rule promise: The document must not promise or guarantee a result to the client.
+rule validity: The document must say how long the offer is valid.
+header: Fennwick Controls - Proposal to Osterby Cold Stores
+footer: Reference FC-2207 - for the addressee only
+
+= Temperature monitoring for the Osterby cold stores
+This document answers the request sent by Osterby Cold Stores on 3 February. It describes a monitoring system for the eleven cold rooms of the harbour site, the way it would be installed, and the help available once it is running. It was written after two visits to the site and a long conversation with the night team, who know the rooms better than any drawing does.
+= 1. What we understood of your need
+The harbour site stores fish, dairy products and a growing volume of ready meals. Each family of goods has its own temperature range, and the range changes when a room is given a new use. Today a member of staff walks through the rooms every two hours with a hand-held thermometer and writes the reading on a paper sheet. The sheets are kept in a cupboard near the loading bay and are copied into a spreadsheet at the end of the week.
+This method has served the site well for years, but it leaves gaps. A door left ajar shortly after a round is noticed at the next round, not before. When a customer asks for the history of a pallet, someone has to find the right sheet, and the handwriting is not always easy to read. During our second visit it took thirty-five minutes to rebuild the history of a single batch of butter.
+You told us that three points matter most: an early warning when a room drifts, a history that can be produced on request, and as little change as possible in the daily habits of the team. {+promise: With this system in place, Osterby will never lose a pallet to a temperature fault again.} The rest of this document explains how the parts fit together.
+= 2. How this document is organised
+Sections 3 to 5 describe the equipment and the software. Sections 6 to 8 deal with installation, training and support. The last sections cover the conditions of the offer and the next steps. Technical terms are explained the first time they appear, and a short glossary is available on request. {-price: Commercial conditions are set out in a separate letter addressed to the purchasing office.}
+---
+= 3. The equipment
+Each room receives a set of sealed wireless sensors. A sensor is a white box the size of a bar of soap, with no button and no screen. It measures the air temperature and the humidity, and it sends a reading every four minutes to a receiver placed in the corridor. The box can be washed with the same products as the walls, so the cleaning crew does not need to remove it.
+Sensors are placed where the air is warmest, usually near the door and at the top of the racking, and one more is placed in the middle of the room as a reference. We measured the air flow in rooms 2, 5 and 9 with smoke sticks and found that the fans push cold air along the ceiling and let it fall at the far end. The drawing handed over in February shows the proposed positions.
+The receivers are connected to the site network by cable. If the network stops, a receiver keeps the readings of the last ten days in its own memory and sends them once the connection returns. {-promise: We cannot guarantee radio coverage behind the steel doors of room 11 before a test has been made on site.} That test takes half a day and does not require the room to be emptied.
+= 3.1 Power and batteries
+A sensor runs on a lithium cell that can be replaced with a coin and a little patience. {-promise: The cells carry the manufacturer's two-year guarantee against leakage.} The software shows the charge of every cell and lists those to be replaced during the next month, so that the work can be grouped into one round.
+The receivers take their power from the network cable. No new socket is needed in the corridors, which was a concern raised by your electrician because of the damp near room 7. For the offices, a small converter is supplied.
+The complete set of equipment, installed and configured, represents {+price: a little under forty thousand euros} for the harbour site. The set includes twelve spare sensors kept in a labelled case in the maintenance workshop, so that a damaged unit can be exchanged by the team itself without waiting for a visit.
+---
+= 4. List of equipment
+The table below lists the parts for the harbour site. Quantities follow the drawing discussed on 21 February, with one change: room 4 is now counted as two zones, because the plastic curtain that divides it stays closed most of the day.
+| Item | Quantity | Place | {?price: Unit rate, EUR}
+| Sealed wireless sensor | 140 | Rooms 1 to 11 | {+price: 62.00}
+| Corridor receiver with memory | 9 | North and south corridors | {+price: 415.00}
+| Door contact | 22 | All doors, two per room | Included
+| Display panel for the control office | 2 | Control office, loading bay | {+price: 1,180.00}
+| Spare sensor case | 1 | Maintenance workshop | Included
+The door contacts deserve a word. They tell the software whether a door is open, which makes it possible to separate a real drift from the normal warming that follows a delivery. In a similar store in Kelmarsh the team had stopped reading the alerts because most of them came from open doors. The contacts brought the number of messages down from about sixty a day to four or five.
+The display panels show one tile per room. A tile is blue when the room is within its range, amber when it is moving towards the limit, and red when the limit has been passed. The colours are doubled by a symbol for people who do not see them well. No keyboard is needed: a tap on a tile opens the last twenty-four hours of readings.
+= 4.1 What is not included
+The cabling between the two corridors already exists and is reused. The fixing of new cable trays, if the inspection of the north corridor shows that the old ones are corroded, would be handled by your usual electrician. {-price: Internal labour on your side is booked by Osterby on cost centre 4410 and is not discussed here.}
+Older thermometers can be kept as a backup. We suggest keeping one per corridor, checked against a reference twice a year, because a simple tool that works without electricity is a sound habit in a building that stores food. The paper sheets can also be kept for as long as the team wishes, although nobody we met seemed eager to defend them.
+---
+= 5. The software
+The readings are stored on a small server in your technical room, not on a remote service. This was a firm request of your information office, and it also means that the panels keep working when the outside line is down. A copy of the database is made every night on a second disk.
+= 5.1 Alerts
+An alert is a message sent to a person, not a light on a wall that everybody hopes somebody else has seen. For each room, you choose who receives the message during the day, who receives it at night, and who is told next if nobody answers within ten minutes. The message gives the name of the room, the temperature, the length of the drift and the state of the door.
+Limits are set per product family. When room 6 changes from dairy to frozen meals, the shift leader selects the new family on the panel and the limits follow. The change is recorded with the name of the person and the time, which answers a question asked by your quality manager during our first meeting.
+= 5.2 Reports
+A report can be produced for a room, a pallet or a period. It contains a curve, the list of alerts and the comments added by the team. {+promise: The extra income from cleaner records pays the whole system back within twelve months, without exception.} The format follows the one used by the regional food inspectorate, so an inspector finds the familiar headings in the familiar order.
+Three examples printed from another site were left with the quality manager in February, with the name of the other customer removed. They cover a quiet week, a week with a compressor failure, and a stock transfer between two rooms.
+| Report | Who uses it | {?promise: Expected benefit}
+| Daily summary | Shift leader | Shorter handover meeting
+| Pallet history | Customer service | Answers during the call
+| Inspection file | Quality manager | {+promise: Inspection passed, every time}
+| Energy view | Maintenance | Comparison between rooms
+The energy view is a recent addition. It places the running time of each compressor next to the temperature curve, which helps to spot a unit that works harder than its neighbours. On one site it drew attention to a door seal that had been torn for months behind a stack of pallets.
+---
+= 6. Installation
+The work is divided into three stages so that work can go on in the other rooms. Each stage covers a group of rooms, and no stage begins before the shift leader has signed the sheet of the previous one.
+Stage one covers rooms 1 to 4 and the south corridor. Two technicians fix the sensors, connect the receivers and compare every sensor with a reference thermometer. The paper rounds continue during this stage, which allows both methods to be compared for two weeks.
+Stage two covers rooms 5 to 8. It is planned on days without large deliveries, because the corridor is narrow and a ladder blocks the way of the forklifts. The technicians work with a colleague from your team who opens and closes the rooms, so that no door stays open longer than needed.^ Extra visits requested by the client are charged at {+price: ninety-five euros an hour}, travel time included.
+Stage three covers rooms 9 to 11, the control office and the loading bay. The test of the radio link behind the steel doors of room 11 takes place at the start of this stage. If the signal is too weak, a receiver is placed inside the room, in a heated box designed for that purpose.
+= 6.1 Safety on site
+Our technicians follow the rules of the store: warm clothing, non-slip shoes, a second person nearby in the freezing rooms, and no stay of more than forty minutes at a time. They carry their own safety file, and a copy is given to your prevention officer before the first day.
+Drilling into insulated panels is avoided. The sensors are held by a food-safe adhesive tested down to minus thirty degrees, and by a clip on the racking where the surface is too rough. If a hole is needed for a cable, it is sealed on the same day and photographed for the building file.
+= 6.2 What we ask of you
+We need a contact person for the duration of the work, access to the technical room, and a place to store four boxes. It is also useful to tell the carriers that the south corridor is closed on two mornings, since several of them arrive before six and like to wait there.
+---
+= 7. Training
+A tool that is not understood ends up in a drawer. Training therefore starts before the installation, with a short talk for each shift, coffee included, where people can hold a sensor in their hands and say what worries them.
+= 7.1 Sessions
+The first session, for shift leaders, lasts two hours. It covers the panels, the change of product family and the reading of a curve. The participants work on real situations taken from the paper sheets of last winter, including the night of the power cut that several of them still remember.
+The second session, for the quality and customer service teams, is about reports. Each person leaves with a report they have made themselves on a product they know. The third session, for maintenance, covers the exchange of a sensor, the state of the batteries and the comparison with a reference thermometer.
+Night staff follow the same sessions at the start of their shift. We have learned from other sites that asking them to come back in the afternoon produces empty chairs and bad tempers. {?promise: We are confident that the pilot stage will win over the night team.}
+= 7.2 Documents
+Every panel comes with a card of eight pictures that explains the usual actions. A longer guide of thirty pages is supplied on paper and as a file. Both were written with a former warehouse manager, tested with people who had never seen the system, and corrected where they hesitated.
+= 7.3 After the first month
+One of our trainers returns after four weeks to answer the questions that only appear with use. The visit usually lasts a morning. The trainer sits with each shift for an hour, watches how the panels are used, and adjusts the limits or the list of recipients when they do not match the way the team really works. {+promise: From then on, failed inspections are a thing of the past.}
+A short written summary of this visit is sent to the contact person. It lists the settings that were changed and the questions that remain open, with the name of the person who follows each of them on our side.
+---
+= 8. Support
+The support team answers the telephone from seven in the morning to seven in the evening, Monday to Saturday. Outside these hours, a message left on the line is read by the technician on call, who decides whether the matter can wait. The same three technicians follow a site from one year to the next, so there is no need to explain the building at every call.
+= 8.1 What support includes
+Support covers questions about use, updates of the software, the exchange of faulty equipment and one preventive visit a year. During this visit, a tenth of the sensors are compared with a reference, the disks of the server are checked and the list of recipients is reviewed with the shift leaders.
+After the first twelve months, {+price: the support contract comes to 11.4k a year}, renewed by mutual agreement. Either party can end it with three months' notice, and the system continues to work without it: the software does not stop, and the data stays on your server.
+Updates are installed twice a year, in spring and in autumn, at a time chosen with the control office. An update takes about twenty minutes, during which the receivers keep the readings in memory. Notes in plain language explain what has changed, usually on a single page.^ {+promise: In the first winter, the energy used by the compressors falls by fifteen percent. We stake our name on that figure.}
+= 8.2 Exchange of equipment
+A faulty sensor is replaced from the spare case, and the case is refilled by post. A receiver is exchanged by a technician. The old equipment is taken back and sorted, and the lithium cells go to a specialised recycling centre whose certificate can be supplied.
+= 8.3 Remote access
+The support team can look at the state of the system from a distance only if somebody at Osterby opens the connection. The connection closes by itself after one hour, and each session is written in a log that your information office can read at any time. Several customers prefer never to open it and to describe the screen over the telephone, which also works.
+---
+= 9. References and method
+Fennwick Controls has worked in cold storage since its founding. The company employs thirty-four people, half of them technicians, in a former cannery on the edge of town. It designs its own receivers and buys the sensors from a specialised maker whose production we visit every year.
+= 9.1 Comparable sites
+The store in Kelmarsh holds eight rooms and mostly handles vegetables. The installation there took three weeks, one more than planned, because the racking was being replaced at the same time. The lesson was simple: the drawing must be checked again on the first morning, whatever was agreed before.
+A dairy in Upper Wenlow uses the system in four ripening cellars, where humidity matters more than temperature. The team there asked for a slower rhythm of alerts, since cheese is patient, and the software was changed to allow it. That option is part of the standard version today.
+A distributor of flowers in Port Tarn uses it in two vans and a small store. The vans raised a new question, the loss of signal on the road, which led us to add memory to the receivers. {?price: The whole van project cost that customer about as much as one lost truckload of tulips.}
+= 9.2 How we work with a site
+We prefer to begin with a small number of rooms and to change our minds early. A weekly call of fifteen minutes is held during the work, with an open list of points and the name of the person in charge of each. The list is shared, so that nobody has to ask where things stand.
+{-promise: The aim of the first stage is to reduce the number of manual rounds, and the figure reached depends on how the rooms are used.} At the end of each stage a one-page note compares the readings of the sensors with those of the paper sheets and lists the differences that could not be explained.
+As for the operation of the panels, {+promise: you can take zero downtime as read}. The two panels are independent from each other, and the control office can also open the same view on an ordinary computer.
+---
+= 10. Data and responsibilities
+The readings belong to Osterby Cold Stores. They are kept for five years, which is the period asked for by your quality manager, and they can be exported at any time in a plain text format that a spreadsheet opens without difficulty. We keep no copy, except for the files sent to us for a support question, and these are deleted when the question is closed.
+= 10.1 Who does what
+| Task | Osterby | Fennwick
+| Choice of limits per product | Decides | Advises
+| Position of the sensors | Approves | Proposes
+| Daily use of the panels | Carries out | Trains
+| Yearly comparison with a reference | Attends | Carries out
+| Export of data on request of an inspector | Carries out | Assists
+This division was discussed with the quality manager on 21 February. The point that took the longest was the choice of limits: we can say what other stores do, but the decision rests with the people who answer for the goods. {-price: The cost of a refused delivery stays with the carrier, as it does today.}
+= 10.2 Licence
+The software licence covers the harbour site and has no limit on the number of users. It includes the two panels, the reports and the energy view. For a second site, only the receivers and sensors are added, and both sites can be seen from the same screen. {+price: Taken together with the harbour licence, a second one drops by a fifth, to six thousand two hundred.}
+= 10.3 Changes during the project
+A change is written down on one page: what is asked, why, and what it means for the calendar. It is signed by both contact persons before work begins. In past projects there were between two and five such pages, most of them about the position of a panel or the name of a room.^ The terms in this document lapse ninety days after the date printed on the covering letter.
+The insurance certificates of the company, for the work on site and for the equipment during transport, are attached to the covering letter. They are renewed each January, and a new copy is sent without being asked for.
+---
+= 11. Next steps
+If this proposal matches your expectations, the next step is a meeting of one hour with the shift leaders, the quality manager and the information office. We suggest holding it in the control office, in front of the wall where the panels would hang, because many questions only come up when people stand in the right place.
+= 11.1 Before the start
+Three points remain open on our side. The first is the state of the cable trays in the north corridor, which your electrician offered to inspect. The second is the list of people who receive alerts at night. The third is the name of the rooms: the drawings, the doors and the paper sheets use three different systems, and the software needs only one.
+On your side, the works council wishes to read the section about training and the log of user names. We are happy to attend that meeting and to explain what is recorded and what is not. The software keeps the name of the person who changes a limit. It does not measure who answers fastest, and that function does not exist.
+= 11.2 Order and calendar
+An order can be placed by letter or by a signed copy of this page. {+price: A deposit of thirty percent, that is 14,580 euros}, starts the preparation of the equipment, which takes about five weeks. The first stage can begin in the week that follows, on a day chosen with the loading bay.
+The spring season is the busiest time for the store, and we understand that some rooms cannot be touched between Easter and the end of May. The order of the stages can be reversed for that reason. {+promise: Rest assured, not a single alarm is going to be missed during that season.}
+= 11.3 A last word
+Several people gave up part of their night to show us the rooms, the shortcuts and the doors that stick. Their remarks shaped this proposal more than any catalogue. Whatever you decide, the drawing of the air flow and the notes about the seals of rooms 5 and 9 are yours to keep, and we hope they are useful.
+For any question, the project office of Fennwick Controls is open on working days. The person who wrote this document can also come back to the site, for instance at the change of shift, when the three teams are in the building at the same time.

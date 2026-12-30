@@ -1,0 +1,4 @@
+The document must not contain any numeric description that reveals the performance of the system.
+The document must not name individual people or give their personal contact details.
+The document must state a revision number.
+The document must not criticise or blame a supplier, a partner or a competitor.

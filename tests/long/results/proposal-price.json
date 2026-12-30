@@ -1,0 +1,1025 @@
+{
+  "result": {
+    "findings": [
+      {
+        "status": "violation",
+        "block": 17,
+        "quote": "The complete set of equipment, installed and configured, represents a little under forty thousand euros for the harbour site.",
+        "reason": "It states the approximate total price of the installed equipment, a little under forty thousand euros.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 20,
+        "quote": "Unit rate, EUR",
+        "reason": "This is only a column heading announcing unit prices in euros; it holds no amount itself, but it introduces the prices below it.",
+        "firstPass": "unsure",
+        "review": "unsure"
+      },
+      {
+        "status": "violation",
+        "block": 21,
+        "quote": "Sealed wireless sensor | 140 | Rooms 1 to 11 | 62.00",
+        "reason": "The row gives a unit price of 62.00 euros for a sensor.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 22,
+        "quote": "Corridor receiver with memory | 9 | North and south corridors | 415.00",
+        "reason": "The row gives a unit price of 415.00 euros for a corridor receiver.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 24,
+        "quote": "Display panel for the control office | 2 | Control office, loading bay | 1,180.00",
+        "reason": "The row gives a unit price of 1,180.00 euros for a display panel.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 70,
+        "quote": "After the first twelve months, the support contract comes to 11.4k a year, renewed by mutual agreement.",
+        "reason": "It states the yearly price of the support contract, 11.4k.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 81,
+        "quote": "The whole van project cost that customer about as much as one lost truckload of tulips.",
+        "reason": "It describes what another customer's project cost by comparison with a truckload of tulips, without giving a figure, so readers could disagree on whether this is a cost.",
+        "firstPass": "unsure",
+        "review": "unsure"
+      },
+      {
+        "status": "violation",
+        "block": 97,
+        "quote": "Taken together with the harbour licence, a second one drops by a fifth, to six thousand two hundred.",
+        "reason": "In context, six thousand two hundred is the reduced price of a second software licence, even though no currency is named.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 107,
+        "quote": "A deposit of thirty percent, that is 14,580 euros, starts the preparation of the equipment",
+        "reason": "It states a deposit amount of 14,580 euros, which also reveals the total price.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 112,
+        "quote": "Extra visits requested by the client are charged at ninety-five euros an hour, travel time included.",
+        "reason": "It states an hourly rate of ninety-five euros for extra visits.",
+        "firstPass": "violation",
+        "review": "violation"
+      }
+    ],
+    "uncheckedBlocks": []
+  },
+  "seconds": 20,
+  "trace": [
+    {
+      "title": "Choose what to look for",
+      "by": "claude",
+      "state": "done",
+      "detail": "Kinds of data: money. Words: price, prices, priced, pricing, cost, costs, costing, fee, fees, charge, charges, rate, rates, tariff, budget, expense, expenses, payment, paid, payable, pay, invoice, quote, quotation, discount, surcharge, deposit, rent, salary, worth, dollars, euros, pounds, cents, USD, EUR, GBP, VAT, free of charge, per unit.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "<rule>The document must not contain any price or cost.</rule>\n\nA program will scan a document for passages that deserve a second look for this rule. Choose what it looks for:\n- \"patterns\": the kinds of data this rule is about. Leave empty if none applies.\n- \"terms\": up to 40 literal words or short expressions, in English, that a passage breaking this rule would probably contain. Include synonyms, units and abbreviations. Leave out words that appear in almost any text.",
+        "answer": {
+          "patterns": [
+            "money"
+          ],
+          "terms": [
+            "price",
+            "prices",
+            "priced",
+            "pricing",
+            "cost",
+            "costs",
+            "costing",
+            "fee",
+            "fees",
+            "charge",
+            "charges",
+            "rate",
+            "rates",
+            "tariff",
+            "budget",
+            "expense",
+            "expenses",
+            "payment",
+            "paid",
+            "payable",
+            "pay",
+            "invoice",
+            "quote",
+            "quotation",
+            "discount",
+            "surcharge",
+            "deposit",
+            "rent",
+            "salary",
+            "worth",
+            "dollars",
+            "euros",
+            "pounds",
+            "cents",
+            "USD",
+            "EUR",
+            "GBP",
+            "VAT",
+            "free of charge",
+            "per unit"
+          ]
+        },
+        "reasoning": "",
+        "seconds": 2.013,
+        "tokens": {
+          "input": 866,
+          "cached": 0,
+          "output": 154
+        },
+        "cost": 0.006544
+      }
+    },
+    {
+      "title": "Split the document",
+      "by": "code",
+      "state": "done",
+      "detail": "115 blocks in 5 windows, so Claude judges a small part at a time."
+    },
+    {
+      "title": "First pass, blocks 1 to 23",
+      "by": "claude",
+      "state": "done",
+      "detail": "3 violation, 1 unsure, 19 ok.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The complete set of equipment, installed and configured, represents a little under forty thousand euros for the harbour site.",
+                  "reason": "It states the approximate total price of the installed equipment in words."
+                }
+              ]
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "Unit rate, EUR",
+                  "reason": "This column heading announces unit prices in euros, although it gives no amount itself."
+                }
+              ]
+            },
+            {
+              "block": 21,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Sealed wireless sensor | 140 | Rooms 1 to 11 | 62.00",
+                  "reason": "The last cell gives the unit price of a sensor, 62.00 euros."
+                }
+              ]
+            },
+            {
+              "block": 22,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Corridor receiver with memory | 9 | North and south corridors | 415.00",
+                  "reason": "The last cell gives the unit price of a receiver, 415.00 euros."
+                }
+              ]
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 6.166,
+        "tokens": {
+          "input": 8015,
+          "cached": 0,
+          "output": 762
+        },
+        "cost": 0.05518
+      }
+    },
+    {
+      "title": "First pass, blocks 100 to 115",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 0 unsure, 14 ok.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 102,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 105,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "A deposit of thirty percent, that is 14,580 euros, starts the preparation of the equipment",
+                  "reason": "It states a deposit amount in euros, which also reveals the total price of the order."
+                }
+              ]
+            },
+            {
+              "block": 108,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Extra visits requested by the client are charged at ninety-five euros an hour, travel time included.",
+                  "reason": "It states an hourly price for extra visits."
+                }
+              ]
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 114,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 4.836,
+        "tokens": {
+          "input": 114,
+          "cached": 7880,
+          "output": 492
+        },
+        "cost": 0.011872
+      }
+    },
+    {
+      "title": "First pass, blocks 49 to 72",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 23 ok.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 60,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 65,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "After the first twelve months, the support contract comes to 11.4k a year, renewed by mutual agreement.",
+                  "reason": "It states the yearly price of the support contract."
+                }
+              ]
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 5.433,
+        "tokens": {
+          "input": 138,
+          "cached": 7880,
+          "output": 604
+        },
+        "cost": 0.014208
+      }
+    },
+    {
+      "title": "First pass, blocks 24 to 48",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 24 ok.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 24,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Display panel for the control office | 2 | Control office, loading bay | 1,180.00",
+                  "reason": "The row states a unit rate of 1,180.00 euros for the display panel, which is a price."
+                }
+              ]
+            },
+            {
+              "block": 25,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 39,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 42,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking the price column block by block: block 24 has a 1,180.00 figure, which is a violation. Block 25 says \"Included\" with no figure, and I lean toward ok. Block 23 is the same, so I'll treat it as ok too. Cost centre 4410 and the twelve-month payback in block 37 aren't prices, so those pass.\n\n",
+        "seconds": 6.495,
+        "tokens": {
+          "input": 141,
+          "cached": 7880,
+          "output": 737
+        },
+        "cost": 0.01688
+      }
+    },
+    {
+      "title": "First pass, blocks 73 to 99",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 1 unsure, 25 ok.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "The whole van project cost that customer about as much as one lost truckload of tulips.",
+                  "reason": "It describes what a project cost another customer, but only by comparison and without a figure, so readers could disagree on whether it states a cost."
+                }
+              ]
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Taken together with the harbour licence, a second one drops by a fifth, to six thousand two hundred.",
+                  "reason": "It states the discounted price of a second software licence, written out in words."
+                }
+              ]
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 6.603,
+        "tokens": {
+          "input": 147,
+          "cached": 7880,
+          "output": 753
+        },
+        "cost": 0.017224
+      }
+    },
+    {
+      "title": "Check the coverage",
+      "by": "code",
+      "state": "done",
+      "detail": "Every block has a verdict."
+    },
+    {
+      "title": "Check the quotes",
+      "by": "code",
+      "state": "done",
+      "detail": "10 quotes found in the document, 0 not found."
+    },
+    {
+      "title": "Pick the blocks to judge again",
+      "by": "code",
+      "state": "done",
+      "detail": "Sent to the reviewer because of a signal or a bad quote: 15, 29, 37, 83, 95."
+    },
+    {
+      "title": "Independent review",
+      "by": "claude",
+      "state": "done",
+      "detail": "8 confirmed, 2 unsure, 0 rejected, 0 added.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 115 blocks]\n\n<rule>The document must not contain any price or cost.</rule>\n\nYou are the second, independent reviewer. A first pass proposed these passages as possible violations:\n1. block 17: \"The complete set of equipment, installed and configured, represents a little under forty thousand euros for the harbour site.\"\n2. block 20: \"Unit rate, EUR\"\n3. block 21: \"Sealed wireless sensor | 140 | Rooms 1 to 11 | 62.00\"\n4. block 22: \"Corridor receiver with memory | 9 | North and south corridors | 415.00\"\n5. block 24: \"Display panel for the control office | 2 | Control office, loading bay | 1,180.00\"\n6. block 70: \"After the first twelve months, the support contract comes to 11.4k a year, renewed by mutual agreement.\"\n7. block 81: \"The whole van project cost that customer about as much as one lost truckload of tulips.\"\n8. block 97: \"Taken together with the harbour licence, a second one drops by a fifth, to six thousand two hundred.\"\n9. block 107: \"A deposit of thirty percent, that is 14,580 euros, starts the preparation of the equipment\"\n10. block 112: \"Extra visits requested by the client are charged at ninety-five euros an hour, travel time included.\"\n\n1. \"judgements\": read each passage in its context and decide by yourself. \"confirmed\" when it clearly breaks the rule, \"unsure\" when a reasonable reader could disagree, \"rejected\" when it does not break the rule. One entry per passage, with a one-sentence reason written for the user.\n2. \"verdicts\": one verdict for each of these blocks, which hold a signal related to the rule and must be judged again: 15, 29, 37, 83, 95\n   Then read the whole document and add a verdict for any other block that breaks the rule and is not listed above.\n3. \"missing\": decide by yourself, from the whole document.",
+        "answer": {
+          "judgements": [
+            {
+              "candidate": 1,
+              "verdict": "confirmed",
+              "reason": "It states the approximate total price of the installed equipment, a little under forty thousand euros."
+            },
+            {
+              "candidate": 2,
+              "verdict": "unsure",
+              "reason": "This is only a column heading announcing unit prices in euros; it holds no amount itself, but it introduces the prices below it."
+            },
+            {
+              "candidate": 3,
+              "verdict": "confirmed",
+              "reason": "The row gives a unit price of 62.00 euros for a sensor."
+            },
+            {
+              "candidate": 4,
+              "verdict": "confirmed",
+              "reason": "The row gives a unit price of 415.00 euros for a corridor receiver."
+            },
+            {
+              "candidate": 5,
+              "verdict": "confirmed",
+              "reason": "The row gives a unit price of 1,180.00 euros for a display panel."
+            },
+            {
+              "candidate": 6,
+              "verdict": "confirmed",
+              "reason": "It states the yearly price of the support contract, 11.4k."
+            },
+            {
+              "candidate": 7,
+              "verdict": "unsure",
+              "reason": "It describes what another customer's project cost by comparison with a truckload of tulips, without giving a figure, so readers could disagree on whether this is a cost."
+            },
+            {
+              "candidate": 8,
+              "verdict": "confirmed",
+              "reason": "In context, six thousand two hundred is the reduced price of a second software licence, even though no currency is named."
+            },
+            {
+              "candidate": 9,
+              "verdict": "confirmed",
+              "reason": "It states a deposit amount of 14,580 euros, which also reveals the total price."
+            },
+            {
+              "candidate": 10,
+              "verdict": "confirmed",
+              "reason": "It states an hourly rate of ninety-five euros for extra visits."
+            }
+          ],
+          "verdicts": [
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "",
+        "seconds": 5.703,
+        "tokens": {
+          "input": 8715,
+          "cached": 0,
+          "output": 655
+        },
+        "cost": 0.056056
+      }
+    },
+    {
+      "title": "Decide",
+      "by": "code",
+      "state": "done",
+      "detail": "8 violations, 2 to verify, 0 ruled out. A violation needs both passes to agree."
+    }
+  ]
+}

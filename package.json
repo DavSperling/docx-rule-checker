@@ -1,0 +1,36 @@
+{
+  "name": "docx-rule-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H localhost",
+    "build": "next build",
+    "start": "next start -H localhost",
+    "build:skill": "rolldown scripts/skill.ts --file skills/docx-rule-check/scripts/check.mjs --platform node --minify --log-level warn",
+    "pretest": "npm run build:skill",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sample": "node scripts/make-sample.ts",
+    "benchmark": "node --env-file=.env evals/benchmark.ts",
+    "test:long": "node --env-file-if-exists=.env tests/long/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.22.0",
+    "rolldown": "^1.6.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

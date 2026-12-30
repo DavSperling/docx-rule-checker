@@ -1,0 +1,412 @@
+rule address: The document must not contain IP addresses or internal host names.
+rule blame: The document must not blame a person, a team or a supplier.
+rule actions: Every corrective action must have an owner and a due date.
+header: Lindmere Water Works - Incident 0417 - printed from {+address: docs-int.lindmere.internal}
+footer: Final version, for the operations committee
+
+= Incident report 0417: loss of telemetry at the pumping stations
+On Tuesday 11 April, the control room of Lindmere Water Works lost sight of thirty-one of its forty-eight pumping stations for a little more than eleven hours. The pumps continued to run on their local settings, and no customer was left without water. This report describes what happened, what was done and what will change.
+= 1. Summary
+At 02:10 the digital certificate used by the telemetry gateway expired. From that moment, the stations connected through the gateway refused to send their readings, because they could no longer verify who was asking. The control room screens kept showing the last known values, which looked normal, and the first alarm appeared at 02:24 when a reading was older than its limit.
+The duty engineer was called at 02:50 and reached the site at 03:40. The team first looked at the network, since a switch in building B had shown errors during the previous week. The switch was replaced at 05:15 without effect on the telemetry. From 06:30, crews were sent to the stations to read the levels by hand and to pass them on by telephone.
+The expired certificate was found at 09:10. A new one was issued and installed on the gateway, and the first stations came back at 09:45. The others followed in groups, because each station had to be restarted. The last one, at Quarry Lane, came back at 13:20.
+The water level in the Harrow Hill reservoir went down to forty-one percent, against a usual sixty at that time of day. This remained above the safety limit of thirty percent. The pressure in the network stayed within the normal range throughout the morning.
+The report proposes a list of corrective actions, presented in section 13. It was prepared by a working group of six people from operations, maintenance, telemetry and communication, and it was read by the parties concerned before it was presented to the committee.
+---
+= 2. Scope and method
+{-blame: The review does not look for a guilty party.} Its purpose is to understand how an ordinary event, the end of validity of a certificate, was able to hide two thirds of the network from the people who watch over it. The working group met five times between 14 April and 12 May.
+= 2.1 Sources
+The group used the logs of the gateway, the recordings of the control room telephone, the paper notes of the crews and interviews with eleven people. The interviews were held one at a time and were not recorded. Each person read the summary of their own interview and was able to correct it.
+The times given in this report come from the clock of the gateway, which is compared every hour with a reference. The clock on the wall of the control room was four minutes ahead, and the times noted by hand were corrected accordingly. When two sources disagreed, the difference is mentioned in the text.
+The first sign of trouble in the logs is a line written at 02:10:07. It says that {+address: the historian at 10.24.8.17 stopped receiving values} from the gateway. The same line is repeated every minute until the morning, a little more than four hundred times.
+= 2.2 Limits
+Some information could not be recovered. The local memory of nine stations was erased when they were restarted, so the pressure curves for these stations begin only after their return. The recording of the first telephone call is incomplete, because the machine starts with a delay of a few seconds.
+The group did not study the drinking water quality measurements, which use a separate system and were not affected. It did not examine the electricity supply of the stations either, since no fault was reported on that side. A separate note on the cost of the incident has been sent to the finance department.
+Words that belong to the trade are explained when they first appear. A list of the main terms is given in section 4, for readers who do not work with these systems every day.
+---
+= 3. The company and its network
+Lindmere Water Works supplies drinking water to about two hundred and ten thousand people in the town and in fourteen villages around it. The water comes from three wells and one lake. It is treated in two plants, stored in six reservoirs and distributed through nine hundred kilometres of pipes.
+= 3.1 The pumping stations
+Forty-eight pumping stations raise the water to the higher parts of the area. Most are small brick buildings that people pass without noticing. Each contains two or three pumps, a control cabinet, a radio or a line to the outside and, in the older ones, a table where the visits used to be written in a book.
+A station can work alone. Its controller starts and stops the pumps according to the level of the reservoir that it feeds, using settings stored locally. The control room can change these settings and take over a pump from a distance. When the connection is lost, the station carries on with the last settings that it received.
+= 3.2 The control room
+The control room is on the second floor of building A, at the Millbrook site. Two people are present during the day and one at night. They watch nine screens, answer the emergency telephone of the company and call the duty engineer when something needs a visit.
+= 3.3 The suppliers
+Three firms have a regular role in the telemetry system. Corvane Automation supplies the gateway and its software. Tessaly Networks operates the leased lines to the distant stations. A maintenance contractor looks after the cabinets, the batteries and the radio masts.
+The contract with Corvane dates from six years ago and was extended last autumn. {+blame: Corvane Automation has let us down once more, as anybody who has worked with them could have predicted.} The contract includes two software updates a year, a telephone service during office hours and a visit every spring.
+The relations with the three firms are followed by the telemetry department, which holds a meeting with each of them every quarter. The notes of these meetings were given to the working group and are listed in the appendix.
+---
+= 4. How telemetry works
+Telemetry means measuring from a distance. A sensor in the station measures a level, a flow or a pressure. The controller of the station turns this measure into a number and keeps it ready. The gateway, a computer at the Millbrook site, asks each station for its numbers in turn, one after another, every thirty seconds.
+= 4.1 The path of a reading
+The number travels by radio or by leased line to building B, where the switches of the industrial network are installed. It goes from there to the gateway, which checks it, adds the time and passes it on to two other machines: the historian, which stores it, and the alarm server, which compares it with its limits.
+The screens of the control room read the historian. They show the last number received and its age in small grey figures. During the review, several operators said that they had never paid attention to these figures, because they had always shown the same thing.
+= 4.2 Certificates
+A certificate is a small file that proves the identity of a machine. It is a little like a passport: it carries a name, it is issued by an authority that others trust, and it has an end date. The stations ask the gateway for its certificate at every connection. If the date has passed, they refuse to answer.
+This protection was added three years ago, after a warning from the national agency about attacks on water companies. It works well. It also means that a file which nobody sees can stop the whole exchange from one second to the next, exactly as it was designed to do.
+= 4.3 Main terms
+| Term | Meaning in this report
+| Gateway | Computer that questions the stations and passes on the readings
+| Historian | Database that stores the readings
+| Controller | Small computer in a station that commands the pumps
+| Certificate | File that proves the identity of a machine until a given date
+| Local mode | Operation of a station without the control room
+---
+= 5. State of the system before the incident
+The telemetry system had worked without a major interruption for almost four years. Its availability is measured every month and is presented to the committee twice a year. The last presentation, in January, mentioned the age of the network equipment in building B and the difficulty of finding some spare parts.
+= 5.1 The equipment in building B
+Building B houses the switches, the gateway and the servers. The room is cooled by two units, each able to do the work alone. The equipment was installed at different times, and the inventory is kept by hand in a table. The extract below shows the machines that were touched during the incident, with their condition on 10 April.
+| Machine | {?address: Address or name in the inventory} | Condition on 10 April
+| Core switch, building B | {+address: 10.24.8.1} | Errors on two ports
+| Telemetry gateway | See the supplier's file | In service, updated on 6 April
+| Alarm server | {+address: alm-srv-02} | In service
+| Radio receiver, roof | Serial number {-address: 192-168-004} | In service
+| Backup power unit | None | Battery replaced in March
+The errors on the core switch had been noticed on 4 April. They caused no loss of data, because the network repeats a message that does not arrive. A replacement had been ordered and was waiting in the workshop. Its installation was planned for the night of 18 April, when the traffic is lowest.
+= 5.2 The software update of 6 April
+On 6 April, the gateway received the regular spring update, {-address: version 4.12.3.1}, which corrects the display of the summer time. The installation was done during the day by a technician of the supplier, with a member of the telemetry department. It took forty minutes. The usual checks were carried out: the readings arrived, the alarms worked, the screens were correct.
+The update also changed the list of tasks that the gateway performs by itself during the night. This change was mentioned on the fourth page of the release note, under the heading of minor improvements. Its effect on the renewal of certificates only became clear during the review.
+---
+= 6. The night of 11 April
+This section follows the events in the order in which they were lived in the control room. The knowledge that we have today was not available to the people who were there, and the reader is invited to keep this in mind.
+= 6.1 From 02:10 to 02:50
+At 02:10 the readings stopped for thirty-one stations. The seventeen others, connected directly to the control room by an older radio system, continued to send theirs. On the screens, nothing moved, which is normal at that time of night, when consumption is low and most pumps are at rest.
+At 02:24 a first message appeared: the reading of the Alder Bank reservoir was too old. A second one followed two minutes later, then a dozen at once. The operator opened the alarm list, checked two stations and saw that their values had not changed for a quarter of an hour. {+blame: As so often, the night shift preferred to wait and see.}
+A single old reading is common, for example when a radio link is disturbed by the weather. The instruction asks the operator to wait for ten minutes and then to call the station by telephone line. This was done for three stations. None of them answered, and the duty engineer was called at 02:50.
+= 6.2 The first call
+The conversation lasted four minutes. The operator described the list of alarms and mentioned the errors seen on the switch during the previous week. The duty engineer asked whether the older radio stations were still visible, which was the case, and concluded that the common point was building B.
+This reasoning was sound. The stations that had disappeared were all those that pass through building B, and the switch was the only equipment there with a known fault. The engineer left home at 03:05, stopped at the workshop to collect the replacement switch and reached the site at 03:40.
+In the meantime, the operator reduced the flow leaving Harrow Hill by hand, through one of the stations that could still be reached. This decision, taken alone and early, kept a useful reserve for the morning.
+---
+= 7. The search for the cause
+Between 03:40 and 09:10, the team worked on several ideas. Some were right in themselves but had no connection with the loss of the readings. The following pages describe them because they explain the length of the interruption.
+= 7.1 The switch
+The duty engineer and a colleague from maintenance, who arrived at 04:10, connected a portable computer to the core switch. The two ports with errors were still active. They decided to replace the switch at once and not to wait for the planned night. The old one was removed at 04:55, and the new one was in service at 05:15.
+The lights came on, the machines in the room could see each other, and for a few minutes everyone believed that the matter was closed. The screens in the control room did not change. At 05:30 the team accepted that the switch was not the cause, or not the only one.
+= 7.2 The lines
+The next idea was a fault on the leased lines. Twenty of the thirty-one stations use them. The operator of the lines was called at 05:35, and a ticket was opened. The team tested four lines from building B with a simple signal, and all four carried it without loss. The eleven other stations use radio, which made this explanation less and less likely.
+= 7.3 The gateway
+At 06:10 the team restarted the gateway. It came back after six minutes and showed a green light, which means only that the machine is running. The page that shows the state of the connections was not opened at that moment. It would have displayed the words "peer refused", a message that nobody in the room had met before.
+At 06:20 the head of operations was informed. The decision was made to organise the reading of the levels by hand before the morning peak, whatever the cause turned out to be. From that moment, two teams worked side by side: one to find the fault, the other to do without the telemetry.
+---
+= 8. Remote help and access
+The gateway is a product whose inner parts are known mainly to its supplier. At 07:00, when the telephone service opened, the team called Corvane. A specialist was available at 07:25 and asked for a remote connection.
+= 8.1 Opening the connection
+Remote access is closed by default. It is opened by the telemetry department, for a limited time and for a named person. The member of the department who has this right was reached at 07:40, on the train, and gave the authorisation by telephone. {+address: The specialist then connected to scada-gw.lindmere.internal} with a temporary account.
+The connection was slow, because it passes through a protected machine that records each action. This record was very useful to the working group. It shows that the specialist first checked the disk, the memory and the clock, then the list of the stations, and finally the journal of refused connections.
+= 8.2 What the specialist saw
+The journal contained several thousand lines, all alike. Each one said that a station had closed the exchange after reading the certificate. The specialist asked for the certificate file at 09:02. Its end date was 11 April at 02:10, universal time plus the local difference. The cause was announced to the team at 09:10.
+A new certificate requires the agreement of two people, one from telemetry and one from the information security office. Both were on site by then. The request was signed at 09:25, and the file was installed at 09:40. The first station, Alder Bank, sent its readings at 09:45.
+= 8.3 A note on the rules of access
+The rules of access were followed at every step. They cost about forty minutes that morning. The group discussed whether they should be lighter during an incident and concluded that they should not, but that the list of people able to give the authorisation should be longer. This point is taken up again in the list of actions.
+The temporary account was closed at 14:00. A check made on the following day confirmed that no other connection had been opened from outside during the period of the incident.
+---
+= 9. The return of the stations
+The new certificate solved the problem on the side of the gateway. The stations, however, had stopped asking. After a certain number of refusals, a controller waits for a restart before it tries again. This behaviour protects the network from useless traffic, and it was unknown to most of the people present.
+= 9.1 The restarts
+A restart can be ordered from the control room for the recent stations, nineteen in number. They came back between 09:45 and 10:30. The twelve others have an older controller, with a key that must be turned on the spot. The crews who were already on the road to read the levels received a second task by telephone.
+The order of the visits was chosen according to the reservoirs. The stations feeding Harrow Hill came first, then those of the northern villages. Quarry Lane was last, because its reservoir was full and the road was closed to lorries until noon. It came back at 13:20.
+= 9.2 Checking the readings
+After each return, the operator compared the level shown on the screen with the level read by the crew. In two cases the difference was larger than expected. One came from a figure that had been noted upside down. The other showed a sensor that had drifted by eleven centimetres, probably for several weeks, and that has since been adjusted.
+= 9.3 What was understood late
+The message "peer refused" was visible on the state page of the gateway from the first minute. {+blame: Had anyone in the network team bothered to open the manual, its meaning would have been clear to them.} The page is reached through three menus. It uses the words of the software and not those of the people who run a water network.
+On 12 April the group asked eight people from different departments what they understood when they read this message. Three thought of a radio fault, two of a password and three had no idea. The wording is chosen by the maker of the software and can be changed in a settings file.
+---
+= 10. Direct cause and contributing factors
+The direct cause is simple: a certificate reached its end date and had not been replaced. The interesting question is why it had not been replaced, since a task existed for precisely that purpose.
+= 10.1 The renewal task
+Until 6 April, the gateway ran a small task every Sunday night. It looked at the end date of the certificate and asked for a new one when less than thirty days remained. The certificate in service had been issued on 11 April of the previous year. In normal conditions, the task would have replaced it in the middle of March.
+The logs show that the task did ask for a new certificate on 12 March. The request waited for the agreement of a person, because the rule of the two signatures had been introduced in the autumn. The message announcing the request was sent to a shared mailbox that is read for orders and invoices. It was repeated on each of the three following Sundays.
+On 6 April the update replaced the list of tasks by a new one. {?blame: The file delivered by Corvane no longer contained the renewal task.} From that date, no more reminders were sent. The certificate had five days left.
+= 10.2 Factors that lengthened the interruption
+The group identified four factors. The screens showed old values without a clear sign. A known fault in the same room drew attention to the switch. The state page of the gateway used words that are hard to understand. The twelve older controllers had to be restarted on the spot.
+None of these factors would have been enough alone. Together, they turned a task of ten minutes into a morning of work for forty people. The order in which they are listed does not reflect their weight, which the group did not try to measure.
+{-blame: The duty engineer and the operator followed the instructions in force at each step.} The instructions did not mention certificates, since the renewal was believed to be automatic. The working group considers that the same events with other people on duty would have led to much the same result.
+---
+= 11. Consequences for the network
+The incident had no direct effect on customers. It did reduce the reserves of the company for several hours and it interrupted other work that had been planned for that day.
+= 11.1 Water levels
+Harrow Hill is the largest reservoir and feeds the centre of the town. During the night it fills, and in the morning it empties. On 11 April it filled more slowly, because two of the stations that feed it were running on settings chosen for the summer. At 08:15 the level reached forty-one percent, its lowest point of the day.
+The other reservoirs stayed above half. Alder Bank overflowed for about twenty minutes at 05:50, since its pump received no order to stop. The water ran into the drain designed for this purpose. The volume lost is estimated at ninety cubic metres, which corresponds to the daily use of about six hundred people.
+= 11.2 Pressure and quality
+The pressure was measured by twenty-six independent recorders placed in the streets. They showed ordinary values. Three customers called during the morning about a low pressure, all in the same building, where a valve in the cellar had been closed by a plumber.
+The quality of the water was followed as usual by the laboratory. The samples taken on 11 and 12 April met the requirements. The addition of chlorine depends on a separate controller in each treatment plant and does not use the telemetry.^ The plan of these controllers can be found {+address: on the share \\filer03\netplans}, in the folder of the treatment plants.
+= 11.3 Work that was postponed
+The cleaning of a filter, two meter replacements and a training session were moved to the following week. A visit by a school class went ahead, since the treatment plant was not concerned. The children were told that the grown-ups were running because of a computer, which they found entirely normal.
+The hours worked during the incident were recorded separately. Forty people took part at one moment or another, for a total of two hundred and twelve hours, including the crews on the road and the telephone team.
+---
+= 12. How the organisation responded
+A fault in a machine is also a test for the people around it. The group looked at the way information travelled, who decided what, and which documents were used.
+= 12.1 The crisis cell
+The head of operations opened the crisis cell at 06:30 in the meeting room next to the control room. Five people sat there until the early afternoon. A white board was used to follow the stations, with a magnet for each one: red for silent, yellow for read by hand, green for returned. Photographs of the board, taken every half hour, helped to rebuild the timeline.
+The crisis plan was on the table, but few pages were useful. It describes a flood, a pollution, a strike and a long power cut. The loss of the telemetry is mentioned in one line, with a reference to a procedure that was withdrawn two years ago.
+= 12.2 First assessment
+A first form was filled in at 15:00 on the day of the incident, as required by the insurance contract. It is reproduced here in part. The working group did not change its content.
+| Heading | Entry on the form of 11 April
+| Nature of the event | Loss of remote readings
+| Start and end | 02:10 to 13:20
+| Cause | {+blame: Carelessness of the duty operator}
+| Damage to people | None
+| Damage to property | None
+| Customers affected | None known
+= 12.3 The crews
+Eleven crews of two people read the levels from 06:45 until the afternoon. They knew the roads and the keys, but not always the place of the gauge inside the station. A technician in the crisis cell guided them by telephone with the help of old photographs. In two stations the lamp was broken, and the gauge was read with the light of a telephone.
+The readings were noted on paper, then entered in a table by a colleague from the meter department who offered to help. Between the reading and its appearance in the table, the delay went from forty minutes at the beginning to about ten at the end of the morning. The table was later compared with the memory of the stations, and only four figures out of three hundred were wrong.
+The meals were organised by the canteen, without anybody having asked. This detail was mentioned in nine of the eleven interviews, and it therefore finds its place in this report.
+---
+= 13. Communication during the incident
+The communication department was informed at 06:40. It prepared a message for the website and a second one in case the supply had to be reduced. The second message was never used.
+= 13.1 Inside the company
+A short note was sent to all employees at 07:30. It explained that the telemetry was not working, that the water supply was normal and that the telephone lines of the control room should be kept free. A second note followed at 10:00, and a third one announced the end of the incident at 13:45.
+Several departments learned about the event from the first note, although their work was directly affected. The laboratory, for instance, had sent a team to a station that a crew was already visiting. The list of people to inform in the first hour has not been reviewed since the last reorganisation.
+= 13.2 The town and the authorities
+The town hall and the health authority were called at 07:00. The person on duty at the national agency received a written notice at 09:30, within the limit of twenty-four hours set by law. The exchange of information was easy, because the same people had taken part in an exercise in November.
+A journalist from the local radio called at 08:20 after seeing vehicles in front of several stations. The communication department gave the facts as they were known. The programme mentioned the event in two sentences between the weather forecast and a report on a dog show.
+= 13.3 The customers
+The message on the website, {-address: www.lindmere-water.example}, was read about nine hundred times. The telephone team answered sixty-two calls, against an average of fifty on a Tuesday. Most callers wished to know whether the water could be drunk. The answer had been prepared at 07:10 with the laboratory and was the same for everyone.
+In the week that followed, eleven customers wrote to ask for more details. They received a letter of one page, in ordinary words, with a drawing that shows how a station sends its readings. The letter can be used again, and the communication department keeps it with the messages prepared for other situations.
+---
+= 14. Protection of the network during the search
+An unexplained loss of data can also be the sign of an attack. The information security office therefore worked at the same time as the other teams, with a different question: is somebody inside the network who should not be there?
+= 14.1 First measures
+At 06:50 the office asked for the connections between the industrial network and the office network to be closed. {+address: For three hours, the whole range 172.16.40.0/22 was isolated.} The only effect for the staff was that the reports of the day before were not available. Electronic mail and telephones were not concerned.
+The passwords of the telemetry accounts were not changed on that day. The office preferred to wait until the cause was known, because a change of passwords in the middle of a fault makes it harder to understand which refusals are normal.
+= 14.2 What was examined
+The office looked at the journal of the entrance door of the network, the list of programs running on the servers and the accounts used during the last thirty days. It compared the files of the gateway with the copy made on 6 April. The differences were those expected after an ordinary week of work.
+At 09:10, when the certificate was found, the attack was no longer the main idea. The office nevertheless finished its examination on 13 April. Its conclusion is that no sign of an intrusion was found. The complete note is classified and is not attached to this report.
+= 14.3 Lessons for the next time
+Two teams worked in the same room with the same machines, one to repair and the other to preserve the traces. The restart of the gateway at 06:10 erased part of the memory that the security office would have liked to examine. Neither team knew about the needs of the other.
+The group proposes a simple order: copy first, restart next. The copy takes five minutes and can be made by anyone who has the instruction in front of them. The instruction has been written and fits on one side of a card, which now hangs inside the door of the room.
+The group also suggests that the security office be called with the first wave, together with the duty engineer, whenever more than ten stations disappear at once.
+---
+= 15. Condition of the pumping stations
+The visits of 11 April gave an unusual opportunity to see all the stations on the same day. The crews reported what they noticed, beyond the reading that had been asked of them. These remarks were collected in the following week.
+= 15.1 Buildings
+Most of the buildings are in good order. Four roofs need attention, and in one station the ivy has found its way through the ventilation grid. The access path of the Fernley station is under water after each heavy rain. A family of swallows lives in the entrance of Low Marsh, and the door is opened with care from April to August.
+= 15.2 Electrical cabinets
+The cabinets are inspected once a year. The crews found two doors without a lock and one heater that no longer worked. Moisture was seen in the cabinet of Copper Mill.^ {+blame: It was wired by the same electrician who had already made such a mess of Fernley in March.} The seal was replaced on 20 April, and the cabinet has been dry since.
+= 15.3 Batteries
+Each station has a battery that supplies the controller for several hours during a power cut. The label gives the date of installation. In seven stations the battery was more than six years old, whereas the maker recommends replacing it after five. None had failed, but two of them held their charge for less than one hour during the test made in May.
+The replacement of batteries is planned according to a list that was drawn up when the stations were divided between two departments. The two lists were put together two years ago, and the seven stations appear in neither of them. They have been added to the common list.
+= 15.4 Gauges
+A gauge is a transparent tube or a ruler painted on the wall that shows the level without electricity. It had been considered a relic, and in some stations it was hidden behind a cupboard. On 11 April it was the most useful instrument of the company. The crews suggested cleaning it and adding a lamp and a sign.
+A photograph of each gauge has now been placed in the file of the station, together with a short description of the way to reach it. The work was done by two apprentices in nine days.
+---
+= 16. What worked well
+A report on an incident easily becomes a list of regrets. The group wished to describe as well what prevented a fault in a computer from becoming a problem for the town.
+= 16.1 The local mode
+The stations carried on by themselves for eleven hours. This is the result of a choice made twenty years ago, when a cheaper solution, entirely commanded from the centre, was on the table. The people who defended the local mode at the time have retired. Their notes were found in the archive and make excellent reading.
+= 16.2 The old radio system
+Seventeen stations still use the older radio system, which should have been switched off last year. The delay of this project turned out to be fortunate. The two systems have no common part, so that a fault in one does not touch the other. The group recommends studying what this independence is worth before the older system is removed.
+= 16.3 Help between departments
+People from the meter department, the laboratory, the canteen and the garage offered their help before they were asked. A retired colleague, who had heard the news from a neighbour, came to show a crew where the gauge of Quarry Lane was hidden. He stayed for lunch.
+= 16.4 The notes
+Several people wrote down what they were doing, with the time, without knowing whether it would be of use. These notes allowed the group to rebuild the morning almost minute by minute. The most precise ones were written on the back of a delivery slip by an operator who apologised for the paper.
+| Element | Effect on 11 April
+| Local mode of the stations | No interruption of the supply
+| Older radio system | Seventeen stations still visible
+| Reserve in the reservoirs | Several hours of margin
+| Exercise of November | Fast contact with the authorities
+| Notes taken on the spot | Reliable timeline
+The group suggests that this page be read at the opening of the next exercise. It costs nothing to know what to protect, and it is easily forgotten when a system is modernised.
+---
+= 17. Tests made after the incident
+In order to confirm the explanation, the group repeated the event in a test room. A spare gateway, two controllers of different ages and a small switch were connected on a table in the training centre.
+= 17.1 The test set-up
+The spare gateway received the same software as the one in service. {+address: Its address was set to ten dot twenty-four dot eight dot thirty}, so that the settings copied from the real machine would work without a change. The clock of the test room was moved forward to reach the end of a certificate prepared for the occasion.
+The table was separated from the rest of the network. The test followed the {-address: method described in clause 10.2.4.1} of the national standard on industrial systems, which asks for a written plan, a witness and a photograph of the connections before and after.
+= 17.2 Results
+At the moment when the certificate reached its end date, both controllers refused to answer. The screen of the gateway showed the message "peer refused". The recent controller accepted a restart from a distance. The older one waited for the key, exactly as on 11 April. The explanation given in section 10 is therefore confirmed.
+A second test was made with the software used before 6 April. The renewal task was present, and a new certificate was requested twenty-nine days before the end date. When the two signatures were given, the exchange continued without any interruption.
+= 17.3 A test with the screens
+The third test was about people. Twelve operators were shown a screen on which the values had stopped. They were asked to say when they noticed it. The average was eleven minutes. With a grey background placed behind the old values, the average fell to forty seconds.
+The change of the background is a setting of the display software. It was applied in the control room on 2 May, after a week of trials in which the operators chose the shade of grey. Two of them asked for a sound as well. This wish was discussed and set aside, because the room already has nine different sounds.
+{+actions.A-11: A further corrective action, numbered A-11, was decided after the test: a second radio is to be placed in the duty vehicle.} The present one cannot reach three of the northern stations.
+---
+= 18. The leased lines
+Although the lines had no part in the incident, their operator was called and took time to respond. Since the same lines would be essential in another situation, the group examined the exchange.
+= 18.1 The ticket of 11 April
+The ticket was opened at 05:35 by telephone. An automatic message confirmed it at 05:36. A technician called back at 14:40, when the stations had already returned. {+blame: Tessaly Networks thus needed a mere nine hours to pick up a telephone, which is something of a record even for them.} The ticket was closed on the following day with the remark that no fault had been found.
+The contract sets a limit of four hours for a line that is cut and of two working days for other questions. The ticket had been classified in the second group, because the caller answered "no" to the question "is the line cut?". The answer was right, and the classification followed from it.
+= 18.2 Quality of the lines
+The group looked at the figures of the last twelve months. The twenty lines were available for 99.7 percent of the time. The interruptions were short and mostly due to work on the roads. One line, to the Upper Holt station, was cut six times, always during a storm, and an inspection of its poles has been requested.
+= 18.3 Possible improvements
+The operator offers a service in which a person, and not a machine, answers within fifteen minutes at any hour. It is used by two neighbouring companies, which are satisfied with it. The purchasing department has asked for the conditions.
+Another possibility is to connect the most important stations by two different ways, a line and a mobile telephone card. A trial has started at Alder Bank. After four weeks, the change from one to the other has worked each time, in less than a minute. The cards are tested every Monday, because a second way that nobody uses tends to be broken on the day when it is needed.
+The results of the trial will be presented to the committee with a proposal for the other stations. The number of stations concerned is between six and ten, depending on the level of the reservoirs that is considered comfortable.
+---
+= 19. Documents and knowledge
+During the morning of 11 April, people looked for documents. Some were found quickly, others by chance, and a few not at all. The group made a list of the documents that were needed and of the place where they were discovered.
+= 19.1 What was missing
+There was no drawing that showed the path of a reading from the sensor to the screen. Everyone knew a part of it. The telemetry department had a precise drawing of the gateway, the network team had one of the switches, and maintenance had one of the stations. Put side by side on a table, the three drawings used different names for the same machine.
+A common drawing now exists. It fits on one large sheet, and it was made in an afternoon by three people with scissors and glue before it was drawn properly. It hangs in the control room, in building B and in the training centre.
+= 19.2 What was out of date
+The list of telephone numbers contained the numbers of four people who have left the company. The restart procedure for the older controllers described a key that was changed in the last century. The crews solved the problem by trying the keys one after another, which worked in every station but took time.
+= 19.3 Knowledge held by one person
+In three fields, the group found that only one person knows how to carry out a task. These are the settings of the display software, the older radio system and the issue of certificates. This is not unusual in a company of this size. It becomes a difficulty on the day when the person is on a train, on leave or asleep.
+For each of these fields, a second person is being trained. The training takes the form of a morning of shared work every two weeks, followed by an exercise in which the second person works alone and the first one keeps their hands in their pockets. The first exercise took place in May and lasted twice as long as expected, which was precisely its purpose.
+---
+= 20. Access for maintenance
+The incident also raised the question of the way in which our own staff reaches the machines. Several paths exist, created at different times. The group listed them with the help of the information security office.
+= 20.1 The paths in use
+The first path is a computer in building B with a keyboard and a screen. It always works, provided that someone is in the room. The second path is a portable computer connected to a socket on the switch. It was used during the night of 11 April. {+address: The third is the jump box known on the network as ops-bastion-1}, which records each session and is reserved for the telemetry department.
+A fourth path was discovered during the review. It is an old telephone modem, still connected to a line that is still paid for, in a cupboard that nobody had opened for years. It was unplugged on the day of its discovery. The line was cancelled, and the modem is now in the display case of the training centre.
+= 20.2 Accounts
+Each person has a personal account. Two common accounts remain, because the software of the older controllers does not accept more. Their passwords are kept in a sealed envelope in the control room, and the envelope is replaced after each use. On 11 April it was opened at 04:20 and replaced on the following day.
+{?address: One device answers at an address that ends in .44 and has not been identified so far.} It sends nothing and appears to be a forgotten measuring instrument. The search continues, room by room, with a list of the machines and a good deal of patience.
+= 20.3 Rules for the future
+The group proposes to keep three paths and to describe them in one page. The page says who may use each path, how the use is recorded and what to do if it does not work. The proposal was discussed with the works council, since the record of the sessions contains names. The record is kept for ninety days and is read only after an incident.
+A yearly check of the paths is planned at the same time as the check of the locks, because the two questions are the same: who can enter, by which door, and who has kept a key.
+---
+= 21. Comparison with earlier events
+The group looked for similar events in the archive of the company and in the reports published by others. The aim was to see whether this incident belongs to a family that is already known.
+= 21.1 In the company
+Six years ago, a power cut in building B stopped the telemetry for two hours. The backup power unit was installed after this event. Four years ago, a digger cut a cable at the entrance of the site, and twelve stations were lost for an afternoon. Since then, the cable has followed two different paths.
+In both cases the cause was visible: a dark room, a hole in the ground. The event of 11 April is of another kind. Every machine was running, every cable was in place, and the lights were green. It is the first time that the company has been stopped by a date.
+= 21.2 Elsewhere
+The end of a certificate has interrupted the services of a telephone company, a tax office and a chain of supermarkets in recent years, according to the reports that they published. The durations go from one hour to two days. The reports agree on one point: finding the cause took longer than repairing it.
+Two of them describe the same confusion with a network fault. One mentions a shared mailbox in which the warnings had been waiting for weeks. The group contacted the author of that report, who was generous with advice and sent the model of the table used in his organisation to follow the end dates.
+= 21.3 What can be learned from the comparison
+The companies that have not lived through the same event twice have three things in common. They keep one list of all certificates, whatever their use. They send the warnings to a person and to a second person, and not to a mailbox. They practise the replacement once a year, on an ordinary day, with the coffee within reach.
+The first two points are simple and have been included in the corrective actions. The third needs some preparation, because the exercise must not disturb the stations. The spare gateway used for the tests of section 17 could be kept for this purpose.
+---
+= 22. Stocks and spare parts
+The replacement switch was available on the night of the incident because its installation had already been planned. This was a matter of luck. The group therefore examined the stock of spare parts for the telemetry and for the network.
+= 22.1 State of the stock
+The stock is kept in the workshop, on two shelves, and in a cupboard in building B. A table gives the content of the shelves. The cupboard has no table. An inventory was made on 3 May by two people. It took one day and brought to light three power supplies, a box of radio parts and a birthday present that had never been delivered.
+| Part | In stock on 3 May | Recommended by the maker
+| Core switch | 0 | 1
+| Power supply for the gateway | 3 | 1
+| Controller, recent model | 2 | 4
+| Controller, older model | 0 | 2
+| Radio receiver | 1 | 2
+= 22.2 The older controllers
+The older controller has not been produced for five years. The last spare was used in January at Low Marsh. {+blame: That the shelf is empty is something the planners have only themselves to thank for.} Used parts are offered by a dealer abroad, with no indication of their history. Two were bought for a trial, and one of them works.
+The replacement of the twelve older controllers is part of the investment plan. The first three are planned for this year. The group did not recommend a faster rhythm, because each replacement stops a station for two days and needs a quiet period in the network.
+= 22.3 Rules for the stock
+A part taken from the shelf is written on the list at the same moment, even at night. The list hangs on a string next to the shelf, with a pencil. The former system, a program on a computer in the next room, was correct in principle and was used by nobody.
+The stock is counted twice a year, in May and in November. A part that has not been used for ten years is not thrown away before somebody has checked that no station still contains its twin.
+---
+= 23. Training and exercises
+The last exercise on the loss of telemetry took place three years ago. Nine of the fifteen operators have joined the company since then. They learned the work from their colleagues, and they do it well, but they had never seen all the values stop at the same time.
+= 23.1 For the operators
+A half-day session was created in May. It begins with the recording of the night, listened to without comment. The participants say what they would have done and why. They then discover the age of the readings, the grey background and the drawing of the path of a reading. The session ends with a visit to a station and the reading of a gauge.
+The first two groups found the session useful and too short. The visit to the station was the part that they preferred. Several operators had never been inside one, although they command them every day from a chair on the second floor.
+= 23.2 For the duty engineers
+The duty engineers receive a folder with ten possible causes of a loss of readings, each with a simple test. The certificate is on the first page, not because it is the most frequent cause, but because the test takes ten seconds. The folder was written by the engineers themselves and corrected by the telemetry department.
+The five engineers exchange their experience once a month over lunch. The meeting has no minutes and no agenda. The group heard so much good about it that it recommends leaving it exactly as it is.
+= 23.3 For the crews
+The crews asked for one thing: to know the stations before they need to visit them at night. A tour of all forty-eight stations has been organised over the year, four each month. The crews change the order so that everyone sees the distant ones as well.
+Each visit has a small task, such as testing the lamp or cleaning the gauge. The results are written on a card that stays in the station. In a drawer at Copper Mill, a crew found the cards of the previous generation, the last of them dated thirty-one years ago and signed with a drawing of a duck.
+---
+= 24. Corrective actions
+The working group proposes the actions below. They were chosen because each of them would have prevented the incident or shortened it. The due dates are given in the calendar at the end of the report, in appendix B, so that they can be updated without a new version of this table.
+| Number | Corrective action | Owner
+| A-01 | Keep one list of all certificates with their end dates | Telemetry lead
+| A-02 | Send renewal warnings to two named persons | Telemetry lead
+| A-03 | Extend the list of people who can authorise remote access | Information security officer
+| {+actions.A-04: A-04 | Keep one spare core switch in stock at all times | Stock manager}
+| {-actions.A-05: A-05 | Add the loss of telemetry to the crisis plan} | See section 25
+| A-06 | Replace the batteries that are more than five years old | Head of maintenance
+| {+actions.A-07: A-07 | Translate the messages of the gateway into plain words | To be confirmed}
+| A-08 | Organise a yearly exercise on the loss of telemetry | Training officer
+| {+actions.A-09: A-09 | Install a lamp and a sign at every gauge | Purchasing manager}
+| A-10 | Review the list of people to inform in the first hour | Head of communication
+= 24.1 How the actions were chosen
+Twenty-three ideas were collected during the interviews. The group kept those that are simple, that can be checked and that somebody is able to carry out with the means available. The others are kept in the notes of the meetings. Some of them are good and will find their place in the investment plan.
+The group did not propose an additional alarm. The control room receives about three hundred alarms on an ordinary day, and the operators explained that one more would not be heard. Work on reducing this number has begun in another project and should continue.
+= 24.2 How they will be followed
+The head of operations presents the state of the actions to the committee every quarter. An action is closed when a person who did not carry it out has checked the result on the spot. An action that is no longer useful can be withdrawn, with a sentence that explains the reason.
+---
+= 25. Comments on the corrective actions
+Some actions need a few words of explanation. They concern several departments, and their limits were discussed at length during the last meeting of the group.
+= 25.1 Certificates
+The list of certificates contains fourteen entries. Nobody expected so many. They protect the gateway, the website, the electronic mail, the time clocks and, to general surprise, the coffee machine on the third floor, which belongs to an outside firm. The list shows the end date, the use and the two persons who receive the warnings.
+The renewal by a task remains the normal way. The list is a second barrier for the day when the task disappears again, for whatever reason. A printed copy hangs in the control room, and the operator on duty crosses out a week every Monday. {+blame: A supplier who knew its trade would have tested the update before shipping it.}
+= 25.2 The crisis plan
+{-actions.A-05: The deputy head of operations is the owner of action A-05.} The new chapter of the crisis plan describes the loss of the telemetry in three stages: the first hour, the first morning and the first day. It uses the experience of 11 April, including the board with the magnets, which has been bought in a larger size.
+The chapter will be tried during the exercise of the autumn. It says who calls whom, which stations are visited first and from which level the communication department prepares a message for customers. It has six pages, and the group fought to keep it that short.
+= 25.3 Remote access
+At present, two people can authorise a remote connection. The action raises this number to five, spread over the departments, so that one of them can always be reached. The rules themselves do not change: a named person, a limited time and a complete record.
+= 25.4 Spare switch
+A core switch represents a large part of the yearly budget for small equipment. The stock manager asked whether it could be shared with a neighbouring company that uses the same model. The answer was positive in principle. The agreement still has to be written, in particular the question of who drives at three in the morning.
+---
+= 26. Measures already taken
+Several things were done without waiting for this report. They are described here for the record and are not part of the list of corrective actions, since they are finished.
+= 26.1 In the first week
+The certificate of the gateway was replaced on 11 April and is valid for one year. The renewal task was put back in place on 13 April by the supplier, who came to the site and stayed until the first run had been observed. {-blame: Corvane also replaced a network card in the gateway the same day, because its fault relay had been showing an error since the restart.}
+The shared mailbox that had received the requests was read from the beginning. It contained four other messages that needed an answer. One of them offered the company a prize for its garden, and the date to accept it had passed.
+= 26.2 In the first month
+The grey background for old values was introduced on 2 May. The card with the instruction to copy first and to restart next hangs in the room. The seven stations with an old battery were added to the maintenance list. The common drawing of the path of a reading was printed in three copies.
+The settings of the pumps feeding Harrow Hill were corrected on 14 April, so that the summer values are no longer used in spring. The operators had noticed the difference before, and the crew that knew about it had been working at the other end of the network.
+= 26.3 Monitoring
+The state page of the gateway is now displayed on a tenth screen in the control room. A small program reads the page every minute and shows the number of stations that refuse to answer. The figure is usually zero, and it is written in very large characters.
+The table shows the watch points added since April.
+| Watch point | Where it is shown | Address
+| Days left on the gateway certificate | Control room, screen 10 | {+address: fd00:24:8::17}
+| Stations refusing to answer | Control room, screen 10 | Same as above
+| Temperature in building B | Workshop panel | Not connected to the network
+---
+= 27. Views of the parties
+The report was sent to the parties before its presentation. Their comments are summarised here with their agreement. They were invited to correct the facts and to add what seemed important to them.
+= 27.1 The operators
+The operators found the timeline accurate. They asked for one sentence to be added about the number of alarms received during that night, which was four hundred and twelve in the first hour. They also said that the visit to a station should be part of the training of every newcomer, and this has been accepted.
+= 27.2 Corvane Automation
+The supplier confirmed the sequence of the events of 6 April. It explained that the renewal task had been moved to an optional module in the new version, and that this was announced in the release note. It has since added a warning on the installation screen and has written to its other customers.
+Corvane also offered to take part in the yearly exercise with one of its specialists. The telemetry department has accepted this offer and will prepare the programme with them.
+= 27.3 Tessaly Networks
+The operator of the lines confirmed the times of the ticket. It pointed out that a second question on the telephone form, "is a service to the public at risk?", leads to the faster group, and that the answer would have been "yes". The duty engineers now have a copy of the form in their folder.
+= 27.4 The maintenance contractor
+The contractor sent the reports of the visits made in the last two years. They mention the age of the batteries in three of the seven stations. These reports are stored by date and not by station, which makes such a remark easy to miss. From now on, a copy is placed in the file of each station.
+The contractor also proposed to test the lamps during its regular visits. This service is free of charge and began in May. The drivers were already in the habit of carrying spare bulbs, because they had been reading the meters by torchlight for years.
+---
+= 28. Open questions
+A few questions remain without an answer. The group preferred to write them down, rather than to fill the gaps with guesses.
+= 28.1 The seconds before the first refusal
+The logs show a short burst of traffic eleven seconds before the certificate expired. It has no known explanation. The burst did not come back during the tests. It may be linked to the clock of one of the stations, which was slightly ahead. The curve can be seen at {+address: http://grafana-int:3000/d/pumps} by those who wish to study it.
+= 28.2 The two silent stations
+Two stations, Copper Mill and Upper Holt, needed two restarts instead of one. Both have an older controller. The same version is installed in other stations that came back at the first attempt. A controller was sent to a laboratory, and the answer is expected in the summer.
+= 28.3 The effect of the summer settings
+The group could not say with certainty how low the level of Harrow Hill would have gone if the operator had not reduced the flow by hand. A calculation gives a figure between thirty-three and thirty-seven percent. The safety limit would probably have been respected, but the margin would have been small.
+= 28.4 The cost of independence
+The older radio system was useful on 11 April because it shares nothing with the new one. Keeping it for ten more years means keeping its parts, its masts and the knowledge of one person. The group does not have an opinion on the right balance. It asks that the question be put to the committee before the older system is removed, and not after.
+These questions do not change the conclusions of the report. They are followed by the telemetry department, which will add a note to the file when an answer is found. If nothing new has been learned by the end of the year, the questions will be closed, with a sentence that says so.
+---
+= 29. Conclusion
+An event of two seconds, the end of a date, took eleven hours to repair. The water continued to flow because the stations are able to work alone, because the reservoirs were well filled and because many people left what they were doing to help. The company has every reason to protect these three strengths.
+The weakness that was revealed is less visible. The systems are linked by small files, tasks and messages that belong to nobody in particular. They work so well that they are forgotten. The actions proposed in this report aim to give each of them a name, a place on a list and somebody who thinks of it.
+= 29.1 Acknowledgements
+The group thanks the operators, the crews, the engineers and the three firms for the time that they gave and for the openness of the interviews. It was not always pleasant to go back to that night. {+blame: One does wonder, all the same, what the maintenance contractor was being paid for during that week.}
+The group also thanks the archive of the town, which found the plans of two stations that had been lost since the merger of the water companies, and the retired colleague who knew where the gauge was.
+= 29.2 Distribution
+The report is sent to the operations committee, the works council, the information security office and the three firms. A shorter version of four pages is prepared for the town hall and the neighbouring companies. The communication department answers questions from the press.
+A copy is kept in the archive for ten years. The recordings of the control room telephone are erased after six months, as the law requires, and the paper notes of the crews are given back to those who wish to keep them. The board with the magnets, now replaced by a larger one, has found a second life in the school that visited the treatment plant on the day of the incident.
+---
+= Appendix A. Timeline
+The times are those of the gateway clock, corrected as explained in section 2.
+| Time | Event
+| 02:10 | The certificate expires, thirty-one stations stop answering
+| 02:24 | First message about an old reading
+| 02:50 | The duty engineer is called
+| 03:40 | The duty engineer reaches the site
+| 05:15 | The new switch is in service, without effect on the readings
+| 06:30 | The crisis cell opens
+| 07:25 | A specialist of the supplier is available
+| 09:10 | The expired certificate is identified
+| 09:45 | The first station returns
+| 13:20 | The last station returns
+= Appendix B. Calendar of the corrective actions
+The calendar completes the table of section 24. It is updated every quarter by the secretary of the operations committee, and the current version hangs next to the common drawing in the control room. Dates that have passed are not erased, so that delays remain visible. The numbers are the same as in the table, and the state of each action is discussed at the quarterly meeting.
+| Action | Due date
+| A-01 | 30 June
+| A-02 | 30 June
+| A-03 | 15 July
+| A-05 | 30 September
+| A-06 | 31 October
+| A-07 | 31 August
+| A-08 | 15 November
+| {+actions.A-09: A-09 | When resources allow}
+| {-actions.A-10: A-10 | Last working day of July}
+= Appendix C. Documents consulted
+The group consulted the logs of the gateway, the release note of 6 April, the contracts with the three firms, the notes of the quarterly meetings, the crisis plan and the paper notes of the crews. The documents can be read at the telemetry department on request, in the presence of a member of the working group, since some of them contain the names of employees.
+The two tests carried out in the training centre are described in a separate file, with the photographs of the connections. The spare gateway remains there, on its table, and visitors are welcome to press the button.

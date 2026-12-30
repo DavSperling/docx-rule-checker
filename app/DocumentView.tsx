@@ -1,0 +1,100 @@
+import { useState } from "react";
+import type { ExtractedDocument } from "../lib/extract.ts";
+import { splitByMarks } from "../lib/highlight.ts";
+import { Icon } from "./icons.tsx";
+
+export type Mark = { key: string; block: number; quote: string; status: "violation" | "to_verify" };
+
+type Props = {
+  document: (ExtractedDocument & { name: string }) | null;
+  marks: Mark[];
+  focused: string | null;
+  error: string | null;
+  locked: boolean;
+  onFile: (file: File) => void;
+  onSample: () => void;
+};
+
+const SOURCE_LABELS = { header: "Header", body: null, footnote: "Footnote", endnote: "Endnote", comment: "Comment", footer: "Footer" };
+
+export function DocumentView({ document, marks, focused, error, locked, onFile, onSample }: Props) {
+  const [dragging, setDragging] = useState(false);
+
+  const picker = (label: string) => (
+    <label className="file">
+      {label}
+      <input
+        type="file"
+        accept=".docx"
+        disabled={locked}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (file) onFile(file);
+          event.target.value = ""; // lets the user open the same file again after editing it
+        }}
+      />
+    </label>
+  );
+
+  return (
+    <section
+      className={`desk ${dragging ? "dragging" : ""}`}
+      aria-label="Document"
+      onDragOver={(event) => {
+        event.preventDefault();
+        setDragging(!locked);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDragging(false);
+        const file = event.dataTransfer.files[0];
+        if (file && !locked) onFile(file);
+      }}
+    >
+      {error && <p className="error" role="alert">{error}</p>}
+      {document ? (
+        <>
+          <div className="file-bar">
+            <h2><Icon name="document" /> {document.name}</h2>
+            <p>
+              {document.blocks.length} blocks
+              {document.imageCount > 0 && `, ${document.imageCount} image(s) not analysed`}
+            </p>
+            {picker("Open another file")}
+          </div>
+          <ol className="sheet">
+            {document.blocks.map((block) => (
+              <li key={block.id} className={block.kind}>
+                <span className="number">{block.id}</span>
+                <p>
+                  {SOURCE_LABELS[block.source] && <span className="source">{SOURCE_LABELS[block.source]}</span>}
+                  {splitByMarks(block.text, marks.filter((mark) => mark.block === block.id)).map((part, i) =>
+                    part.marks.length === 0 ? part.text : (
+                      <mark
+                        key={i}
+                        className={part.marks.some((mark) => mark.status === "violation") ? "violation" : "to_verify"}
+                        data-marks={part.marks.map((mark) => mark.key).join(" ")}
+                        aria-current={part.marks.some((mark) => mark.key === focused)}
+                      >
+                        {part.text}
+                      </mark>
+                    ),
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : (
+        <div className="sheet empty">
+          <Icon name="document" />
+          <h2>Drop a Word document here</h2>
+          <p>The file stays on your computer. Only its text is sent to Claude for the check, and this app does not store it.</p>
+          {picker("Choose a file")}
+          <button className="link" disabled={locked} onClick={onSample}>Try the sample document</button>
+        </div>
+      )}
+    </section>
+  );
+}
