@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { checkRule, planSignals, type Ask } from "../lib/check.ts";
-import { claudeAsk, MODEL } from "../lib/claude.ts";
+import { claudeAsk, MODEL, REVIEW_MODEL } from "../lib/claude.ts";
 import { locateQuote } from "../lib/quotes.ts";
 import type { Block } from "../lib/schema.ts";
 import { splitIntoWindows } from "../lib/windows.ts";
@@ -76,7 +76,7 @@ async function measure(name: string, method: typeof simple, tag: Tag) {
   };
 }
 
-console.log(`${MODEL}, ${blocks.length} blocks, ${splitIntoWindows(blocks).length} windows, ${tags.length} tagged lines`);
+console.log(`${[...new Set([MODEL, REVIEW_MODEL])].join(" then ")}, ${blocks.length} blocks, ${splitIntoWindows(blocks).length} windows, ${tags.length} tagged lines`);
 const methods = Object.entries({ simple, hybrid }).filter(([name]) => !options.method || name === options.method);
 const rules = (Object.keys(RULES) as Tag[]).filter((tag) => !options.rule || tag === options.rule);
 const results = await Promise.all(rules.flatMap((tag) => methods.map(([name, method]) => measure(name, method, tag))));

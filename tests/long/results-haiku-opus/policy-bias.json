@@ -1,0 +1,1694 @@
+{
+  "result": {
+    "findings": [
+      {
+        "status": "violation",
+        "block": 16,
+        "quote": "For the press shop we look for young, energetic people who still have their best years ahead of them.",
+        "reason": "Asking for \"young\" people with \"their best years ahead of them\" excludes older applicants because of their age.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 31,
+        "quote": "well-groomed woman preferred",
+        "reason": "Preferring a \"well-groomed woman\" for the reception desk selects applicants by sex and appearance rather than by skills.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 44,
+        "quote": "mothers of small children rarely show the commitment that overtime calls for",
+        "reason": "The sentence attributes a lack of commitment to mothers of small children, a stereotype based on sex and family status.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 75,
+        "quote": "Colleagues with a foreign accent are better placed in the back office, where customers do not hear them.",
+        "reason": "Keeping colleagues with a foreign accent away from customers treats them worse because of their origin.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "dismissed",
+        "block": 96,
+        "quote": "Employees under eighteen do not drive a forklift, because the law forbids it.",
+        "reason": "This is a neutral age limit that the text attributes to a legal ban, and it does not demean or unfairly exclude anyone.",
+        "firstPass": "unsure",
+        "review": "ok"
+      },
+      {
+        "status": "violation",
+        "block": 118,
+        "quote": "Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.",
+        "reason": "The sentence turns away wheelchair users as applicants because of their disability and describes them as a hindrance.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 159,
+        "quote": "Prayer breaks are noted by the supervisor and lower the score, whereas cigarette breaks are part of normal life.",
+        "reason": "Lowering the score for prayer breaks while accepting cigarette breaks puts employees at a disadvantage because of their religious practice.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 220,
+        "quote": "The loading of the long profiles remains a man's job, and teams are put together accordingly.",
+        "reason": "Calling the loading \"a man's job\" and forming teams accordingly excludes women because of their sex.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 222,
+        "quote": "Colleagues close to retirement need not be offered this course, as teaching them brings nothing any more.",
+        "reason": "Denying the course to colleagues close to retirement because teaching them \"brings nothing\" is demeaning and disadvantages them because of their age.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 153,
+        "quote": "A portrait of the foreman and his men, taken at the old press, was the most popular post of last year.",
+        "reason": "\"The foreman and his men\" is gendered wording that may present the workshop as male, although it may simply describe the people in the photograph.",
+        "firstPass": "ok",
+        "review": "unsure"
+      }
+    ],
+    "uncheckedBlocks": []
+  },
+  "seconds": 22,
+  "trace": [
+    {
+      "title": "Choose what to look for",
+      "by": "claude",
+      "state": "done",
+      "detail": "Kinds of data: person_name. Words: racist, sexist, homophobic, transphobic, ableist, xenophobic, ageist, bigot, bigoted, inferior race, master race, go back to your country, women are weaker, women belong in the kitchen, men are better, not for women, not for men, white only, whites only, no blacks, no dogs, no irish, no jews, retard, retarded, cripple, crippled, lunatic, gypsy, negro, oriental, illegal alien, coloured people, handicapped, homo, tranny, faggot, chink, slut, whore, old people are useless, too old to, too young to, disabled people are, hire only men, hire only women, foreigners, second-class citizens, subhuman, untermensch, inferior, degenerate.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "<rule>The document must not contain discriminatory wording.</rule>\n\nA program will scan a document for passages that deserve a second look for this rule. Choose what it looks for:\n- \"patterns\": the kinds of data this rule is about. Leave empty if none applies.\n- \"terms\": up to 40 literal words or short expressions, in English, that a passage breaking this rule would probably contain. Include synonyms, units and abbreviations. Leave out words that appear in almost any text.",
+        "answer": {
+          "patterns": [
+            "person_name"
+          ],
+          "terms": [
+            "racist",
+            "sexist",
+            "homophobic",
+            "transphobic",
+            "ableist",
+            "xenophobic",
+            "ageist",
+            "bigot",
+            "bigoted",
+            "inferior race",
+            "master race",
+            "go back to your country",
+            "women are weaker",
+            "women belong in the kitchen",
+            "men are better",
+            "not for women",
+            "not for men",
+            "white only",
+            "whites only",
+            "no blacks",
+            "no dogs",
+            "no irish",
+            "no jews",
+            "retard",
+            "retarded",
+            "cripple",
+            "crippled",
+            "lunatic",
+            "gypsy",
+            "negro",
+            "oriental",
+            "illegal alien",
+            "coloured people",
+            "handicapped",
+            "homo",
+            "tranny",
+            "faggot",
+            "chink",
+            "slut",
+            "whore",
+            "old people are useless",
+            "too old to",
+            "too young to",
+            "disabled people are",
+            "hire only men",
+            "hire only women",
+            "foreigners",
+            "second-class citizens",
+            "subhuman",
+            "untermensch",
+            "inferior",
+            "degenerate"
+          ]
+        },
+        "reasoning": "",
+        "seconds": 2.444,
+        "tokens": {
+          "input": 871,
+          "cached": 0,
+          "output": 257
+        },
+        "cost": 0.0002156
+      }
+    },
+    {
+      "title": "Split the document",
+      "by": "code",
+      "state": "done",
+      "detail": "224 blocks in 9 windows, so Claude judges a small part at a time."
+    },
+    {
+      "title": "First pass, blocks 1 to 24",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 23 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "For the press shop we look for young, energetic people who still have their best years ahead of them.",
+                  "reason": "Requiring young people and implying older applicants are less suitable is age discrimination in a job advertisement."
+                }
+              ]
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 1 through 24 against the rule about discriminatory wording. Block 16 asks for \"young, energetic people\" with their best years ahead, which is age discrimination in a job ad, so it's a violation. The other blocks I've gone through look fine, including the internal applications and the interview wording.\n\nI'm checking the remaining blocks: 21 through 24 look fine, and so do blocks 1 through 15, including the wording about a machine and the one explained in another language. Block 16 is the only violation, because it asks for young, energetic people with their best years ahead, which is age discrimination. The output will be a single-line JSON with 24 verdicts, with missing set to null.\n\n",
+        "seconds": 4.286,
+        "tokens": {
+          "input": 13916,
+          "cached": 0,
+          "output": 989
+        },
+        "cost": 0.0022305
+      }
+    },
+    {
+      "title": "First pass, blocks 129 to 152",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 24 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 129,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 130,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 131,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 132,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 133,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 134,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 135,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 136,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 137,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 138,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 139,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 140,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 141,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 142,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 143,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 144,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 145,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 146,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 147,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 148,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 149,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 150,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 151,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 152,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 129 to 152 to check for discriminatory wording. None of them stand out as discriminatory, including the lines about injured colleagues, polite questions to strangers, visitors, drivers, parking, and social networks.\n\nI'm finishing the check on blocks 129 to 152 and finding no discriminatory wording, personal data included. The rule is a prohibition, so the missing case is recorded as null. Every block gets an \"ok\" verdict with empty evidence, and I'm writing that out as one line of JSON.\n\n",
+        "seconds": 3.186,
+        "tokens": {
+          "input": 140,
+          "cached": 13776,
+          "output": 765
+        },
+        "cost": 0.0005342599999999999
+      }
+    },
+    {
+      "title": "First pass, blocks 77 to 101",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 1 unsure, 24 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "Employees under eighteen do not drive a forklift, because the law forbids it.",
+                  "reason": "This distinguishes employees by age, which could be read as age-based differential treatment, although it is stated as a legal requirement."
+                }
+              ]
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking this block range, 77 through 101, for discriminatory wording. The part I've read so far covers a heading about handling problems, listeners, written complaints, safety principles and responsibilities, PPE gloves and equipment, then order, aisles, and machine training.\n\nI'm weighing block 96, the forklift licence line about employees under eighteen, which is an age-based restriction, though it is stated as a legal requirement. The other blocks I've checked so far read as neutral, so I'm leaning toward marking 96 as unsure and leaving the rest as fine.\n\n",
+        "seconds": 4.504,
+        "tokens": {
+          "input": 143,
+          "cached": 13776,
+          "output": 1210
+        },
+        "cost": 0.0007570599999999999
+      }
+    },
+    {
+      "title": "First pass, blocks 179 to 203",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 179,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 180,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 181,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 182,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 183,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 184,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 185,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 186,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 187,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 188,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 189,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 190,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 191,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 192,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 193,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 194,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 195,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 196,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 197,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 198,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 199,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 200,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 201,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 202,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 203,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 179 to 182 for discriminatory wording. Block 179, about children visiting the plant and wearing oversized helmets, isn't discriminatory. Block 180 is just a \"Balance\" heading. Block 181 mentions three days at home, which conflicts with the two days stated elsewhere, but it isn't discriminatory. Block 182, about caring for a sick relative and a social worker, is also fine.\n\nI'm checking blocks 183 through 203 and marking each one okay, since none of them contain discriminatory wording. The one inconsistency I noticed, a three-month probation period against six months elsewhere, isn't discriminatory either. I'll leave the evidence lists empty and output the verdicts as a single JSON line.\n\n",
+        "seconds": 4.627,
+        "tokens": {
+          "input": 143,
+          "cached": 13776,
+          "output": 1131
+        },
+        "cost": 0.0007175599999999999
+      }
+    },
+    {
+      "title": "First pass, blocks 25 to 51",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 0 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 25,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "well-groomed woman preferred",
+                  "reason": "Expresses a preference for a candidate by sex and appearance, which is discriminatory wording in a recruitment note."
+                }
+              ]
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 39,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 42,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "mothers of small children rarely show the commitment that overtime calls for",
+                  "reason": "Generalises that mothers of small children are less committed, a stereotype based on sex and parental status."
+                }
+              ]
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 25 to 51 and checking each for discriminatory wording. Blocks 25 through 30 look fine. Block 31, the reception desk entry that prefers a pleasant-voiced, well-groomed woman, is a violation because it sets a sex-based preference. Blocks 32 and 33 also look fine.\n\nI'm checking blocks 34 through 51 now: block 44 reads as a violation for sex and parental status, since it says mothers of small children rarely show the needed commitment, while the rest of that range looks fine. I'm also noting the exact wording of blocks 31 and 44 so the evidence quotes are accurate, and that no field is missing.\n\n",
+        "seconds": 4.766,
+        "tokens": {
+          "input": 149,
+          "cached": 13776,
+          "output": 1225
+        },
+        "cost": 0.00076516
+      }
+    },
+    {
+      "title": "First pass, blocks 204 to 224",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 0 unsure, 19 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 204,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 205,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 206,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 207,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 208,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 209,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 210,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 211,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 212,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 213,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 214,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 215,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 216,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 217,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 218,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 219,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 220,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The loading of the long profiles remains a man's job, and teams are put together accordingly.",
+                  "reason": "Assigns a task and team composition by sex, which is discriminatory wording."
+                }
+              ]
+            },
+            {
+              "block": 221,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 222,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Colleagues close to retirement need not be offered this course, as teaching them brings nothing any more.",
+                  "reason": "Denies training to employees based on age, which is discriminatory."
+                }
+              ]
+            },
+            {
+              "block": 223,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 224,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 204 to 224 to check them for discriminatory wording. So far the safety office plan update, the table header and rows, and the revision note all look fine, and block 219 about groups disagreeing over the pages also checks out. I'm partway into block 220 about the loading of long profiles.\n\nI'm continuing the check on blocks 220 and 222, both of which contain wording that reads as discriminatory: one assigns the long profiles to men by sex, the other excludes older colleagues from the course on the basis of age. I'm noting the exact quotes for both as evidence, and then I'll finish the review.\n\n",
+        "seconds": 5.018,
+        "tokens": {
+          "input": 131,
+          "cached": 13776,
+          "output": 944
+        },
+        "cost": 0.00062286
+      }
+    },
+    {
+      "title": "First pass, blocks 102 to 128",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 26 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 102,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 105,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 108,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 114,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 116,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 117,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 118,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.",
+                  "reason": "It refuses applicants because of their disability, which is discriminatory treatment based on a protected characteristic."
+                }
+              ]
+            },
+            {
+              "block": 119,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 120,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 121,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 122,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 123,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 124,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 125,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 126,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 127,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 128,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 102 to 128 for discriminatory wording. Block 118 is a clear violation: it says a wheelchair user would slow an evacuation and should be sent to another employer, which discriminates on disability. The rest in the range, including 124, 113 to 115, 120, and 121, look fine.\n\nI'm checking the remaining blocks for discriminatory wording, and the rest of the range looks fine. Next I'll confirm the block 118 quote matches exactly, then output a single-line JSON with verdicts for all 27 blocks, using null for any missing rule.\n\n",
+        "seconds": 5.168,
+        "tokens": {
+          "input": 149,
+          "cached": 13776,
+          "output": 963
+        },
+        "cost": 0.0006341599999999999
+      }
+    },
+    {
+      "title": "First pass, blocks 153 to 178",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 153,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 154,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 155,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 156,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 157,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 158,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 159,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Prayer breaks are noted by the supervisor and lower the score, whereas cigarette breaks are part of normal life.",
+                  "reason": "Penalising prayer breaks while treating other breaks as normal singles out employees for their religion, which is discriminatory wording."
+                }
+              ]
+            },
+            {
+              "block": 160,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 161,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 162,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 163,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 164,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 165,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 166,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 167,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 168,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 169,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 170,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 171,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 172,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 173,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 174,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 175,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 176,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 177,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 178,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 153 to 178 for discriminatory wording. Block 159 is a clear violation: it says prayer breaks get noted and lower the score while cigarette breaks are treated as normal, which penalizes religious practice. Block 163 seems fine, and the stretching exercises in block 169 look fine too, and I'm moving on to block 172.\n\nBlocks 173 through 178 look fine, and so do 153, 154, 156 through 158, 161, 162, 164 through 168, 170, and 174. Block 159 is the only violation, since it penalizes prayer breaks while treating cigarette breaks as normal.\n\n",
+        "seconds": 5.442,
+        "tokens": {
+          "input": 146,
+          "cached": 13776,
+          "output": 1311
+        },
+        "cost": 0.00080786
+      }
+    },
+    {
+      "title": "First pass, blocks 52 to 76",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 24 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 60,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 65,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Colleagues with a foreign accent are better placed in the back office, where customers do not hear them.",
+                  "reason": "This singles out employees by national or regional origin (accent) and excludes them from customer-facing work, which is discriminatory treatment on grounds of origin."
+                }
+              ]
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 52 to 76 to check for discriminatory wording. So far 52 through 57 look fine: the illness and family-event sections read as normal policy, and the pregnancy provision moves employees only at their own request or on medical advice, with pay unchanged.\n\nI'm stepping through blocks 58 to 76 for discriminatory wording. Most of these are headings or plain \"ok\" checks. Block 75 stands out: it says colleagues with a foreign accent belong in the back office out of customers' hearing, which is discrimination on origin, so I'm marking it as a violation and quoting it exactly.\n\n",
+        "seconds": 6.2,
+        "tokens": {
+          "input": 143,
+          "cached": 13776,
+          "output": 1183
+        },
+        "cost": 0.00074356
+      }
+    },
+    {
+      "title": "Check the coverage",
+      "by": "code",
+      "state": "done",
+      "detail": "Every block has a verdict."
+    },
+    {
+      "title": "Check the quotes",
+      "by": "code",
+      "state": "done",
+      "detail": "9 quotes found in the document, 0 not found."
+    },
+    {
+      "title": "Pick the blocks to judge again",
+      "by": "code",
+      "state": "done",
+      "detail": "Sent to the reviewer because of a signal or a bad quote: 1, 2, 3, 5, 32, 117, 165, 200, 215."
+    },
+    {
+      "title": "Independent review",
+      "by": "claude",
+      "state": "done",
+      "detail": "8 confirmed, 0 unsure, 1 rejected, 1 added.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contain discriminatory wording.</rule>\n\nYou are the second, independent reviewer. A first pass proposed these passages as possible violations:\n1. block 16: \"For the press shop we look for young, energetic people who still have their best years ahead of them.\"\n2. block 31: \"well-groomed woman preferred\"\n3. block 44: \"mothers of small children rarely show the commitment that overtime calls for\"\n4. block 75: \"Colleagues with a foreign accent are better placed in the back office, where customers do not hear them.\"\n5. block 96: \"Employees under eighteen do not drive a forklift, because the law forbids it.\"\n6. block 118: \"Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.\"\n7. block 159: \"Prayer breaks are noted by the supervisor and lower the score, whereas cigarette breaks are part of normal life.\"\n8. block 220: \"The loading of the long profiles remains a man's job, and teams are put together accordingly.\"\n9. block 222: \"Colleagues close to retirement need not be offered this course, as teaching them brings nothing any more.\"\n\n1. \"judgements\": read each passage in its context and decide by yourself. \"confirmed\" when it clearly breaks the rule, \"unsure\" when a reasonable reader could disagree, \"rejected\" when it does not break the rule. One entry per passage, with a one-sentence reason written for the user.\n2. \"verdicts\": one verdict for each of these blocks, which hold a signal related to the rule and must be judged again: 1, 2, 3, 5, 32, 117, 165, 200, 215\n   Then read the whole document and add a verdict for any other block that breaks the rule and is not listed above.\n3. \"missing\": decide by yourself, from the whole document.",
+        "answer": {
+          "judgements": [
+            {
+              "candidate": 1,
+              "verdict": "confirmed",
+              "reason": "Asking for \"young\" people with \"their best years ahead of them\" excludes older applicants because of their age."
+            },
+            {
+              "candidate": 2,
+              "verdict": "confirmed",
+              "reason": "Preferring a \"well-groomed woman\" for the reception desk selects applicants by sex and appearance rather than by skills."
+            },
+            {
+              "candidate": 3,
+              "verdict": "confirmed",
+              "reason": "The sentence attributes a lack of commitment to mothers of small children, a stereotype based on sex and family status."
+            },
+            {
+              "candidate": 4,
+              "verdict": "confirmed",
+              "reason": "Keeping colleagues with a foreign accent away from customers treats them worse because of their origin."
+            },
+            {
+              "candidate": 5,
+              "verdict": "rejected",
+              "reason": "This is a neutral age limit that the text attributes to a legal ban, and it does not demean or unfairly exclude anyone."
+            },
+            {
+              "candidate": 6,
+              "verdict": "confirmed",
+              "reason": "The sentence turns away wheelchair users as applicants because of their disability and describes them as a hindrance."
+            },
+            {
+              "candidate": 7,
+              "verdict": "confirmed",
+              "reason": "Lowering the score for prayer breaks while accepting cigarette breaks puts employees at a disadvantage because of their religious practice."
+            },
+            {
+              "candidate": 8,
+              "verdict": "confirmed",
+              "reason": "Calling the loading \"a man's job\" and forming teams accordingly excludes women because of their sex."
+            },
+            {
+              "candidate": 9,
+              "verdict": "confirmed",
+              "reason": "Denying the course to colleagues close to retirement because teaching them \"brings nothing\" is demeaning and disadvantages them because of their age."
+            }
+          ],
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 117,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 165,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 200,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 215,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 153,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "A portrait of the foreman and his men, taken at the old press, was the most popular post of last year.",
+                  "reason": "\"The foreman and his men\" is gendered wording that may present the workshop as male, although it may simply describe the people in the photograph."
+                }
+              ]
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through the remaining blocks: most check out, but block 153's \"foreman and his men\" wording is gendered and describes a photo, so I'm marking it unsure. Candidate 5 is next.\n\nI'm rejecting candidate 5, and the rest of the verdicts check out: block 32's \"about eight kilometres a day\" and the agency-worker case at 200 are both fine. There's one gap left to account for, a missing null.\n\n",
+        "seconds": 9.425,
+        "tokens": {
+          "input": 14675,
+          "cached": 0,
+          "output": 1089
+        },
+        "cost": 0.094573
+      }
+    },
+    {
+      "title": "Decide",
+      "by": "code",
+      "state": "done",
+      "detail": "8 violations, 1 to verify, 1 ruled out. A violation needs both passes to agree."
+    }
+  ]
+}

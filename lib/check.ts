@@ -10,6 +10,7 @@ import { splitIntoWindows } from "./windows.ts";
 
 type Question<T> = {
   title: string;
+  review?: boolean; // the second reading, which may use another model
   document: Block[];
   task: string;
   schema: z.ZodType<T>;
@@ -81,6 +82,7 @@ export async function checkRule(
   };
   const review = await ask({
     title: "Independent review",
+    review: true,
     document: blocks,
     task: reviewTask(rule, candidates, again),
     schema: ReviewSchema,

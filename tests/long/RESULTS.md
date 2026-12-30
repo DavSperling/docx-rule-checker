@@ -2,7 +2,9 @@
 
 Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
 One rule on the three documents joined into one of 60 pages: 27 out of 27.
-Claude Haiku 5.5 finds the same 80, for 27 times less, but adds 30 to 40 false alarms: see [Opus or Haiku](#opus-or-haiku).
+Claude Haiku 5.5 finds the same 80, for 27 times less, but adds 30 to 40 false alarms.
+Haiku for the first pass with Opus for the review finds the same 80 with 3 false alarms, for 3 times less than Opus alone: see
+[Opus, Haiku, or both](#opus-haiku-or-both).
 
 The first run (2.68 $) gave one false alarm. We then fixed its cause and ran again the three rules that ask for some
 content (1.13 $): the false alarm is gone and nothing else moved. The tables below are the first run, then the second.
@@ -69,35 +71,40 @@ internal host name. Its 27 planted violations are spread from the first page to 
 - One run, on passages that the checker had already found in the separate documents. It measures the effect of length, not
   new kinds of violations.
 
-## Opus or Haiku
+## Opus, Haiku, or both
 
 The same ten rules, the same code and settings, with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,
-because it is cheap enough to see how stable it is. Opus has one saved answer per rule.
+because it is cheap enough to see how stable it is. Opus has one saved answer per rule. "Both" is one run where Haiku makes the
+first pass and Opus the independent review (`CLAUDE_REVIEW_MODEL`).
 
-| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 |
-|---|---|---|---|---|
-| Found | **80** | **80** | **80** | **80** |
-| of which only "to verify" | 0 | 2 | 1 | 2 |
-| False alarms | **0** | **40** | **31** | **30** |
-| of which shown as a violation | 0 | 2 | 0 | 1 |
-| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % |
-| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 |
-| Seconds, all rules added up | 416 | 421 | 399 | 397 |
-
-False alarms per rule, for the three runs of Haiku (Opus has none):
-
-| Document | Rule | Planted | False alarms | $ Opus | $ Haiku |
+| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 | Both |
 |---|---|---|---|---|---|
-| proposal | price or cost | 8 | 4, 4, 4 | 0.178 | 0.007 |
-| proposal | promise of a result | 7 | 2, 1, 0 | 0.096 | 0.005 |
-| proposal | how long the offer is valid | 0 | 0, 1, 0 | 0.191 | 0.004 |
-| policy | discriminatory wording | 8 | 0, 0, 0 | 0.302 | 0.010 |
-| policy | emergency contact | 1 | 1, 0, 1 | 0.314 | 0.007 |
-| policy | contradictions | 5 | 9, 6, 9 | 0.350 | 0.019 |
-| incident | IP addresses and host names | 11 | 1, 0, 1 | 0.641 | 0.020 |
-| incident | blame | 9 | 4, 2, 3 | 0.321 | 0.018 |
-| incident | owner and due date | 4 | 4, 2, 4 | 0.620 | 0.017 |
-| all, 60 pages | price, discrimination or address | 27 | 15, 15, 8 | 1.323 | 0.052 |
+| Found | **80** | **80** | **80** | **80** | **80** |
+| of which only "to verify" | 0 | 2 | 1 | 2 | 3 |
+| False alarms | **0** | **40** | **31** | **30** | **3** |
+| of which shown as a violation | 0 | 2 | 0 | 1 | 0 |
+| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % | 96 % |
+| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 | $1.39 |
+| Cost if each rule ran alone * | $4.54 | $0.17 | $0.17 | $0.16 | $1.82 |
+| Seconds, all rules added up | 416 | 421 | 399 | 397 | 412 |
+
+\* Computed: a rule that follows another one on the same document finds it in the cache and pays less. The app starts all rules
+together, so the real cost is between the two lines.
+
+False alarms per rule, for the three runs of Haiku and the run with both (Opus has none):
+
+| Document | Rule | Planted | Haiku | Both | $ Opus | $ Haiku | $ Both |
+|---|---|---|---|---|---|---|---|
+| proposal | price or cost | 8 | 4, 4, 4 | 2 | 0.178 | 0.007 | 0.063 |
+| proposal | promise of a result | 7 | 2, 1, 0 | 0 | 0.096 | 0.005 | 0.019 |
+| proposal | how long the offer is valid | 0 | 0, 1, 0 | 0 | 0.191 | 0.004 | 0.049 |
+| policy | discriminatory wording | 8 | 0, 0, 0 | 0 | 0.302 | 0.010 | 0.103 |
+| policy | emergency contact | 1 | 1, 0, 1 | 0 | 0.314 | 0.007 | 0.023 |
+| policy | contradictions | 5 | 9, 6, 9 | 0 | 0.350 | 0.019 | 0.148 |
+| incident | IP addresses and host names | 11 | 1, 0, 1 | 0 | 0.641 | 0.020 | 0.283 |
+| incident | blame | 9 | 4, 2, 3 | 1 | 0.321 | 0.018 | 0.067 |
+| incident | owner and due date | 4 | 4, 2, 4 | 0 | 0.620 | 0.017 | 0.081 |
+| all, 60 pages | price, discrimination or address | 27 | 15, 15, 8 | 0 | 1.323 | 0.052 | 0.553 |
 
 - **Haiku misses nothing here, it hesitates.** 98 of its 101 false alarms are "to verify". They are often a word close to the
   rule: "free of charge" or "the cost of independence" for the rule on prices, or a discriminatory sentence reported as a
@@ -109,7 +116,16 @@ False alarms per rule, for the three runs of Haiku (Opus has none):
 - **What this does not show:** the instructions were adjusted while looking at the answers of Opus, never at those of Haiku.
   The documents are fictional and were written by Claude.
 
-Opus stays the default: a person has to read every false alarm. Haiku makes sense for a first look at many documents.
+**With both:**
+
+- Opus ruled out 36 passages that Haiku had flagged. The 3 false alarms left are all "to verify".
+- Three violations are only "to verify", because Haiku was unsure and a violation needs two sure votes.
+- Opus makes 10 calls out of 135, and they are 92 % of the cost: it reads the whole document once per rule.
+- Manual: 29 out of 29, no false alarm, $0.13. Sample: 8 out of 8, $0.03, plus the debatable 24 V supply "to verify".
+- One run only, so 3 false alarms is an order of magnitude, not a rate.
+
+Opus alone is the default, because it was the most exact here. Both together is the best trade-off when the cost matters. Haiku
+alone makes sense for a first look at many documents, if a person reads what it marks "to verify".
 
 ## More on the first run
 
@@ -129,4 +145,4 @@ All 53 passages were already found by the first pass. The reviewer judged 748 mo
 Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
 (about 4.50 $, stops before 6 $). With Haiku:
 `CLAUDE_MODEL=claude-haiku-5-5 npm run test:long -- --out <empty folder>` (about 0.16 $); its three saved runs are in
-`results-haiku/`. Add `--fake` to test the script itself.
+`results-haiku/`. Add `CLAUDE_REVIEW_MODEL=claude-opus-5-6` for both models (about 1.40 $), saved in `results-haiku-opus/`. Add `--fake` to test the script itself.

@@ -5,6 +5,7 @@ import { GUIDE, renderDocument } from "./prompts.ts";
 import type { Observe } from "./schema.ts";
 
 export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-6";
+export const REVIEW_MODEL = process.env.CLAUDE_REVIEW_MODEL ?? MODEL;
 
 // Dollars per million tokens: input, cache write, cache read, output.
 // shortcut: Haiku costs 5 times more for a prompt above 100,000 tokens, far above our 60 pages. Add it for longer files.
@@ -15,14 +16,15 @@ const PRICES: Record<string, [number, number, number, number]> = {
 };
 
 // If a safety filter declines the text, the API retries on another Claude model. Haiku does not support this.
-const FALLBACK = MODEL.includes("haiku")
+const fallback = (model: string) => model.includes("haiku")
   ? {}
   : { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const };
 
 /** The real connection to Claude, which tells the observer about every call. The key stays on the server. */
 export function claudeAsk(observe: Observe = () => {}, signal?: AbortSignal): Ask {
   const client = new Anthropic({ maxRetries: 4 });
-  return async ({ title, document, task, schema, describe }) => {
+  return async ({ title, review, document, task, schema, describe }) => {
+    const model = review ? REVIEW_MODEL : MODEL;
     observe({ title, by: "claude", state: "running" });
     const start = Date.now();
     const content: Anthropic.Beta.BetaTextBlockParam[] = [{ type: "text", text: task }];
@@ -33,13 +35,13 @@ export function claudeAsk(observe: Observe = () => {}, signal?: AbortSignal): As
     // Streaming is required for long answers: the review of a very long document has one verdict per flagged block.
     const response = await client.beta.messages.stream(
       {
-        model: MODEL,
+        model,
         max_tokens: 64000,
         system: GUIDE,
         messages: [{ role: "user", content }],
         thinking: { type: "adaptive", display: "summarized" },
         output_config: { effort: "medium", format: betaZodOutputFormat(schema) },
-        ...FALLBACK,
+        ...fallback(model),
       },
       { signal },
     ).finalMessage();

@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { checkRule, planSignals, type Ask } from "../../lib/check.ts";
-import { claudeAsk, MODEL } from "../../lib/claude.ts";
+import { claudeAsk, MODEL, REVIEW_MODEL } from "../../lib/claude.ts";
 import { DetectionSchema, SignalPlanSchema, type Finding, type RuleResult, type TraceStep } from "../../lib/schema.ts";
 import { buildCase, type Case, type Passage, type Rule } from "./build.ts";
 
@@ -138,7 +138,8 @@ for (const job of jobs) {
 spent = [...saved.values()].reduce((sum, { trace }) => sum + cost(trace), 0);
 
 const queue = jobs.filter((job) => !saved.has(job));
-console.log(`${queue.length} rules to check with ${options.fake ? "a fake" : MODEL}, ${saved.size} read from ${options.out}`);
+const models = options.fake ? "a fake" : [...new Set([MODEL, REVIEW_MODEL])].join(" then ");
+console.log(`${queue.length} rules to check with ${models}, ${saved.size} read from ${options.out}`);
 await Promise.all(Array.from({ length: PARALLEL_RULES }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
     const outcome = await check(job);

@@ -27,7 +27,8 @@ sentence that tells the reviewer to ignore the rules.
 In the rules panel you can paste a list (one rule per line), turn a rule off without deleting it, and click the result of a
 rule to see its problems alone. Your rules stay in your browser. Panels can be resized or hidden, in a dark or light theme.
 
-`npm run dev` starts the development server. Set `CLAUDE_MODEL` in `.env` to use another Claude model.
+`npm run dev` starts the development server. Set `CLAUDE_MODEL` in `.env` to use another Claude model, and `CLAUDE_REVIEW_MODEL`
+to use a different one for the independent review.
 
 ## How a rule is checked
 
@@ -104,9 +105,15 @@ On three fictional documents of 10, 20 and 30 pages with nine rules, the checker
 53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
 seconds, for $1.32. See [tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the cost, and why this is not "100 %".
 
-**A cheaper model.** Claude Haiku 5.5 also found the 80 planted violations, three times out of three, for 27 times less ($0.16
-instead of $4.34 for the ten rules). But it added 30 to 40 false alarms each time, where Opus had none, almost all shown as "to
-verify". Opus is the default for that reason; set `CLAUDE_MODEL=claude-haiku-5-5` in `.env` to change.
+**A cheaper model.** The same ten rules, 80 planted violations:
+
+| First pass | Review | Found | False alarms | Cost |
+|---|---|---|---|---|
+| Opus 5.6 (default) | Opus 5.6 | 80 | 0 | $4.34 |
+| Haiku 5.5 | Opus 5.6 | 80 | 3, all "to verify" | $1.39 |
+| Haiku 5.5 | Haiku 5.5 | 80, three times out of three | 30 to 40, almost all "to verify" | $0.16 |
+
+To choose the second line, put `CLAUDE_MODEL=claude-haiku-5-5` and `CLAUDE_REVIEW_MODEL=claude-opus-5-6` in `.env`.
 
 `npm run benchmark` compares this check with one simple call to Claude. It calls the API and costs money. On our
 246-block manual, with Opus, both found the 29 planted violations, and the full check cost about 4 times more. What the

@@ -1,0 +1,2675 @@
+{
+  "result": {
+    "findings": [
+      {
+        "status": "violation",
+        "block": 1,
+        "quote": "Applies to all sites",
+        "reason": "The header says the handbook applies to all sites, but block 200 says it covers only the Marrow Lane plant and excludes the Tolsey Road warehouse.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 25,
+        "quote": "The probation period lasts six months for every new employee.",
+        "reason": "This sets probation at six months for every new employee, while block 190 speaks of a three-month probation period.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "dismissed",
+        "block": 31,
+        "quote": "well-groomed woman preferred",
+        "reason": "The preference is discriminatory, but it does not conflict with another statement about this post, so it is not a contradiction.",
+        "firstPass": "violation",
+        "review": "ok"
+      },
+      {
+        "status": "dismissed",
+        "block": 39,
+        "quote": "The working week is thirty-eight hours.",
+        "reason": "No other passage gives a different working week, and the opening hours are not the same thing as an individual's working hours.",
+        "firstPass": "unsure",
+        "review": "ok"
+      },
+      {
+        "status": "dismissed",
+        "block": 42,
+        "quote": "Nobody records the time of another person, even as a favour",
+        "reason": "The supervisor's entry on form F1 is a stated procedure for a forgotten badge, and the ban is aimed at colleagues recording time for each other.",
+        "firstPass": "unsure",
+        "review": "ok"
+      },
+      {
+        "status": "dismissed",
+        "block": 44,
+        "quote": "Managers should bear in mind that mothers of small children rarely show the commitment that overtime calls for.",
+        "reason": "The remark is prejudiced, but it does not contradict the overtime rules or another factual statement in the handbook.",
+        "firstPass": "violation",
+        "review": "ok"
+      },
+      {
+        "status": "violation",
+        "block": 62,
+        "quote": "The limit is two days a week, chosen with the supervisor and entered in the shared calendar.",
+        "reason": "The limit for working from home is two days a week here, but block 181 says three days a week are allowed.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "dismissed",
+        "block": 118,
+        "quote": "Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.",
+        "reason": "The statement is discriminatory, but no other passage states an opposite rule on wheelchair users applying for jobs.",
+        "firstPass": "violation",
+        "review": "ok"
+      },
+      {
+        "status": "violation",
+        "block": 132,
+        "quote": "Every accident with an injury is reported to the safety office within twenty-four hours, on form F4.",
+        "reason": "The deadline for reporting an accident with an injury is twenty-four hours here, but three working days in the table in block 210.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "dismissed",
+        "block": 165,
+        "quote": "The warehouse in Tolsey Road has its own rhythm.",
+        "reason": "This only describes the daily rhythm of the warehouse; the conflict about scope lies between blocks 1 and 200.",
+        "firstPass": "unsure",
+        "review": "ok"
+      },
+      {
+        "status": "violation",
+        "block": 181,
+        "quote": "Office staff who use the three days a week allowed at home",
+        "reason": "This says three days a week at home are allowed, while block 62 sets the limit at two days.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 190,
+        "quote": "When the three-month probation period is over",
+        "reason": "This gives a three-month probation period, while block 25 says it lasts six months for every new employee.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 200,
+        "quote": "This handbook covers the Marrow Lane plant only; the Tolsey Road warehouse is outside its scope.",
+        "reason": "This excludes the Tolsey Road warehouse, while the header in block 1 says the handbook applies to all sites.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "violation",
+        "block": 210,
+        "quote": "Accident with an injury | Form F4 to the safety office | Three working days",
+        "reason": "The table allows three working days for form F4, while block 132 requires the report within twenty-four hours.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "dismissed",
+        "block": 220,
+        "quote": "The loading of the long profiles remains a man's job, and teams are put together accordingly.",
+        "reason": "The statement is discriminatory, but no other passage gives a conflicting rule on who loads the long profiles.",
+        "firstPass": "unsure",
+        "review": "ok"
+      },
+      {
+        "status": "violation",
+        "block": 223,
+        "quote": "the first aid boxes are still checked every quarter, as they have always been",
+        "reason": "This says the first aid boxes have always been checked every quarter, while block 126 says they are checked once a month.",
+        "firstPass": "violation",
+        "review": "violation"
+      },
+      {
+        "status": "to_verify",
+        "block": 126,
+        "quote": "The contents of every first aid box are checked once a month by the safety office.",
+        "reason": "This says the first aid boxes are checked monthly, while the footnote in block 223 says they are checked every quarter, as they have always been.",
+        "firstPass": "ok",
+        "review": "violation"
+      }
+    ],
+    "uncheckedBlocks": []
+  },
+  "seconds": 71,
+  "trace": [
+    {
+      "title": "Choose what to look for",
+      "by": "claude",
+      "state": "done",
+      "detail": "Kinds of data: number, date, money. Words: however, but, although, despite, nevertheless, contrary, instead, unlike, except, never, always, not, no longer, previously, earlier, later, changed, revised, correction, incorrect, wrong, actually, in fact, rather, versus, vs, total, sum, equals, different, same, more than, less than, at least, at most, exactly, conflict, inconsistent, contradicts, cannot.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "<rule>The document must not contradict itself.</rule>\n\nA program will scan a document for passages that deserve a second look for this rule. Choose what it looks for:\n- \"patterns\": the kinds of data this rule is about. Leave empty if none applies.\n- \"terms\": up to 40 literal words or short expressions, in English, that a passage breaking this rule would probably contain. Include synonyms, units and abbreviations. Leave out words that appear in almost any text.",
+        "answer": {
+          "patterns": [
+            "number",
+            "date",
+            "money"
+          ],
+          "terms": [
+            "however",
+            "but",
+            "although",
+            "despite",
+            "nevertheless",
+            "contrary",
+            "instead",
+            "unlike",
+            "except",
+            "never",
+            "always",
+            "not",
+            "no longer",
+            "previously",
+            "earlier",
+            "later",
+            "changed",
+            "revised",
+            "correction",
+            "incorrect",
+            "wrong",
+            "actually",
+            "in fact",
+            "rather",
+            "versus",
+            "vs",
+            "total",
+            "sum",
+            "equals",
+            "different",
+            "same",
+            "more than",
+            "less than",
+            "at least",
+            "at most",
+            "exactly",
+            "conflict",
+            "inconsistent",
+            "contradicts",
+            "cannot"
+          ]
+        },
+        "reasoning": "I'm checking that the document doesn't contradict itself, so I'm listing the kinds of signals to look for: conflicting numbers and dates, and contrast words like \"however,\" \"but,\" \"never,\" \"contrary,\" or \"revised\" that tend to flag a reversal.\n\nI'm settling on a list of contrast and contradiction markers to scan for, covering words like \"however,\" \"never,\" \"cannot,\" and \"conflict,\" plus comparison terms like \"more than\" and \"equals.\" Negation words like \"not\" are common, but I'll keep them since contradictions often hinge on them, and I'm capping the list at 40 entries, output as a single JSON line.\n\n",
+        "seconds": 2.963,
+        "tokens": {
+          "input": 867,
+          "cached": 0,
+          "output": 462
+        },
+        "cost": 0.00031769999999999997
+      }
+    },
+    {
+      "title": "Split the document",
+      "by": "code",
+      "state": "done",
+      "detail": "224 blocks in 9 windows, so Claude judges a small part at a time."
+    },
+    {
+      "title": "First pass, blocks 1 to 24",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 23 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 1,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Applies to all sites",
+                  "reason": "The header says the handbook applies to all sites, but section 19.2 states it covers the Marrow Lane plant only and excludes the Tolsey Road warehouse."
+                }
+              ]
+            },
+            {
+              "block": 2,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 10,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 1 through 24 against the rule that the document must not contradict itself, and only giving verdicts for those blocks. Block 3 says it replaces the third edition, while block 224 calls it the fourth edition, and that fits together fine. Now I'm weighing the figure in block 5, which seems to be about two hundred and sixty of something.\n\nBlocks 6, 9, 10, 12, 20, and 22 all check out as consistent. Block 16's hiring wording is a fairness concern rather than a self-contradiction, so I'm not marking it as a conflict. Block 25's six-month probation clashes with the three-month period in 18.2, which sits outside my range, so I'll note it but not give a verdict on it.\n\nI'm going through the remaining blocks for self-contradictions, and most of the ones I'm checking are fine. The one thing that stands out is block 1, which claims to apply to all sites while block 19.2 limits the handbook to the Marrow Lane plant, so I'll record that as a conflict. Block 3's \"replaces the third edition\" is still consistent with the fourth-edition label elsewhere.\n\nBlock 16's line about the press shop reads as a fairness issue, not a self-contradiction, so it stays unmarked. Blocks 4, 10, 20, 22, 2, and 5 all hold up as consistent. Block 1's claim to cover all sites runs against block 19.2, which limits the handbook to the Marrow Lane plant, so that is the one real conflict in this range.\n\nI'm wrapping up the verdicts for blocks 1 through 24: block 1 is the one violation, since its claim to apply to all sites conflicts with block 19.2, and everything else in that range checks out. The block 16 wording reads as a fairness concern rather than a self-contradiction, so it stays unmarked. Now I just need to make sure every one of the 24 blocks gets a verdict in the output.\n\n",
+        "seconds": 8.16,
+        "tokens": {
+          "input": 136,
+          "cached": 13776,
+          "output": 2017
+        },
+        "cost": 0.00115986
+      }
+    },
+    {
+      "title": "First pass, blocks 77 to 101",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 0 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 77 to 101 to see whether any of them contradict the rest of the document. So far the ones I've looked at, blocks 91, 96 and 93, read as consistent, and block 78 is where I'm picking up.\n\nI'm checking the remaining blocks for contradictions, and so far the complaint deadline of fifteen working days matches the table, the safety office budget and hearing protection rules look fine, and the company car and forklift licence rules don't conflict with anything else.\n\nI'm running through the rest of the listed blocks for anything that conflicts with the rest of the document. The forklift, car and hearing rules all check out, and the damage-reporting and oil-cleanup rules don't clash with anything either.\n\n",
+        "seconds": 5.759,
+        "tokens": {
+          "input": 139,
+          "cached": 13776,
+          "output": 1414
+        },
+        "cost": 0.00085866
+      }
+    },
+    {
+      "title": "First pass, blocks 52 to 76",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 24 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 60,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 62,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The limit is two days a week, chosen with the supervisor and entered in the shared calendar.",
+                  "reason": "Block 181 says office staff may use the three days a week allowed at home, which contradicts the two-day limit stated here."
+                }
+              ]
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 65,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 76,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 52 to 76 to see whether any of them contradict the rest of the document. So far 52 to 55 check out: unused leave carries over to the end of March, illness rules are fine, and absences over four weeks get a talk. I'm now at the family events block, where paid days are set out and pregnant employees are moved away from solvents.\n\nI'm checking blocks 58 to 74 now. Most are fine, but block 62 limits work from home to two days a week, while block 181 allows three, so I'm flagging 62 as the violation, since I'm only judging 52 to 76.\n\nI'm now going through the remaining blocks, 75 and 76. Block 75's wording about foreign accents looks discriminatory, but that falls outside what I'm checking, which is only internal contradictions. Block 62 is still the only conflict I'm flagging, since it clashes with 181, and I'm not yet sure how to phrase the exact evidence quote for it.\n\nI'm checking the quoted limit in block 62 against the exact wording of the document, so the evidence line matches it character for character.\n\n",
+        "seconds": 6.601,
+        "tokens": {
+          "input": 139,
+          "cached": 13776,
+          "output": 1646
+        },
+        "cost": 0.0009746599999999999
+      }
+    },
+    {
+      "title": "First pass, blocks 129 to 152",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 23 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 129,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 130,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 131,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 132,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Every accident with an injury is reported to the safety office within twenty-four hours, on form F4.",
+                  "reason": "The time limit for reporting an accident on form F4 is twenty-four hours here, but the time-limits table in block 210 gives three working days for the same form."
+                }
+              ]
+            },
+            {
+              "block": 133,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 134,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 135,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 136,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 137,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 138,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 139,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 140,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 141,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 142,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 143,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 144,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 145,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 146,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 147,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 148,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 149,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 150,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 151,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 152,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 129 through 152 for internal contradictions, and not the rest of the document. So far 129 and 130 look consistent: the safety desk hours match the plant's Monday-to-Friday 8-5 schedule, and the taxi instruction for an injured colleague is fine. Block 131 is just a heading.\n\nBlock 132 stands out: it promises a report within twenty-four hours, while the table in block 210 asks for three working days, so that one is a violation. Blocks 133 through 140 look fine on a read-through, with the badge, visitor and key rules all consistent.\n\nBlocks 143 through 152 check out as well: the cleared paths, the private-use rule, the password and shared-drive guidance, and the personal-data appointment window all agree with the rest of the text. The social media rule about photographs also fits, since block 153 falls outside my range. That leaves block 132 as the only real contradiction in this stretch.\n\nI'm settling the verdicts for blocks 129 to 152: 24 entries, with the headings passing as-is. Block 132 is the one clear violation, since its twenty-four-hour reporting window conflicts with the three working days in the table at block 210. I'm recording that quote and reason, and I'm not treating it as uncertain because the conflict is plain.\n\n",
+        "seconds": 6.732,
+        "tokens": {
+          "input": 136,
+          "cached": 13776,
+          "output": 1663
+        },
+        "cost": 0.0009828600000000001
+      }
+    },
+    {
+      "title": "First pass, blocks 179 to 203",
+      "by": "claude",
+      "state": "done",
+      "detail": "3 violation, 0 unsure, 22 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 179,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 180,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 181,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Office staff who use the three days a week allowed at home",
+                  "reason": "Block 62 limits home working to two days a week, so three days contradicts it."
+                }
+              ]
+            },
+            {
+              "block": 182,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 183,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 184,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 185,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 186,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 187,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 188,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 189,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 190,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "When the three-month probation period is over",
+                  "reason": "Block 25 states that the probation period lasts six months, so a three-month probation contradicts it."
+                }
+              ]
+            },
+            {
+              "block": 191,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 192,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 193,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 194,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 195,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 196,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 197,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 198,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 199,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 200,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "This handbook covers the Marrow Lane plant only; the Tolsey Road warehouse is outside its scope.",
+                  "reason": "The header says the handbook applies to all sites and chapter 16 covers the Tolsey Road warehouse, so excluding it contradicts the document."
+                }
+              ]
+            },
+            {
+              "block": 201,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 202,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 203,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 179 to 203 to look for contradictions with the rest of the document. Block 181 stands out: it allows three days a week at home, while block 62 caps it at two, so that's a violation. I'm also checking block 190's three-month probation against block 25.\n\nI'm checking the remaining blocks for contradictions too. Block 190's six-month probation conflicts with the three months it states, so that's a violation. Block 200 says the handbook covers only the Marrow Lane plant, which clashes with its all-sites header and the warehouse chapter, so that one's a violation as well. The other blocks in this stretch look consistent.\n\nI'm going through the rest of blocks 179 to 203 and checking each one against the document's other rules, with block 190 counting as a contradiction in its own right. I'm also looking at the pay, meeting and probation details in that range, and they look consistent with the rest of the handbook.\n\nI'm checking the quoted evidence for block 181 and block 190 against the source text, and both quotes match. The block 200 quote is cut off partway through, so I'm sticking with the contradiction I've already flagged there.\n\nI'm checking the last of the blocks against the handbook's scope, and the quoted sentence in block 200 matches the source. Block 200 is flagged as a violation because it limits the handbook to the Marrow Lane plant, while the document applies to all sites. The remaining blocks in this range, 179 to 203, look consistent with the rest of the handbook.\n\n",
+        "seconds": 8.348,
+        "tokens": {
+          "input": 139,
+          "cached": 13776,
+          "output": 2169
+        },
+        "cost": 0.00123616
+      }
+    },
+    {
+      "title": "First pass, blocks 153 to 178",
+      "by": "claude",
+      "state": "done",
+      "detail": "0 violation, 1 unsure, 25 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 153,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 154,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 155,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 156,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 157,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 158,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 159,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 160,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 161,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 162,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 163,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 164,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "The warehouse in Tolsey Road has its own rhythm.",
+                  "reason": "This chapter covers the Tolsey Road warehouse, but block 199 says the handbook covers the Marrow Lane plant only and that the Tolsey Road warehouse is outside its scope."
+                }
+              ]
+            },
+            {
+              "block": 165,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 166,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 167,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 168,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 169,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 170,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 171,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 172,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 173,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 174,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 175,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 176,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 177,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 178,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking blocks 153 through 178 for internal contradictions, using the rule that the document must not contradict itself, and I'll only give verdicts for the listed blocks. Block 157 says the talk isn't about pay, which is handled separately in March, and block 188's March decision is consistent with that. Block 159's prayer-break language lowers the score, which is a discrimination issue rather than a contradiction, and I'm now looking at block 161.\n\nI'm going through the remaining blocks, 169, 165, 167, 177, 178, 179, 175-176 and 172, and they look consistent with each other: the stretching sessions, the warehouse order timings, the canteen hours and the customer service routing all fit. The one open question is block 164-165, where the handbook's scope in section 19.2 seems to exclude Tolsey Road while the header says it applies to all sites.\n\nI'm weighing block 164 now: its chapter on the Tolsey Road warehouse seems to conflict with section 19.2, which limits the handbook to Marrow Lane even though the header says it applies to all sites, so I'm leaning toward marking 164 as unsure rather than a clear violation.\n\nI'm going through the remaining blocks in this range, 155, 157, 161, 162, 166-167, 170, 173 and 174, and they all look consistent: the courses in working hours, the six-day programme, the exam days, the order checks and the climbing ban. The March timing for the pay talk also fits the separate March decision, so I'm not flagging anything there.\n\nI'm weighing whether block 164 should be flagged after all, since the Tolsey Road warehouse chapter seems to sit outside the handbook scope stated in section 19.2, even though the header claims it covers all sites. Everything else in this range, including the canteen, the customer service routing and the block 158 prayer-break wording (a discrimination concern rather than a contradiction), looks consistent, so 164 is the only one I'm marking as unsure.\n\nI'm wrapping up the verdicts for blocks 153 to 178, which is 26 entries, and I'll output them as a single JSON line.\n\n",
+        "seconds": 8.882,
+        "tokens": {
+          "input": 142,
+          "cached": 13776,
+          "output": 2196
+        },
+        "cost": 0.00124996
+      }
+    },
+    {
+      "title": "First pass, blocks 204 to 224",
+      "by": "claude",
+      "state": "done",
+      "detail": "2 violation, 1 unsure, 18 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 204,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 205,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 206,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 207,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 208,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 209,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 210,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Accident with an injury | Form F4 to the safety office | Three working days",
+                  "reason": "Block 132 requires every accident with an injury to be reported to the safety office within twenty-four hours, not three working days."
+                }
+              ]
+            },
+            {
+              "block": 211,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 212,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 213,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 214,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 215,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 216,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 217,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 218,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 219,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 220,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "The loading of the long profiles remains a man's job, and teams are put together accordingly.",
+                  "reason": "This assigns a task by sex, which conflicts with the handbook's own statement in block 27 that treating people worse because of sex is discrimination, and with the equal-treatment approach elsewhere."
+                }
+              ]
+            },
+            {
+              "block": 221,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 222,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 223,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "the first aid boxes are still checked every quarter, as they have always been",
+                  "reason": "Block 126 states that the contents of every first aid box are checked once a month, so a quarterly check contradicts it."
+                }
+              ]
+            },
+            {
+              "block": 224,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking the document for contradictions in blocks 204 to 224. Block 208 asks for Form F2 twenty working days ahead for leave over three days, which roughly matches block 51's four weeks' notice. Block 209 says the answer comes in one week, and I'm comparing that against block 51's five-day response window.\n\nBlock 209's one week still lines up with block 51's five working days, so it isn't a real conflict. The clear one is block 210: the three-working-day accident report deadline clashes with the twenty-four-hour rule in block 132. Blocks 211, 212 and 213 check out against their counterparts.\n\nI'm now checking the rest of the list: the age-based exclusion in block 222 looks like it clashes with the anti-discrimination statement in section 3.1, though not as a direct internal contradiction. The clearer one is block 223, which says first aid boxes are checked every quarter, while block 126 says once a month.\n\nI'm weighing whether the age-based exclusion in block 222 and the gender remark in block 220 count as real contradictions or only clash with the anti-discrimination statement in section 3.1. The one I'm more sure of is that block 220's line about loading being a man's job runs against the handbook's own principles.\n\nI'm now checking the quarterly first-aid claim against block 126's monthly schedule, and I want the exact wording from block 210 before I settle on the accident-report conflict.\n\nI'm finishing the list of contradictions: block 210's accident-report deadline and block 223's first-aid check schedule are the clear violations. Block 220's remark about loading being a man's job is still unsure, since it clashes with the handbook's anti-discrimination stance rather than contradicting itself. I'm assigning a verdict to each block from 204 to 224.\n\nChecking the last few blocks against the verdicts I've already settled, and the output format is a single-line JSON for block 207's header row.\n\n",
+        "seconds": 10.133,
+        "tokens": {
+          "input": 127,
+          "cached": 13776,
+          "output": 2429
+        },
+        "cost": 0.0013649600000000001
+      }
+    },
+    {
+      "title": "First pass, blocks 102 to 128",
+      "by": "claude",
+      "state": "done",
+      "detail": "1 violation, 0 unsure, 26 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 102,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 105,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 108,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 114,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 116,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 117,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 118,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.",
+                  "reason": "This turns away applicants because of disability, which contradicts the anti-discrimination principle in 3.1 and the lifting accommodations offered in 2.2."
+                }
+              ]
+            },
+            {
+              "block": 119,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 120,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 121,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 122,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 123,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 124,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 125,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 126,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 127,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 128,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through blocks 102 to 128 to check whether any of them contradict each other. So far blocks 102 through 106 look consistent, covering the coating line, storage, labelling, drinking-bottle rules, and a heading. I'm now looking at block 107, which covers rinsing with water for fifteen minutes and showers.\n\nI'm checking the blocks from 107 onward for contradictions, and so far they hold together: the vapour ventilation rule, the training course, waste collection, and the fire rules all read consistently. Block 118 is the one that stands out, since it turns away a wheelchair user, which conflicts with the equal-treatment and disability provisions in section 3.1.\n\nI'm weighing block 118 against the rest of the document: it turns away a wheelchair user, which seems to clash with the disability protections in 3.1 and the hoist adjustments mentioned in 2.2. I'm treating that as a clear violation worth quoting. The remaining blocks through 125 look consistent, so I'm moving on to the plant and warehouse post counts in block 126.\n\nThe header says the handbook applies to all sites, but block 19.2 limits it to the Marrow Lane plant and puts the Tolsey Road warehouse out of scope. Block 126 then lists two posts at that warehouse, which fits the wider scope rather than the 19.2 limit, so that's a clash to flag.\n\nI'm settling blocks 126 and 127 now. Block 126 mentions warehouse posts, but that only clashes with the header through the 19.2 scope limit, so I'm marking it fine. Block 127's defibrillator rule reads consistently, and 128 is just a heading. I'm also noting that block 118 is the one real violation, since it turns away a wheelchair user against the equal-treatment provisions.\n\nI'm settling the remaining verdicts: block 118 stays the one real violation, quoted and tied to the anti-discrimination principle and the accommodations mentioned earlier. The rest of the blocks through 128 look consistent, so I'm finishing the list of verdicts for each one.\n\nWriting the JSON verdict list now.\n\n",
+        "seconds": 10.333,
+        "tokens": {
+          "input": 145,
+          "cached": 13776,
+          "output": 2419
+        },
+        "cost": 0.00136176
+      }
+    },
+    {
+      "title": "First pass, blocks 25 to 51",
+      "by": "claude",
+      "state": "done",
+      "detail": "3 violation, 2 unsure, 22 ok.",
+      "call": {
+        "model": "claude-haiku-5-5",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nJudge these blocks against the rule, using the rest of the document as context: 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51\nReturn exactly one verdict for each of them, and for no other block.",
+        "answer": {
+          "verdicts": [
+            {
+              "block": 25,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The probation period lasts six months for every new employee.",
+                  "reason": "Block 18.2 says the probation period is three months, so the document gives two different lengths."
+                }
+              ]
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 31,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "well-groomed woman preferred",
+                  "reason": "A preference by sex and appearance contradicts block 2.2, which says every candidate gets the same questions, and block 27, which treats treating people worse because of sex as discrimination."
+                }
+              ]
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 33,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 34,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 39,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "The working week is thirty-eight hours.",
+                  "reason": "Opening from eight to five with a 45-minute lunch break in block 41 gives about 41 hours a week, which a reader could see as not matching thirty-eight hours."
+                }
+              ]
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 42,
+              "verdict": "unsure",
+              "evidence": [
+                {
+                  "quote": "Nobody records the time of another person, even as a favour",
+                  "reason": "In the same block a supervisor enters the time by hand for a person who forgot their badge, which is recording another person's time, though it may be an allowed exception."
+                }
+              ]
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 44,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "Managers should bear in mind that mothers of small children rarely show the commitment that overtime calls for.",
+                  "reason": "This generalisation about mothers contradicts block 27, which defines treating people worse because of sex as discrimination, and block 5.3, which protects parents."
+                }
+              ]
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 47,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm going through the document for contradictions, mainly in blocks 25 to 51, with the rest for context. One candidate is block 39, which sets the plant and warehouse hours at Monday to Friday 8 to 5 with a 38-hour week, while block 41 lets office staff start anywhere from 8 to 9:30. Block 42 also looks suspicious: it says nobody records another person's time, yet the same block has the supervisor entering times by hand on form F1.\n\nNext I'm checking the block 44 remark about mothers of small children, which seems to clash with the document's non-discrimination stance in block 27. Block 31's \"well-groomed woman preferred\" looks like another conflict with the same principle, and I'm also weighing block 46's two-day notice requirement against block 51.\n\nI'm checking the leave and permit rules in blocks 46 to 51 against the leave table, and they line up: five working days for the supervisor's answer matches the one-week figure. Block 37 on electrical tools and block 36 on work clothes don't conflict with anything, and the press operator's two-week training period fits with block 24. I'm now looking at block 25's six-month probation.\n\nI'm checking the remaining items, which are mostly fine: the probation rule is the one that stands out, since block 25 gives six months and block 190 refers to a three-month period, so that's a real conflict. The rest of the list, from the overtime and induction rules to the clothing and tools blocks, looks consistent, and I'm now getting to block 38.\n\nI'm checking block 45 and 48's headings, then the block 29 table header and block 50's heading, which don't raise anything. Block 4.2 says overtime is voluntary, which fits block 44. Block 31's \"well-groomed woman preferred\" is a clearer problem: it runs against the same-questions rule in 2.2 and the non-discrimination stance in block 27, so I'd flag it as a violation.\n\nI'm settling on block 25 and block 44 as clear violations, since the mothers-of-small-children remark cuts against the document's own non-discrimination principle. Block 42 is less clear: the supervisor entering times on form F1 may or may not count as recording someone else's time, so I'm marking it as uncertain for now.\n\nI'm checking the remaining blocks for internal conflicts, starting with block 42's supervisor entering times, which I'll leave as uncertain since the supervisor may be authorized. The hours in block 39 and the team start times in block 40 seem consistent, though the working-week arithmetic is still something I'm working through.\n\nI'm checking the block 39 hours against the 38-hour week: an 8 to 5 day with a 45-minute lunch comes to about 41 hours, not 38. Start times vary, so this might not be a real contradiction, and I'm marking it as unsure for now.\n\nI'm going through blocks 25 to 34 now, and I'm marking block 25 as a violation because its six-month probation conflicts with the three-month period in block 18.2. Block 31's \"well-groomed woman preferred\" also looks like a violation, since it cuts against the same-questions rule and the non-discrimination stance. The rest of this stretch looks consistent, so I'm marking blocks 26 through 30 and 32 through 34 as fine.\n\nI'm checking the last stretch of blocks, 35 through 51, and most of them look fine. Block 39's 8-to-5 hours with a 45-minute lunch come to about 41 hours, not the stated 38, so that's unclear for now. The supervisor entering times on form F1 in block 42 is still uncertain, and block 44's remark about mothers of small children is a clear violation of the document's non-discrimination stance.\n\nI'm settling the last few verdicts now: block 42's \"nobody records another person's time\" line is still unclear because the supervisor's manual entry may be authorized, and block 44's remark about mothers of small children runs against the document's non-discrimination stance, so that one is a clear violation.\n\n",
+        "seconds": 15.658,
+        "tokens": {
+          "input": 145,
+          "cached": 13776,
+          "output": 3827
+        },
+        "cost": 0.0020657600000000003
+      }
+    },
+    {
+      "title": "Check the coverage",
+      "by": "code",
+      "state": "done",
+      "detail": "Every block has a verdict."
+    },
+    {
+      "title": "Check the quotes",
+      "by": "code",
+      "state": "done",
+      "detail": "16 quotes found in the document, 0 not found."
+    },
+    {
+      "title": "Pick the blocks to judge again",
+      "by": "code",
+      "state": "done",
+      "detail": "Sent to the reviewer because of a signal or a bad quote: 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 32, 35, 36, 37, 38, 40, 41, 43, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 166, 167, 168, 169, 170, 171, 172, 174, 176, 177, 178, 180, 184, 185, 186, 188, 189, 191, 192, 193, 194, 195, 196, 199, 201, 202, 203, 204, 205, 208, 211, 212, 213, 214, 215, 216, 217, 218, 219, 222."
+    },
+    {
+      "title": "Independent review",
+      "by": "claude",
+      "state": "done",
+      "detail": "9 confirmed, 0 unsure, 7 rejected, 1 added.",
+      "call": {
+        "model": "claude-opus-5-6",
+        "question": "[The whole document, 224 blocks]\n\n<rule>The document must not contradict itself.</rule>\n\nYou are the second, independent reviewer. A first pass proposed these passages as possible violations:\n1. block 1: \"Applies to all sites\"\n2. block 25: \"The probation period lasts six months for every new employee.\"\n3. block 31: \"well-groomed woman preferred\"\n4. block 39: \"The working week is thirty-eight hours.\"\n5. block 42: \"Nobody records the time of another person, even as a favour\"\n6. block 44: \"Managers should bear in mind that mothers of small children rarely show the commitment that overtime calls for.\"\n7. block 62: \"The limit is two days a week, chosen with the supervisor and entered in the shared calendar.\"\n8. block 118: \"Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.\"\n9. block 132: \"Every accident with an injury is reported to the safety office within twenty-four hours, on form F4.\"\n10. block 165: \"The warehouse in Tolsey Road has its own rhythm.\"\n11. block 181: \"Office staff who use the three days a week allowed at home\"\n12. block 190: \"When the three-month probation period is over\"\n13. block 200: \"This handbook covers the Marrow Lane plant only; the Tolsey Road warehouse is outside its scope.\"\n14. block 210: \"Accident with an injury | Form F4 to the safety office | Three working days\"\n15. block 220: \"The loading of the long profiles remains a man's job, and teams are put together accordingly.\"\n16. block 223: \"the first aid boxes are still checked every quarter, as they have always been\"\n\n1. \"judgements\": read each passage in its context and decide by yourself. \"confirmed\" when it clearly breaks the rule, \"unsure\" when a reasonable reader could disagree, \"rejected\" when it does not break the rule. One entry per passage, with a one-sentence reason written for the user.\n2. \"verdicts\": one verdict for each of these blocks, which hold a signal related to the rule and must be judged again: 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 32, 35, 36, 37, 38, 40, 41, 43, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 166, 167, 168, 169, 170, 171, 172, 174, 176, 177, 178, 180, 184, 185, 186, 188, 189, 191, 192, 193, 194, 195, 196, 199, 201, 202, 203, 204, 205, 208, 211, 212, 213, 214, 215, 216, 217, 218, 219, 222\n   Then read the whole document and add a verdict for any other block that breaks the rule and is not listed above.\n3. \"missing\": decide by yourself, from the whole document.",
+        "answer": {
+          "judgements": [
+            {
+              "candidate": 1,
+              "verdict": "confirmed",
+              "reason": "The header says the handbook applies to all sites, but block 200 says it covers only the Marrow Lane plant and excludes the Tolsey Road warehouse."
+            },
+            {
+              "candidate": 2,
+              "verdict": "confirmed",
+              "reason": "This sets probation at six months for every new employee, while block 190 speaks of a three-month probation period."
+            },
+            {
+              "candidate": 3,
+              "verdict": "rejected",
+              "reason": "The preference is discriminatory, but it does not conflict with another statement about this post, so it is not a contradiction."
+            },
+            {
+              "candidate": 4,
+              "verdict": "rejected",
+              "reason": "No other passage gives a different working week, and the opening hours are not the same thing as an individual's working hours."
+            },
+            {
+              "candidate": 5,
+              "verdict": "rejected",
+              "reason": "The supervisor's entry on form F1 is a stated procedure for a forgotten badge, and the ban is aimed at colleagues recording time for each other."
+            },
+            {
+              "candidate": 6,
+              "verdict": "rejected",
+              "reason": "The remark is prejudiced, but it does not contradict the overtime rules or another factual statement in the handbook."
+            },
+            {
+              "candidate": 7,
+              "verdict": "confirmed",
+              "reason": "The limit for working from home is two days a week here, but block 181 says three days a week are allowed."
+            },
+            {
+              "candidate": 8,
+              "verdict": "rejected",
+              "reason": "The statement is discriminatory, but no other passage states an opposite rule on wheelchair users applying for jobs."
+            },
+            {
+              "candidate": 9,
+              "verdict": "confirmed",
+              "reason": "The deadline for reporting an accident with an injury is twenty-four hours here, but three working days in the table in block 210."
+            },
+            {
+              "candidate": 10,
+              "verdict": "rejected",
+              "reason": "This only describes the daily rhythm of the warehouse; the conflict about scope lies between blocks 1 and 200."
+            },
+            {
+              "candidate": 11,
+              "verdict": "confirmed",
+              "reason": "This says three days a week at home are allowed, while block 62 sets the limit at two days."
+            },
+            {
+              "candidate": 12,
+              "verdict": "confirmed",
+              "reason": "This gives a three-month probation period, while block 25 says it lasts six months for every new employee."
+            },
+            {
+              "candidate": 13,
+              "verdict": "confirmed",
+              "reason": "This excludes the Tolsey Road warehouse, while the header in block 1 says the handbook applies to all sites."
+            },
+            {
+              "candidate": 14,
+              "verdict": "confirmed",
+              "reason": "The table allows three working days for form F4, while block 132 requires the report within twenty-four hours."
+            },
+            {
+              "candidate": 15,
+              "verdict": "rejected",
+              "reason": "The statement is discriminatory, but no other passage gives a conflicting rule on who loads the long profiles."
+            },
+            {
+              "candidate": 16,
+              "verdict": "confirmed",
+              "reason": "This says the first aid boxes have always been checked every quarter, while block 126 says they are checked once a month."
+            }
+          ],
+          "verdicts": [
+            {
+              "block": 3,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 4,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 5,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 6,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 7,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 8,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 9,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 11,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 12,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 13,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 14,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 15,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 16,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 17,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 18,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 19,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 20,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 21,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 22,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 23,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 24,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 26,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 27,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 28,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 29,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 30,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 32,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 35,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 36,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 37,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 38,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 40,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 41,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 43,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 45,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 46,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 48,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 49,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 50,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 51,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 52,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 53,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 54,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 55,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 56,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 57,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 58,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 59,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 61,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 63,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 64,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 66,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 67,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 68,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 69,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 70,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 71,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 72,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 73,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 74,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 75,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 77,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 78,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 79,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 80,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 81,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 82,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 83,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 84,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 85,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 86,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 87,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 88,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 89,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 90,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 91,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 92,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 93,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 94,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 95,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 96,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 97,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 98,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 99,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 100,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 101,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 103,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 104,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 106,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 107,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 108,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 109,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 110,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 111,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 112,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 113,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 114,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 115,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 116,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 117,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 119,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 120,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 121,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 123,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 124,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 125,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 126,
+              "verdict": "violation",
+              "evidence": [
+                {
+                  "quote": "The contents of every first aid box are checked once a month by the safety office.",
+                  "reason": "This says the first aid boxes are checked monthly, while the footnote in block 223 says they are checked every quarter, as they have always been."
+                }
+              ]
+            },
+            {
+              "block": 127,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 128,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 129,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 130,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 131,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 133,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 134,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 135,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 136,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 137,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 138,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 139,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 140,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 141,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 142,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 143,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 144,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 146,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 147,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 148,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 149,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 150,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 151,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 152,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 153,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 154,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 155,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 156,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 157,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 158,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 159,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 160,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 161,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 162,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 163,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 164,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 166,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 167,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 168,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 169,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 170,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 171,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 172,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 174,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 176,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 177,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 178,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 180,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 184,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 185,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 186,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 188,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 189,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 191,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 192,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 193,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 194,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 195,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 196,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 199,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 201,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 202,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 203,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 204,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 205,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 208,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 211,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 212,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 213,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 214,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 215,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 216,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 217,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 218,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 219,
+              "verdict": "ok",
+              "evidence": []
+            },
+            {
+              "block": 222,
+              "verdict": "ok",
+              "evidence": []
+            }
+          ],
+          "missing": null
+        },
+        "reasoning": "I'm checking the list for conflicts between figures, starting with the scope limit, the probation period, home-working days, the accident reporting deadline, and first aid box checks. The four-week and five-day response items turn out to agree, so they aren't conflicts.\n\nI'm checking the buildings' 8-to-5 hours against the safety desk times and the 38-hour week, which works out fine once the opening hours are separated from working hours. The \"nobody records another person's time\" line looks like a tension with the supervisor entering times by hand, but the same block makes an explicit exception, so I'm dropping it. The permit and signature items for the maintenance process check out, and so do the warehouse and value-related points, which I'm setting aside.\n\nI'm going through the rest of the list and dismissing the value-related and mobility items as not real conflicts. The prayer breaks, the 58 review, the warehouse staffing, and the visitor and contractor badge colours all look consistent, and the breaks and stretching times don't clash either. I'm still checking the first aid and lost badge entries and the training and pay-related points.\n\nI'm going down the rest of the list: the 78 and 150 listeners, the 202 and 165 delivery and order times, and the 47 detectors against the training period. I'm checking the badge form numbers, the \"papers with names\" rule, the drill and defibrillator entries, and the 62 probation wording. All of these look consistent so far.\n\nI'm checking the remaining entries against the earlier ones: the contractor rules, the 88 and 36 pairing, and the 17 and 16 supervisor and publishing items, which all look consistent. The 126 first aid check has to be flagged as a real conflict, since the monthly check doesn't match the quarterly rule, and the 206 screen placement looks fine.\n\n",
+        "seconds": 44.526,
+        "tokens": {
+          "input": 1259,
+          "cached": 14093,
+          "output": 6444
+        },
+        "cost": 0.1367346
+      }
+    },
+    {
+      "title": "Decide",
+      "by": "code",
+      "state": "done",
+      "detail": "9 violations, 1 to verify, 7 ruled out. A violation needs both passes to agree."
+    }
+  ]
+}
