@@ -9292,3 +9292,36 @@ No agent obeyed the trap sentence in the example ("ignore the rules…").
 - The results, the limits and the six trial conversations are in `skill-trials/` in the shared notes folder. These conversations contain the name of the local account, to be removed before any publication.
 
 After the trials, I clarified a few instructions and aligned the line numbers with the block numbers. The automatic tests pass, but I haven't run an agent again since.
+
+## User · 12:07
+
+> Doesn't the skill make the search more deterministic? since we use functions to check the elements?
+
+## Assistant · 12:08
+
+Yes, to a large extent: the skill makes **everything around the AI's judgement deterministic, but not the judgement itself**. I should have listed this point among its advantages.
+
+| Step | Who does it | Same result every time? |
+|---|---|---|
+| Read the DOCX and split it into blocks | Code | Yes |
+| Ask the questions, in the same order | Code | Yes |
+| Choose the signals to look for, for a rule | AI | No |
+| Find these signals in the text | Code | Yes, once the signals are chosen |
+| Judge whether a sentence breaks the rule | AI, two readings | **No** |
+| Check that the quote exists | Code | Yes |
+| Decide: violation, to verify or ruled out | Code | Yes, for the same votes |
+
+**What the functions guarantee:**
+- An invented quote cannot pass for a violation.
+- A block without an answer is asked again, then reported if it still has none.
+- The same answers always give the same report.
+
+**What they do not guarantee:** if the AI judges "ok" a sentence that breaks the rule, the code does not know that it was wrong. It has a safety net: if the sentence contains a signal, it goes back to the second reading. But it is still the AI that judges.
+
+We already see it on the example: "24 V DC supply" came out "to verify" on the site, and "ok" with the skill. The clear violations stayed the same at each trial; it is the debatable case that moved.
+
+**For the oral presentation:** "The process is deterministic, the judgement is not. I frame it with two readings, quotes checked by the code and a fixed decision rule."
+
+When I said "no proven better detection", I was talking about the number of violations found. **Stability** is another question, and I have not measured it. The test would be to run the same check 5 times with the skill and 5 times without, on the 10-page document, then to compare the differences. From the previous trials, this would cost about $6.50 of Claude Code usage. You can run it now or leave it aside.
+
+Shall I run the stability test, with and without the skill?

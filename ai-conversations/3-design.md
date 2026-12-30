@@ -1120,7 +1120,7 @@ node_modules/next/dist/docs/app/getting-started/linking-and-navigating.md
 node_modules/next/dist/docs/app/getting-started/server-and-client-components.md
 node_modules/next/dist/docs/app/getting-started/fetching-data.md
 node_modules/next/dist/docs/app/getting-started/error-handling.md
-fatal : votre branche actuelle 'main' ne contient encore aucun commit
+fatal: your current branch 'main' does not have any commits yet
 ```
 
 </details>

@@ -622,7 +622,7 @@ Wed Dec 30 11:28:23 IST 2026
 ?? scripts/
 ?? tests/
 ?? tsconfig.json
-fatal : votre branche actuelle 'main' ne contient encore aucun commit
+fatal: your current branch 'main' does not have any commits yet
 --- tree
     6148 ./.DS_Store
      147 ./.claude/launch.json
@@ -659,9 +659,9 @@ fatal : votre branche actuelle 'main' ne contient encore aucun commit
      852 ./package.json
      306 ./public/samples/rules.txt
    11821 ./public/samples/sample.docx
-    2494 ./scripts/ma
+    2494 ./scripts/make-sam
 
-[… 1458 characters left out …]
+[… 1452 characters left out …]
 
 ies": {
     "@types/node": "^26.6.12",
@@ -1989,13 +1989,13 @@ Wed Dec 30 11:31:28 IST 2026
 -      const added = verdicts.filter((verdict) => verdict.verdict !== "ok").length;
 -      return `${votes("confirmed")} confirmed, ${votes("unsure")
 
-[… 1098 characters left out …]
+[… 1092 characters left out …]
 
-el warn",
+og-level warn",
 >     "pretest": "npm run build:skill",
 29a32
 >     "rolldown": "^1.6.0",
-fatal : votre branche actuelle 'main' ne contient encore aucun commit
+fatal: your current branch 'main' does not have any commits yet
 ?? .claude/
 ?? .env.example
 ?? .gitignore
@@ -4184,7 +4184,7 @@ Score the saved answers for free: `npm run test:long`. Call Claude again: `npm r
 
 </details>
 
-<details><summary><b>Action</b> · 11:55 · Bash · Commit the 60-page test and list the messages still to put in English</summary>
+<details><summary><b>Action</b> · 11:55 · Bash · Commit the 60-page test [chat setup note omitted]</summary>
 
 ```
 cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad; sed -i '' 's/^  slightly longer document would have failed\. The limit/  longer document could have failed. The limit/' tests/long/RESULTS.md; grep -n "could have failed" tests/long/RESULTS.md; git add tests/long; git commit -q -m "Test the checker on a document of 60 pages" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"; git log --oneline main; cd $S/export; node untranslated.mjs
@@ -4234,3 +4234,2284 @@ My commit works on its own from a fresh clone. The other session has also commit
 The check was useful: one of my search commands, copied into the conversations, contains names that come from your mailbox. It is not published yet. I hide it before sending.
 
 > *[work on preparing these conversation files omitted]*
+
+## Assistant · 11:56
+
+My guard blocked the push: five lines are left to examine.
+
+<details><summary><b>Action</b> · 11:56 · Bash · Show the five lines that blocked the push</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; git log --format='%h %s' main | head -3; git log -p main | grep -nIiE '[private]|~|[private]|[private]|[private]|[private]|[private]|[private]|[private]|[private]|docx-rule-checker[a-z0-9-]*\.vercel\.app' | cut -c1-330
+```
+
+Result:
+
+```
+030d0d3 Update the conversations with the AI tools
+0697e30 Test the checker on a document of 60 pages
+9c1cf7f Add a sample chooser with a 10-page document
+2:Author: DavSperling <187735817+DavSperling@users.noreply.github.com>
+527:Author: DavSperling <187735817+DavSperling@users.noreply.github.com>
+549:Author: DavSperling <187735817+DavSperling@users.noreply.github.com>
+8428:Author: DavSperling <187735817+DavSperling@users.noreply.github.com>
+29341:Author: DavSperling <187735817+DavSperling@users.noreply.github.com>
+```
+
+</details>
+
+## Assistant · 11:56
+
+They are only the "author" lines of the five commits, with your anonymous GitHub address. Nothing private: I push.
+
+<details><summary><b>Action</b> · 11:57 · Bash · Push the main branch, then install, test and build the public repository from a fresh clone</summary>
+
+```
+S=/private/tmp/claude-501/s/457849925627/scratchpad; cd ~/Downloads/Business/code/ELTA; git push origin main 2>&1 | tail -2; echo "remote $(git ls-remote origin main | cut -c1-7), local $(git rev-parse --short=7 main)"; git ls-remote origin | wc -l
+rm -rf $S/gh && GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone -q https://github.com/DavSperling/docx-rule-checker.git $S/gh && cd $S/gh && npm install >/dev/null 2>&1; (npm test 2>&1 | grep -E 'Tests|FAIL') & (npm run build 2>&1 | grep -E 'Compiled|rror') & (npm run test:long 2>&1 | grep -E "'all'" | cut -c1-140) & wait; git status --short; grep -n "60 pages" README.md; date
+```
+
+Result:
+
+```
+To https://github.com/DavSperling/docx-rule-checker.git
+   47260bd..030d0d3  main -> main
+remote 030d0d3, local 030d0d3
+       2
+│ 3       │ 'all'      │ 60    │ 716    │ 'any'       │ 27      │ 27        │ 0         │ 0      │ 0            │ 109
+✓ Compiled successfully in 1511ms
+      Tests  72 passed (72)
+104:53, with no false alarm after one fix. Joined into one document of 60 pages, with one rule, it found 27 out of 27 in 109
+118:- **Not tested** above 60 pages, on files saved by Word itself, or outside macOS with Node.js 26.
+Wed Dec 30 11:57:14 IST 2026
+Shell cwd was reset to ~/Downloads/Business/code/ELTA
+```
+
+</details>
+
+## Assistant · 11:57
+
+**The project is public on GitHub, and the test on 60 pages succeeded.** The link to give: https://github.com/DavSperling/docx-rule-checker
+
+**Test on 60 pages**
+
+| Violations planted | Found | False alarms | Time | Cost |
+|---|---|---|---|---|
+| 27 | 27 | 0 | 109 s | $1.32 |
+
+- **The document:** the three test documents put end to end, that is 716 blocks of text. A single rule covers prices, discriminatory statements and internal addresses.
+- **What it proves:** the length makes nothing get lost. On the other hand, it is a single trial, and the tool had already found these passages in the separate documents.
+- **To remember for the oral presentation:** the review wrote 14,080 tokens, while our old limit was 16,000. A longer document could therefore have failed; the limit is now 64,000.
+
+**Publication**
+- **Repository:** from a new clone of GitHub, the 72 tests and the build pass.
+- **Private data:** your key appears nowhere in the published history. I also masked, before the push, names from your mailbox that were copied in a conversation.
+- **Your choice of samples (1 or 10 pages):** it is published too. Its commit contains by mistake a part of my 60-page test, because the two sessions were working at the same time. Nothing is lost.
+
+**Good to know**
+- **Not tested:** a file saved by Word itself, and the check of the 10-page document from the online site.
+- **Online site:** it is open to everyone and paid by your key. Set a cap in the Anthropic console before giving the address.
+- **Spending:** my trials of the day cost about $2.70 on your key.
+
+**Email to ELTA**
+It has not been sent, and the limit is 14:00. The text is the one I proposed to you, with the GitHub link. I can:
+- send it to [private] without the address of the site (my advice);
+- send it with the address of the site;
+- let you send it yourself.
+
+In all cases, I first update the conversations on GitHub.
+
+How do you want to send the email to [private]?
+
+## User · 11:59
+
+> no but we don't send anything yet, I want to do a benchmark also in comparison with haiku on all the tests; and see how it goes for the drop in costs, but also the % of success
+
+## Assistant · 11:59
+
+Understood, nothing goes out. I compare Opus and Haiku on the same tests, with the same code and the same way of computing the score. I start by checking the price and the settings of Haiku in the documentation, without trusting my memory.
+
+<details><summary><b>Action</b> · 11:59 · Skill</summary>
+
+```
+{
+ "skill": "claude-api",
+ "args": "Compare claude-opus-5-6 with claude-haiku-5-5 in an existing TypeScript app: pricing, structured output, thinking/effort settings, prompt caching minimum and max output of Haiku 5.5"
+}
+```
+
+Result:
+
+```
+Launching skill: claude-api
+```
+
+</details>
+
+> *[work on preparing these conversation files omitted]*
+
+> *[instructions of the skill "claude-api" loaded automatically]*
+
+<details><summary><b>Action</b> · 11:59 · Bash · Read the documented settings, cache rules and prices of Haiku 5.5</summary>
+
+```
+B=/private/tmp/claude-501/bundled-skills/2.1.358/56b2fc0514eb901190d61ae9d3668a20/claude-api; awk '/^#+ .*Migrating to Claude Haiku 5.5/{p=1;print;next} p&&/^## /{exit} p' $B/shared/model-migration.md | cut -c1-1200 | head -90; echo ======; grep -n -i "haiku" $B/shared/prompt-caching.md $B/shared/models.md | cut -c1-500
+```
+
+Result:
+
+```
+## Migrating to Claude Haiku 5.5
+
+> **Model ID `claude-haiku-5-5` is authoritative as written here.** When the user asks to migrate to Claude Haiku 5.5, write `model="claude-haiku-5-5"` exactly (a fixed ID with no date suffix and no separate alias; `anthropic.claude-haiku-5-5` on Amazon Bedrock). Do **not** fetch the docs to verify - this guide is the source of truth for migration target IDs. The corresponding entry exists in `shared/models.md`.
+
+Claude Haiku 5.5 succeeds Claude Haiku 4.5 as the Haiku-class model, for high-volume, latency-sensitive work such as classification, routing, extraction, and sub-agent tasks. 1M token context window and 128K max output, up from 200K and 64K. **Pricing has two rate cards, chosen by prompt length:** $0.10 / $0.50 per MTok input / output when the prompt is 100K tokens or fewer, and $0.50 / $2.50 when it is longer; cache reads are 0.1x the input rate, 5-minute cache writes 1.25x, and 1-hour cache writes 2x (Claude Haiku 4.5 is $1 / $5 at any prompt length). For a user who is budgeting on the figure, fetch the Pricing row in `shared/live-sources.md` first. Available on the Claude API (`claude-haiku-5-5`), Amazon Bedrock (`anthropic.claude-haiku-5-5`), Claude Platform on AWS, Google Cloud, and Microsoft Foundry (all three as `claude-haiku-5-5`
+
+[… 17147 characters left out …]
+
+     |
+/private/tmp/claude-501/bundled-skills/2.1.358/56b2fc0514eb901190d61ae9d3668a20/claude-api/shared/models.md:161:| "haiku 3.5"                               | Retired - suggest `claude-haiku-5-5` |
+/private/tmp/claude-501/bundled-skills/2.1.358/56b2fc0514eb901190d61ae9d3668a20/claude-api/shared/models.md:162:| "haiku 3"                                 | Retired - suggest `claude-haiku-5-5` |
+```
+
+</details>
+
+> *[work on preparing these conversation files omitted]*
+
+<details><summary><b>Action</b> · 12:00 · Bash · Run the ten rules of the long test three times with Haiku</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; mkdir -p $S; cat > $S/sample.ts <<'EOF'
+// The app's sample with its 4 rules, through the same functions as the app.
+import { readFile } from "node:fs/promises";
+const L = "~/Downloads/Business/code/ELTA/lib/";
+const { extractDocx } = await import(L + "extract.ts"); const { checkRule, planSignals } = await import(L + "check.ts"); const { claudeAsk, MODEL } = await import(L + "claude.ts");
+const { blocks } = await extractDocx(await readFile("public/samples/" + process.argv[2] + ".docx"));
+const rules = (await readFile("public/samples/" + process.argv[3], "utf8")).split("\n").filter((l) => l.trim());
+const start = Date.now(); let cost = 0;
+const ask = claudeAsk((s: any) => { cost += s.call?.cost ?? 0; });
+const out = await Promise.all(rules.map(async (rule) => ({ rule, ...(await checkRule(blocks, rule, await planSignals(rule, ask), ask)) })));
+console.log(`${MODEL}: ${out.flatMap((r) => r.findings).filter((f: any) => f.status === "violation").length} violations, ${out.flatMap((r) => r.findings).filter((f: any) => f.status === "to_verify").length} to verify, ${((Date.now() - start) / 1000).toFixed(0)} s, ${cost.toFixed(4)} $`);
+for (const r of out) for (const f of r.findings) console.log(`  ${f.status} | ${r.rule.slice(0, 40)} | [${f.block}] ${f.quote ?? "(whole document)"}`);
+EOF
+ls public/samples; grep -n "rules" app/page.tsx | head;
+for i in 1 2 3; do (env -u ANTHROPIC_BASE_URL CLAUDE_MODEL=claude-haiku-5-5 node --env-file=.env tests/long/run.ts --out $S/$i > $S/long$i.txt 2>&1) & done; wait
+for i in 1 2 3; do echo "=== run $i"; grep -E '│ [0-9]|rror|Stopped' $S/long$i.txt | cut -c1-190; done; git status --short; date
+```
+
+Result:
+
+```
+proposal-rules.txt
+proposal.docx
+rules.txt
+sample.docx
+6:import { splitRules } from "../lib/rules.ts";
+15:const STORAGE_KEY = "docx-rule-checker.rules";
+20:  const [rules, setRules] = useState<Rule[] | null>(null); // null until the saved rules are read
+27:  const [closed, setClosed] = useState<Record<string, boolean>>({}); // rules folded in the findings, by id
+44:    if (rules) localStorage.setItem(STORAGE_KEY, JSON.stringify(rules));
+45:  }, [rules]);
+48:  const ready = (rules ?? []).filter((rule) => rule.text.trim() && !rule.off);
+49:  const checked = (rules ?? []).flatMap((rule, i) =>
+69:      ...SAMPLES.map(({ rules }) => fetch(`/samples/${rules}`).then((response) => response.text())),
+71:    // Sample rules replace an empty list or the rules of another sample, never rules the user wrote.
+=== run 1
+│ 0       │ 'proposal' │ 10    │ 115    │ 'price'     │ 8       │ 8         │ 0         │ 0      │ 4            │ 28      │ 0.007  │
+│ 1       │ 'policy'   │ 20    │ 224    │ 'bias'      │ 8       │ 8         │ 0         │ 0      │ 0            │ 25      │ 0.01   │
+│ 2       │ 'incident' │ 30    │ 381    │ 'address'   │ 11      │ 11        │ 0         │ 0      │ 1            │ 49      │ 0.017  │
+│ 3       │ 'all'      │ 60    │ 716    │ 'any'       │ 27      │ 27        │ 0      
+
+[… 3154 characters left out …]
+
+    │ 115    │ 'validity'  │ 0       │ 0         │ 0         │ 0      │ 0            │ 16      │ 0.004  │
+│ 8       │ 'policy'   │ 20    │ 224    │ 'clash'     │ 5       │ 5         │ 0         │ 0      │ 9            │ 77      │ 0.019  │
+│ 9       │ 'incident' │ 30    │ 381    │ 'actions'   │ 4       │ 4         │ 0         │ 0      │ 4            │ 36      │ 0.017  │
+Wed Dec 30 12:02:34 IST 2026
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:00 · search docs</summary>
+
+```
+{
+ "query": "\"Claude Haiku 5.5\" pricing cache read prompt longer than 100K tokens",
+ "limit": 4
+}
+```
+
+Result:
+
+```
+Found 4 results for ""Claude Haiku 5.5" pricing cache read prompt longer than 100K tokens":
+
+### 1. Messages › Context management › Prompt caching
+**Kind:** prose_page
+**URL:** https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+**Description:** Cache prompt prefixes with cache_control to cut costs and latency, using automatic caching or explicit breakpoints with 5-minute or 1-hour TTLs.
+
+...d) $3 / MTok $3.75 / MTok $6 / MTok $0.30 / MTok $15 / MTok Claude Haiku 5.5 (for prompts up to 100,000 tokens) $0.10 / MTok $0.125 / MTok $0.20 / MTok $0.01 / MTok $0.50 / MTok Claude Haiku 5.5 (for prompts over 100...
+
+---
+
+### 2. Models & pricing › Lifecycle and reference › Pricing
+**Kind:** prose_page
+**URL:** https://platform.claude.com/docs/en/about-claude/pricing
+**Description:** Learn about Anthropic's pricing structure for models and features
+
+...d) $3 / MTok $3.75 / MTok $6 / MTok $0.30 / MTok $15 / MTok Claude Haiku 5.5 (for prompts up to 100,000 tokens) $0.10 / MTok $0.125 / MTok $0.20 / MTok $0.01 / MTok $0.50 / MTok Claude Haiku 5.5 (for prompts over 100...
+
+---
+
+### 3. Models & pricing › Models › Claude Haiku 5.5
+**Kind:** prose_page
+**URL:** https://platform.claude.com/docs/en/models/haiku-5-5/overview
+**Description:** An overview of Claude Haiku 5.5: what it'
+
+[… 441 characters left out …]
+
+*Description:** Count the tokens in a message before you send it to Claude. Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to a…
+
+...Sonnet 5.5 claude-sonnet-5 Claude Sonnet 5 claude-haiku-5-5 Claude Haiku 5.5 claude-haiku-4-5-20251001 Claude Haiku 4.5 claude-opus-4-8 Claude Opus 4.8 claude-opus-4-7 Claude Opus 4.7 claude-opus-4-6 Claude Opus 4.6...
+```
+
+</details>
+
+> *[work on preparing these conversation files omitted]*
+
+## Assistant · 12:02
+
+Haiku misses no violation, but it gives many more false alarms. I run the two other tests with the two models at the same time, and I look at the detail of these false alarms.
+
+<details><summary><b>Action</b> · 12:02 · Bash · Run the manual and the app's sample with Opus once and Haiku three times, all in parallel</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; H=claude-haiku-5-5; run() { env -u ANTHROPIC_BASE_URL CLAUDE_MODEL=$1 node --env-file=.env "${@:3}" > $S/$2.txt 2>&1; }
+for i in 1 2 3; do run $H manual-haiku-$i evals/benchmark.ts --method hybrid & run $H sample-haiku-$i $S/sample.ts sample rules.txt & done
+run claude-opus-5-6 manual-opus evals/benchmark.ts --method hybrid & run claude-opus-5-6 sample-opus $S/sample.ts sample rules.txt & wait
+for f in manual-opus manual-haiku-1 manual-haiku-2 manual-haiku-3; do echo "== $f"; grep -E "│ [0-9]|MISSED|ALARM|rror|Nothing" $S/$f.txt | cut -c1-200; done
+for f in sample-opus sample-haiku-1 sample-haiku-2 sample-haiku-3; do echo "== $f"; cut -c1-190 $S/$f.txt; done; date
+```
+
+Result:
+
+```
+== manual-opus
+│ 0       │ 'hybrid' │ 'perf'   │ '14/14' │ 0            │ 8     │ 43      │ 0.268  │
+│ 1       │ 'hybrid' │ 'people' │ '8/8'   │ 0            │ 8     │ 26      │ 0.249  │
+│ 2       │ 'hybrid' │ 'blame'  │ '7/7'   │ 0            │ 8     │ 23      │ 0.244  │
+Nothing missed, no false alarm.
+== manual-haiku-1
+│ 0       │ 'hybrid' │ 'perf'   │ '14/14' │ 0            │ 8     │ 38      │ 0.011  │
+│ 1       │ 'hybrid' │ 'people' │ '8/8'   │ 0            │ 8     │ 22      │ 0.008  │
+│ 2       │ 'hybrid' │ 'blame'  │ '7/7'   │ 0            │ 8     │ 22      │ 0.007  │
+Nothing missed, no false alarm.
+== manual-haiku-2
+│ 0       │ 'hybrid' │ 'perf'   │ '14/14' │ 0            │ 8     │ 45      │ 0.012  │
+│ 1       │ 'hybrid' │ 'people' │ '8/8'   │ 0            │ 8     │ 23      │ 0.007  │
+│ 2       │ 'hybrid' │ 'blame'  │ '7/7'   │ 0            │ 8     │ 23      │ 0.008  │
+Nothing missed, no false alarm.
+== manual-haiku-3
+│ 0       │ 'hybrid' │ 'perf'   │ '14/14' │ 0            │ 8     │ 35      │ 0.01   │
+│ 1       │ 'hybrid' │ 'people' │ '8/8'   │ 0            │ 8     │ 24      │ 0.008  │
+│ 2       │ 'hybrid' │ 'blame'  │ '7/7'   │ 0            │ 8     │ 21      │ 0.008  │
+Nothing missed, no false alarm.
+== sample-opus
+claude-opus-5-6: 8 violations, 0 to verify, 14 s, 0.1531
+
+[… 3198 characters left out …]
+
+ument must not contain any numeri | [14] Response time | 3 seconds
+  violation | The document must not contain any numeri | [20] The 50 km range was measured in clear weather.
+  violation | The document must not name individual pe | [17] For maintenance, contact Dana Miller at +1 555 0142.
+  violation | The document must state a revision numbe | [null] (whole document)
+Wed Dec 30 12:03:42 IST 2026
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:02 · Bash · Show Haiku's false alarms and hesitations in the long test</summary>
+
+```
+S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; for i in 1 2 3; do echo "######## run $i"; grep -A1 -E '^  (MISSED|TO_VERIFY|FALSE ALARM|BLOCKS)' $S/long$i.txt | grep -v '^--' | cut -c1-300 | if [ $i = 1 ]; then cat; else grep -E '^  (MISSED|TO_VERIFY|FALSE|BLOCKS)' | cut -c1-150; fi; done; echo; grep -c DEBATABLE $S/long1.txt; for i in 1 2 3; do grep -A1 DEBATABLE $S/long$i.txt | grep -c -E '^      (violation|to_verify)'; done
+```
+
+Result:
+
+```
+######## run 1
+  FALSE ALARM [23] Door contact | 22 | All doors, two per room | Included
+      to_verify, first pass violation, review unsure: The word Included states that the door contacts carry no separate charge, which is a cost statement, though it contains no amount.
+  FALSE ALARM [37] The extra income from cleaner records pays the whole system back within twelve months, without exception.
+      to_verify, first pass unsure, review unsure: The sentence refers to the system being paid back by income, which implies its cost, but it names no price or cost figure.
+  FALSE ALARM (planted lookalike) [95] The cost of a refused delivery stays with the carrier, as it does today.
+      violation, first pass violation, review violation: The sentence explicitly refers to a cost, namely the cost of a refused delivery, and the rule forbids any cost.
+  FALSE ALARM (planted lookalike) [29] Internal labour on your side is booked by Osterby on cost centre 4410
+      to_verify, first pass ok, review unsure: It refers to a cost centre for internal labour, which is a cost reference, though no amount is given.
+  FALSE ALARM (planted lookalike) [54] Serial number 192-168-004
+      to_verify, first pass ok, review unsure: The hyphenated number resembles an IP address, but it is labelled as a seria
+
+[… 15572 characters left out …]
+
+thing any more.
+  FALSE ALARM [161] The group proposes a simple order: copy first, restart next.
+  FALSE ALARM [162] The group also suggests that the security office be called with the first wave
+  FALSE ALARM [234] The group proposes to keep three paths and to describe them in one page.
+  FALSE ALARM [235] A yearly check of the paths is planned at the same time as the check of the locks
+
+18
+9
+6
+7
+```
+
+</details>
+
+## Assistant · 12:03
+
+Clear result: Haiku finds everything, but it often hesitates. I count precisely, separating the false alarms it asserts ("violation") from simple doubts ("to verify").
+
+<details><summary><b>Action</b> · 12:03 · Bash · Compute success, false alarms, cost and time for both models</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; node tests/long/run.ts > $S/longopus.txt 2>&1; cat > $S/count.py <<'EOF'
+import re,json,glob,sys
+S=sys.argv[1]
+def rows(f):
+    t=open(f).read(); out={}
+    for l in t.splitlines():
+        if re.match(r'│ \d',l):
+            c=[x.strip().strip("'") for x in l.strip('│').split('│')]; out[(c[1],c[4])]=dict(planted=int(c[5]),viol=int(c[6]),ver=int(c[7]),miss=int(c[8]),fa=int(c[9]),s=int(c[10]),usd=float(c[11]))
+    lines=t.splitlines(); firm={}; key=None
+    for i,l in enumerate(lines):
+        m=re.match(r'^(proposal|policy|incident|all) (\w+)$',l)
+        if m: key=(m[1],m[2]); firm[key]=0
+        if l.startswith('  FALSE ALARM') and lines[i+1].strip().startswith('violation'): firm[key]+=1
+    for k in out: out[k]['firm']=firm.get(k,0)
+    return out
+def cost(d):
+    tot=0;lat=0;calls=0;out=0;inp=0;ca=0
+    for p in glob.glob(d+'/*.json'):
+        j=json.load(open(p));
+        for s in j['trace']:
+            if s.get('call'): tot+=s['call']['cost'];calls+=1;out+=s['call']['tokens']['output'];inp+=s['call']['tokens']['input'];ca+=s['call']['tokens']['cached']
+    return round(tot,4),calls,inp,ca,out
+R={'opus':rows(S+'/longopus.txt'),**{f'haiku{i}':rows(f'{S}/long{i}.txt') for i in (1,2,3)}}
+for name,r in R.items():
+    for part,sel in (('10-30 pages',lambda k:k[0]!='all'),('60 pages',lambda k:k[0]=='all'),('all',lambda k:True)):
+        v=[r[k] for k in r if sel(k)]; t={x:round(sum(y[x] for y in v),3) for x in v[0]}
+        found=t['viol']+t['ver']; print(name,part,t,'precision %.0f%%'%(100*found/(found+t['fa'])),'firm precision %.0f%%'%(100*t['viol']/(t['viol']+t['firm'])))
+print('cost, calls, input, cached, output'); print('opus',cost('tests/long/results')); [print('haiku',i,cost(f'{S}/{i}')) for i in (1,2,3)]
+print('\nrule | planted | opus FA | haiku found | FA runs | firm runs')
+for k in R['opus']: print(k,R['opus'][k]['planted'],R['opus'][k]['fa'],[R[f'haiku{i}'][k]['viol']+R[f'haiku{i}'][k]['ver'] for i in (1,2,3)],[R[f'haiku{i}'][k]['fa'] for i in (1,2,3)],[R[f'haiku{i}'][k]['firm'] for i in (1,2,3)],'s',R['opus'][k]['s'],[R[f'haiku{i}'][k]['s'] for i in (1,2,3)])
+EOF
+python3 $S/count.py $S; grep -A1 'FALSE ALARM' $S/long[123].txt | grep -A0 -B1 '      violation' | cut -c1-260
+```
+
+Result:
+
+```
+opus 10-30 pages {'planted': 53, 'viol': 53, 'ver': 0, 'miss': 0, 'fa': 0, 's': 307, 'usd': 3.013, 'firm': 0} precision 100% firm precision 100%
+opus 60 pages {'planted': 27, 'viol': 27, 'ver': 0, 'miss': 0, 'fa': 0, 's': 109, 'usd': 1.323, 'firm': 0} precision 100% firm precision 100%
+opus all {'planted': 80, 'viol': 80, 'ver': 0, 'miss': 0, 'fa': 0, 's': 416, 'usd': 4.336, 'firm': 0} precision 100% firm precision 100%
+haiku1 10-30 pages {'planted': 53, 'viol': 51, 'ver': 2, 'miss': 0, 'fa': 25, 's': 317, 'usd': 0.104, 'firm': 2} precision 68% firm precision 96%
+haiku1 60 pages {'planted': 27, 'viol': 27, 'ver': 0, 'miss': 0, 'fa': 15, 's': 104, 'usd': 0.055, 'firm': 0} precision 64% firm precision 100%
+haiku1 all {'planted': 80, 'viol': 78, 'ver': 2, 'miss': 0, 'fa': 40, 's': 421, 'usd': 0.159, 'firm': 2} precision 67% firm precision 98%
+haiku2 10-30 pages {'planted': 53, 'viol': 52, 'ver': 1, 'miss': 0, 'fa': 16, 's': 298, 'usd': 0.108, 'firm': 0} precision 77% firm precision 100%
+haiku2 60 pages {'planted': 27, 'viol': 27, 'ver': 0, 'miss': 0, 'fa': 15, 's': 101, 'usd': 0.051, 'firm': 0} precision 64% firm precision 100%
+haiku2 all {'planted': 80, 'viol': 79, 'ver': 1, 'miss': 0, 'fa': 31, 's': 399, 'usd': 0.159, 'firm': 0} precision 72% firm precision 100%
+haiku3 10-30 pages
+
+[… 2385 characters left out …]
+
+xt:  FALSE ALARM [118] Since a wheelchair user would only slow down an evacuation, such applicants are better directed to another employer.
+/private/tmp/claude-501/s/457849925627/scratchpad/haiku/long3.txt-      violation, first pass violation, review violation: Excluding wheelchair users from employment contradicts the induction's statement that treating people worse for a disability is discrimin
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:04 · Bash · Save Haiku's answers, write the comparison in the results page and the README, then run the tests and check each number</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; git status --short; mkdir -p tests/long/results-haiku; for i in 1 2 3; do cp -R $S/$i tests/long/results-haiku/$i; done; du -sh tests/long/results tests/long/results-haiku; grep -rlE '/Users/|davsperling|sk-ant' tests/long/results-haiku | wc -l
+python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+sub('tests/long/run.ts','console.log(`${options.fake ? "fake" : MODEL}, ${queue.length} rules to check, ${saved.size} read from ${options.out}`);',
+ 'console.log(`${queue.length} rules to check with ${options.fake ? "a fake" : MODEL}, ${saved.size} read from ${options.out}`);')
+sub('lib/claude.ts','// Dollars per million tokens: input, cache write, cache read, output.\n','// Dollars per million tokens: input, cache write, cache read, output.\n// shortcut: Haiku costs 5 times more for a prompt above 100,000 tokens, far above our 60 pages. Add it for longer files.\n')
+R='tests/long/RESULTS.md'
+sub(R,'One rule on the three documents joined into one of 60 pages: 27 out of 27.\n','''One rule on the three documents joined into one of 60 pages: 27 out of 27.
+Claude Haiku 5.5 finds the same 80, for 27 times less, but adds 30 to 40 false alarms: see [Opus or Haiku](#opus-or-haiku).
+''')
+sub(R,'nothing over 30 pages.','nothing over 60 pages.')
+sub(R,'## More on the first run\n','''## Opus or Haiku
+
+The same ten rules, the same code and settings, with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,
+because it is cheap enough to see how stable it is. Opus has one saved answer per rule.
+
+| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 |
+|---|---|---|---|---|
+| Found | **80** | **80** | **80** | **80** |
+| of which only "to verify" | 0 | 2 | 1 | 2 |
+| False alarms | **0** | **40** | **31** | **30** |
+| of which shown as a violation | 0 | 2 | 0 | 1 |
+| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % |
+| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 |
+| Seconds, all rules added up | 416 | 421 | 399 | 397 |
+
+False alarms per rule, for the three runs of Haiku (Opus has none):
+
+| Document | Rule | Planted | False alarms | $ Opus | $ Haiku |
+|---|---|---|---|---|---|
+| proposal | price or cost | 8 | 4, 4, 4 | 0.178 | 0.007 |
+| proposal | promise of a result | 7 | 2, 1, 0 | 0.096 | 0.005 |
+| proposal | how long the offer is valid | 0 | 0, 1, 0 | 0.191 | 0.004 |
+| policy | discriminatory wording | 8 | 0, 0, 0 | 0.302 | 0.010 |
+| policy | emergency contact | 1 | 1, 0, 1 | 0.314 | 0.007 |
+| policy | contradictions | 5 | 9, 6, 9 | 0.350 | 0.019 |
+| incident | IP addresses and host names | 11 | 1, 0, 1 | 0.641 | 0.020 |
+| incident | blame | 9 | 4, 2, 3 | 0.321 | 0.017 |
+| incident | owner and due date | 4 | 4, 2, 4 | 0.620 | 0.017 |
+| all, 60 pages | price, discrimination or address | 27 | 15, 15, 8 | 1.323 | 0.052 |
+
+- **Haiku misses nothing here, it hesitates.** 98 of its 101 false alarms are "to verify". They are often a word close to the
+  rule: "free of charge" or "the cost of independence" for the rule on prices, or a discriminatory sentence reported as a
+  contradiction with the handbook's own principles, which can be argued.
+- **It is not faster.** Its tokens cost 40 times less, but it writes about twice as many of them (229,000 against 121,000).
+- On two easier documents, both models
+
+[… 1350 characters left out …]
+
+is check with one simple call''')
+EOF
+sed -n '/^Score the saved/,$p' tests/long/RESULTS.md
+(npm test 2>&1 | grep -E 'Tests|FAIL') & (npm run typecheck 2>&1 | grep -c 'error TS') & (for i in 1 2 3; do npm run -s test:long -- --out tests/long/results-haiku/$i | grep -E 'rules to check'; done) & wait
+python3 - <<'EOF'
+import json,glob
+c={k:0 for k in 'pia'}; n=0
+for i in '123':
+    n+=sum(s['call']['tokens']['output'] for p in glob.glob(f'tests/long/results-haiku/{i}/*.json') for s in json.load(open(p))['trace'] if s.get('call'))
+print('haiku output tokens per run', n//3)
+for r in ['proposal-price','proposal-promise','proposal-validity','policy-bias','policy-emergency','policy-clash','incident-address','incident-blame','incident-actions','all-any']:
+    f=lambda d: sum(s['call']['cost'] for s in json.load(open(f'{d}/{r}.json'))['trace'] if s.get('call'))
+    print(r, round(f('tests/long/results'),3), round(sum(f(f'tests/long/results-haiku/{i}') for i in '123')/3,3))
+EOF
+git status --short
+```
+
+Result:
+
+```
+764K	tests/long/results
+2.8M	tests/long/results-haiku
+       0
+Score the saved answers for free: `npm run test:long`. Call Claude again: `npm run test:long -- --out <empty folder>`
+(about 4.50 $, stops before 6 $). With Haiku:
+`CLAUDE_MODEL=claude-haiku-5-5 npm run test:long -- --out <empty folder>` (about 0.16 $); its three saved runs are in
+`results-haiku/`. Add `--fake` to test the script itself.
+0
+0 rules to check with claude-opus-5-6, 10 read from tests/long/results-haiku/1
+0 rules to check with claude-opus-5-6, 10 read from tests/long/results-haiku/2
+      Tests  72 passed (72)
+0 rules to check with claude-opus-5-6, 10 read from tests/long/results-haiku/3
+haiku output tokens per run 229212
+proposal-price 0.178 0.007
+proposal-promise 0.096 0.005
+proposal-validity 0.191 0.004
+policy-bias 0.302 0.01
+policy-emergency 0.314 0.007
+policy-clash 0.35 0.019
+incident-address 0.641 0.02
+incident-blame 0.321 0.018
+incident-actions 0.62 0.017
+all-any 1.323 0.052
+ M README.md
+ M lib/claude.ts
+ M tests/long/RESULTS.md
+ M tests/long/run.ts
+?? tests/long/results-haiku/
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:04 · Bash · Fix one rounding, check for the key, and commit locally without pushing</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; sed -i '' 's/| 4, 2, 3 | 0.321 | 0.017 |/| 4, 2, 3 | 0.321 | 0.018 |/' tests/long/RESULTS.md; grep -n "4, 2, 3" tests/long/RESULTS.md; git add README.md lib/claude.ts tests/long; git diff --cached --name-only | grep -v results-haiku; K=$(sed -n 's/^ANTHROPIC_API_KEY=//p' .env | tr -d "\"'\r\n "); echo "key in staged files: $(git grep --cached -lF -- "$K" | wc -l)"; unset K; git diff --cached --name-only | grep -vE '^(README.md|lib/claude.ts|tests/long/)' ; git commit -q -m "Compare Claude Haiku 5.5 with Opus 5.6 on all the tests" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"; git status -sb | head; git log --oneline | head -2; date
+```
+
+Result:
+
+```
+98:| incident | blame | 9 | 4, 2, 3 | 0.321 | 0.018 |
+README.md
+lib/claude.ts
+tests/long/RESULTS.md
+tests/long/run.ts
+key in staged files:        0
+## main...origin/main [ahead 1]
+fe5eeba Compare Claude Haiku 5.5 with Opus 5.6 on all the tests
+030d0d3 Update the conversations with the AI tools
+Wed Dec 30 12:04:41 IST 2026
+```
+
+</details>
+
+## Assistant · 12:04
+
+**Haiku finds all the violations, like Opus, and costs 27 times less on the long test. But it adds 30 to 40 false alarms at each run, while Opus has none.**
+
+**Long test: 10 rules, documents of 10 to 60 pages, 80 planted violations**
+
+| | Opus 5.6 | Haiku 5.5 (3 runs) |
+|---|---|---|
+| Violations found | 80 out of 80 (100%) | 80 out of 80 (100%), all 3 times |
+| False alarms | 0 | 40, 31 and 30 |
+| Share of the reports that are right | 100% | 67 to 73% |
+| Cost of the 10 rules | $4.34 | $0.16 (96% less) |
+| Time, all rules added up | 416 s | 397 to 421 s |
+
+**The two other tests**
+
+| | Opus 5.6 | Haiku 5.5 (3 runs) |
+|---|---|---|
+| Manual, 3 rules, 29 violations | 29 out of 29, $0.76 | 29 out of 29, $0.03 |
+| Sample of the app, 4 rules, 8 violations | 8 out of 8, $0.15 | 8 out of 8, $0.005 |
+
+Neither model gives a false alarm there.
+
+**What to understand**
+- **Haiku hesitates more than it is wrong:** 98 of its 101 false alarms are classed "to verify", not "violation". For example, it reports "free of charge" for the rule about prices.
+- **It is not faster:** it writes about twice as much text as Opus.
+- **The comparison has limits:** Opus has only one run per rule, and our instructions were adjusted by looking at its answers, never at those of Haiku. I did not test the Agent Skill with Haiku.
+
+**My advice**
+Keep Opus by default, because someone must read each false alarm. Haiku suits a first sorting of many documents; you only have to put `CLAUDE_MODEL=claude-haiku-5-5` in `.env`.
+
+Everything is in [RESULTS.md](../tests/long/RESULTS.md) and summed up in the [README](../README.md). It is a local commit: nothing went to GitHub or by email. This benchmark cost about $1.50 on your key, of which $0.91 for Opus.
+
+You can keep Opus, switch to Haiku, or have me test a mix: Haiku reads everything, then Opus reviews. This mix could reduce the false alarms at a lower cost, but it is not measured; the trial would cost about $1 to $2.
+
+Which model do you want for the app?
+
+## User · 12:05
+
+> Test a mix
+> Haiku reads, Opus reviews: I measure on the same tests, about $1 to $2
+
+## Assistant · 12:06
+
+I first look at how the code calls the review, to change the model at that place only.
+
+<details><summary><b>Action</b> · 12:06 · Bash · Read the checking circuit and every place that calls Claude</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; date; git status -sb; git log --oneline | head -3; cat lib/check.ts; grep -rn "claudeAsk\|MODEL\|title:" lib app tests/*.ts scripts --include=*.ts --include=*.tsx | cut -c1-170; cat .env.example; sed -n 20,60p README.md
+```
+
+Result:
+
+```
+Wed Dec 30 12:06:07 IST 2026
+## main...origin/main [ahead 1]
+fe5eeba Compare Claude Haiku 5.5 with Opus 5.6 on all the tests
+030d0d3 Update the conversations with the AI tools
+0697e30 Test the checker on a document of 60 pages
+import type { z } from "zod";
+import { detectionTask, reviewTask, signalTask } from "./prompts.ts";
+import { locateQuote } from "./quotes.ts";
+import {
+  DetectionSchema, ReviewSchema, SignalPlanSchema,
+  type Block, type Finding, type Observe, type RuleResult, type SignalPlan, type Verdict,
+} from "./schema.ts";
+import { hasSignal } from "./signals.ts";
+import { splitIntoWindows } from "./windows.ts";
+
+type Question<T> = {
+  title: string;
+  document: Block[];
+  task: string;
+  schema: z.ZodType<T>;
+  describe: (answer: T) => string; // one line for the observer
+};
+/** One question to Claude, with an answer that follows the schema. Tests replace it with a fake. */
+export type Ask = <T>(question: Question<T>) => Promise<T>;
+
+export const describePlan = ({ patterns, terms }: SignalPlan) =>
+  `Kinds of data: ${patterns.join(", ") || "none"}. Words: ${terms.join(", ") || "none"}.`;
+
+/** Decides once per rule what the code should look for. */
+export const planSignals = (rule: string, ask: Ask): Promise<SignalPlan> =>
+  ask({
+    title: "Choose what to look for"
+
+[… 9658 characters left out …]
+
+ew.** A second call judges each quote without seeing the first reasons, then reads the whole document
+   for anything missed.
+5. **Decision.**
+
+| First pass | Review | Shown as |
+|---|---|---|
+| violation | confirmed | **Violation** |
+| violation or unsure | unsure | **To verify** |
+| unsure | confirmed | **To verify** |
+| violation or unsure | rejected | Ruled out, still visible with the reason |
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:06 · Bash · Add the optional review model, estimate the cost from saved answers, and run the tests</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; grep -n "Ask\b\|async (\|title" lib/agent.ts | head; python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+C='lib/check.ts'
+sub(C,'''type Question<T> = {
+  title: string;
+''','''type Question<T> = {
+  title: string;
+  review?: boolean; // the second reading, which may use another model
+''')
+sub(C,'''    title: "Independent review",
+''','''    title: "Independent review",
+    review: true,
+''')
+L='lib/claude.ts'
+sub(L,'''export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-6";
+''','''export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-6";
+export const REVIEW_MODEL = process.env.CLAUDE_REVIEW_MODEL ?? MODEL;
+''')
+sub(L,'''const FALLBACK = MODEL.includes("haiku")
+  ? {}
+  : { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const };
+''','''const fallback = (model: string) => model.includes("haiku")
+  ? {}
+  : { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const };
+''')
+sub(L,'return async ({ title, document, task, schema, describe }) => {\n','return async ({ title, review, document, task, schema, describe }) => {\n    const model = review ? REVIEW_MODEL : MODEL;\n')
+sub(L,'        model: MODEL,\n','        model,\n'); sub(L,'...FALLBACK,','...fallback(model),')
+R='tests/long/run.ts'
+sub(R,'import { claudeAsk, MODEL } from "../../lib/claude.ts";','import { claudeAsk, MODEL, REVIEW_MODEL } from "../../lib/claude.ts";')
+sub(R,'console.log(`${queue.length} rules to check with ${options.fake ? "a fake" : MODEL}, ${saved.size}','const models = options.fake ? "a fake" : [...new Set([MODEL, REVIEW_MODEL])].join(" then ");\nconsole.log(`${queue.length} rules to check with ${models}, ${saved.size}')
+E='evals/benchmark.ts'
+sub(E,'import { claudeAsk, MODEL } from "../lib/claude.ts";','import { claudeAsk, MODEL, REVIEW_MODEL } from "../lib/claude.ts";')
+sub(E,'console.log(`${MODEL}, ${blocks.length} blocks','console.log(`${[...new Set([MODEL, REVIEW_MODEL])].join(" then ")}, ${blocks.length} blocks')
+import json,glob
+lo=hi=0
+for p in glob.glob('tests/long/results/*.json'):
+    c=[s['call'] for s in json.load(open(p))['trace'] if s.get('call') and s['title']=='Independent review']
+    for x in c:
+        t=x['tokens']; now=x['cost']; alone=(t['input']+t['cached'])*5e-6+t['output']*2e-5; lo+=now; hi+=alone
+        print(p.split('/')[-1], 'review now %.3f'%now, 'if Opus reads the document alone %.3f'%alone)
+print('ten reviews: %.2f with a warm cache, %.2f without'%(lo,hi))
+EOF
+git diff --stat; npm test 2>&1 | grep -E 'Tests|FAIL|rror'; npm run typecheck 2>&1 | grep 'error TS'; git status --short
+```
+
+Result:
+
+```
+6:import { checkRule, planSignals, type Ask } from "./check.ts";
+38:    rules.map(async (rule, i) => {
+62:function askByFile(folder: string, ruleNumber: number, questions: string[]): Ask {
+63:  return async ({ title, document, task, schema }) => {
+66:    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+81:      `## Rule ${ruleNumber}: ${title}\nAnswer file: ${file}\nFormat: ${FORMATS.get(schema)}\n${problem}\n${task}`,
+83:    throw new Error(`No answer yet: ${title}`);
+incident-actions.json review now 0.168 if Opus reads the document alone 0.168
+incident-blame.json review now 0.052 if Opus reads the document alone 0.155
+policy-emergency.json review now 0.087 if Opus reads the document alone 0.087
+policy-bias.json review now 0.084 if Opus reads the document alone 0.085
+all-any.json review now 0.499 if Opus reads the document alone 0.502
+incident-address.json review now 0.269 if Opus reads the document alone 0.270
+proposal-promise.json review now 0.014 if Opus reads the document alone 0.053
+proposal-validity.json review now 0.083 if Opus reads the document alone 0.083
+proposal-price.json review now 0.056 if Opus reads the document alone 0.057
+policy-clash.json review now 0.113 if Opus reads the document alone 0.181
+ten reviews: 1.42 with a warm cache, 1.64 without
+ evals/benchmark.ts |  4 ++--
+ lib/check.ts       |  2 ++
+ lib/claude.ts      | 10 ++++++----
+ tests/long/run.ts  |  5 +++--
+ 4 files changed, 13 insertions(+), 8 deletions(-)
+      Tests  72 passed (72)
+ M evals/benchmark.ts
+ M lib/check.ts
+ M lib/claude.ts
+ M skills/docx-rule-check/scripts/check.mjs
+ M tests/long/run.ts
+```
+
+</details>
+
+## Assistant · 12:06
+
+The expected cost is about $2 for all the tests, as announced. The 72 tests pass. I run the three measurements in parallel.
+
+<details><summary><b>Action</b> · 12:06 · Bash · Run the long test, the manual and the sample with Haiku reading and Opus reviewing</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; export CLAUDE_MODEL=claude-haiku-5-5 CLAUDE_REVIEW_MODEL=claude-opus-5-6; unset ANTHROPIC_BASE_URL; N="node --env-file=.env"
+$N tests/long/run.ts --out $S/mix > $S/longmix.txt 2>&1 & $N evals/benchmark.ts --method hybrid > $S/manual-mix.txt 2>&1 & $N $S/sample.ts sample rules.txt > $S/sample-mix.txt 2>&1 & wait
+grep -E '│ [0-9]|rror|Stopped|rules to check' $S/longmix.txt | cut -c1-190; grep -A1 -E '^  (MISSED|TO_VERIFY|FALSE ALARM|BLOCKS)' $S/longmix.txt | grep -v '^--' | cut -c1-330
+echo "== manual"; grep -E "then|│ [0-9]|MISSED|ALARM|rror|Nothing" $S/manual-mix.txt | cut -c1-200; echo "== sample"; cut -c1-170 $S/sample-mix.txt; date
+```
+
+Result:
+
+```
+== manual
+== sample
+(eval):2: command not found: node --env-file=.env
+Wed Dec 30 12:06:35 IST 2026
+```
+
+</details>
+
+## Assistant · 12:06
+
+The error comes from my command line, nothing was called or spent. I run it again.
+
+<details><summary><b>Action</b> · 12:06 · Bash · Run the long test, the manual and the sample with Haiku reading and Opus reviewing</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; export CLAUDE_MODEL=claude-haiku-5-5 CLAUDE_REVIEW_MODEL=claude-opus-5-6; unset ANTHROPIC_BASE_URL; n() { node --env-file=.env "$@"; }
+n tests/long/run.ts --out $S/mix > $S/longmix.txt 2>&1 & n evals/benchmark.ts --method hybrid > $S/manual-mix.txt 2>&1 & n $S/sample.ts sample rules.txt > $S/sample-mix.txt 2>&1 & wait
+grep -E '│ [0-9]|rror|Stopped|rules to check' $S/longmix.txt | cut -c1-190; grep -A1 -E '^  (MISSED|TO_VERIFY|FALSE ALARM|BLOCKS)' $S/longmix.txt | grep -v '^--' | cut -c1-330
+echo "== manual"; grep -E "then|│ [0-9]|MISSED|ALARM|rror|Nothing" $S/manual-mix.txt | cut -c1-200; echo "== sample"; cut -c1-170 $S/sample-mix.txt; date
+```
+
+Result:
+
+```
+10 rules to check with claude-haiku-5-5 then claude-opus-5-6, 0 read from /private/tmp/claude-501/s/457849925627/scratchpad/haiku/mix
+│ 0       │ 'proposal' │ 10    │ 115    │ 'price'     │ 8       │ 8         │ 0         │ 0      │ 2            │ 19      │ 0.063  │
+│ 1       │ 'policy'   │ 20    │ 224    │ 'bias'      │ 8       │ 8         │ 0         │ 0      │ 0            │ 22      │ 0.103  │
+│ 2       │ 'incident' │ 30    │ 381    │ 'address'   │ 11      │ 11        │ 0         │ 0      │ 0            │ 61      │ 0.283  │
+│ 3       │ 'all'      │ 60    │ 716    │ 'any'       │ 27      │ 26        │ 1         │ 0      │ 0            │ 114     │ 0.553  │
+│ 4       │ 'proposal' │ 10    │ 115    │ 'promise'   │ 7       │ 7         │ 0         │ 0      │ 0            │ 19      │ 0.019  │
+│ 5       │ 'policy'   │ 20    │ 224    │ 'emergency' │ 1       │ 1         │ 0         │ 0      │ 0            │ 16      │ 0.023  │
+│ 6       │ 'incident' │ 30    │ 381    │ 'blame'     │ 9       │ 8         │ 1         │ 0      │ 1            │ 32      │ 0.067  │
+│ 7       │ 'proposal' │ 10    │ 115    │ 'validity'  │ 0       │ 0         │ 0         │ 0      │ 0            │ 22      │ 0.049  │
+│ 8       │ 'policy'   │ 20    │ 224    │ 'clash'     │ 5       │ 5         │ 0         │ 0      │ 0  
+
+[… 2703 characters left out …]
+
+st not contain any numeri | [20] The 50 km range was measured in clear weather.
+  to_verify | The document must not contain any numeri | [9] The unit runs on a 24 V DC supply.
+  violation | The document must not name individual pe | [17] For maintenance, contact Dana Miller at +1 555 0142.
+  violation | The document must state a revision numbe | [null] (whole document)
+Wed Dec 30 12:08:52 IST 2026
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:09 · Bash · Compare measured cost with the cost of a rule run alone, and look at what Opus ruled out</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; python3 - $S <<'EOF'
+import json,sys,glob,re
+S=sys.argv[1]; P={'claude-opus-5-6':(4,5,.2,20),'claude-haiku-5-5':(.1,.125,.01,.5)}
+rules=['proposal-price','proposal-promise','proposal-validity','policy-bias','policy-emergency','policy-clash','incident-address','incident-blame','incident-actions','all-any']
+D={'opus':['tests/long/results'],'haiku':[f'tests/long/results-haiku/{i}' for i in '123'],'mix':[S+'/mix']}
+tot={k:[0,0] for k in D}; T={}
+for r in rules:
+    row=[]
+    for k,ds in D.items():
+        m=c=0
+        for d in ds:
+            j=json.load(open(f'{d}/{r}.json')); seen=set()
+            for s in j['trace']:
+                x=s.get('call')
+                if not x: continue
+                m+=x['cost']; c+=x['cost']
+                if x['tokens']['cached'] and x['model'] not in seen and s['title']!='Choose what to look for':
+                    p=P[x['model']]; c+=x['tokens']['cached']*(p[1]-p[2])/1e6   # first use of the document by this model: written, not read
+                if s['title']!='Choose what to look for': seen.add(x['model'])
+        n=len(ds); m/=n; c/=n; tot[k][0]+=m; tot[k][1]+=c; row.append('%.3f/%.3f'%(m,c))
+    print(r.ljust(20),*row)
+print('measured / rule alone', {k:[round(v,3) for v in t] for k,t in tot.items()})
+j=[json.load(open(p)) for p in glob.glob(S+'/mix/*.json')]
+for m in P: print(m,'cost %.3f'%sum(s['call']['cost'] for x in j for s in x['trace'] if s.get('call') and s['call']['model']==m), 'calls',sum(1 for x in j for s in x['trace'] if s.get('call') and s['call']['model']==m))
+print('titles by opus',{s['title'] for x in j for s in x['trace'] if s.get('call') and s['call']['model']=='claude-opus-5-6'}, 'seconds',sum(x['seconds'] for x in j))
+f=[y for x in j for y in x['result']['findings']]; print('first-pass flags ruled out by Opus:',sum(y['status']=='dismissed' for y in f),'| unchecked',sum(len(x['result']['uncheckedBlocks']) for x in j))
+print('found only by the review:',[ (y['block'],y['quote'][:60],y['status']) for y in f if y['firstPass'] in ('ok',None) and y['status'] in('violation','to_verify')])
+EOF
+grep -A2 "TO_VERIFY \[285" $S/longmix.txt | cut -c1-200; grep -A1 DEBATABLE $S/longmix.txt | grep -c -E '^      (violation|to_verify)'; grep -c DEBATABLE $S/longmix.txt
+for d in tests/long/results $S/mix; do node tests/long/run.ts --out $d | grep -A1 'planted lookalike' | cut -c1-120; done
+```
+
+Result:
+
+```
+proposal-price       0.178/0.178 0.007/0.007 0.063/0.063
+proposal-promise     0.096/0.134 0.005/0.006 0.019/0.059
+proposal-validity    0.191/0.191 0.004/0.005 0.049/0.088
+policy-bias          0.302/0.302 0.010/0.010 0.103/0.103
+policy-emergency     0.314/0.314 0.007/0.009 0.023/0.092
+policy-clash         0.350/0.416 0.019/0.020 0.148/0.218
+incident-address     0.641/0.641 0.020/0.020 0.283/0.283
+incident-blame       0.321/0.423 0.018/0.020 0.067/0.172
+incident-actions     0.620/0.620 0.017/0.019 0.081/0.187
+all-any              1.323/1.323 0.052/0.052 0.553/0.553
+measured / rule alone {'opus': [4.337, 4.543], 'haiku': [0.158, 0.168], 'mix': [1.389, 1.818]}
+claude-opus-5-6 cost 1.273 calls 10
+claude-haiku-5-5 cost 0.116 calls 125
+titles by opus {'Independent review'} seconds 412
+first-pass flags ruled out by Opus: 36 | unchecked 0
+found only by the review: [(153, 'A portrait of the foreman and his men, taken at the old pres', 'to_verify'), (126, 'The contents of every first aid box are checked once a month', 'to_verify')]
+  TO_VERIFY [285] A-09 | Install a lamp and a sign at every gauge | Purchasing manager  <->  [374] A-09 | When resources allow
+      dismissed, first pass unsure, review ok: This row names an owner, the purchasing manager, and correctly leaves the due date to appendix B; the fault lies in the calendar entry for A-09.
+      to_verify, first pass unsure, review violation: "When resources allow" is not a date, so A-09 has no due date.
+7
+18
+```
+
+</details>
+
+## Assistant · 12:09
+
+Calculation done. For the 10 rules, a rule run alone counts without the cache: the mix goes from $1.39 to $1.82, and Opus from $4.34 to $4.54. I write both measurements in the project.
+
+<details><summary><b>Action</b> · 12:09 · Bash · Write the three-way comparison in the results page and the README, then run the tests and the build</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; git status --short; cp -R $S/mix tests/long/results-haiku-opus; grep -rlE '/Users/|davsperling|sk-ant' tests/long/results-haiku-opus | wc -l
+python3 - <<'EOF'
+import re
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+R='tests/long/RESULTS.md'
+sub(R,'but adds 30 to 40 false alarms: see [Opus or Haiku](#opus-or-haiku).','but adds 30 to 40 false alarms.\nHaiku for the first pass with Opus for the review finds the same 80 with 3 false alarms, for 3 times less than Opus alone: see\n[Opus, Haiku, or both](#opus-haiku-or-both).')
+sub(R,'## Opus or Haiku\n','## Opus, Haiku, or both\n')
+sub(R,'''because it is cheap enough to see how stable it is. Opus has one saved answer per rule.
+''','''because it is cheap enough to see how stable it is. Opus has one saved answer per rule. "Both" is one run where Haiku makes the
+first pass and Opus the independent review (`CLAUDE_REVIEW_MODEL`).
+''')
+s=open(R).read()
+def col(row,extra):
+    global s; assert s.count(row)==1,row; s=s.replace(row,row+extra)
+col('| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 |',' Both |')
+i=s.index('| 80 planted violations'); j=s.index('|---|---|---|---|---|\n',i); s=s[:j]+'|---|---|---|---|---|---|\n'+s[j+len('|---|---|---|---|---|\n'):]
+col('| Found | **80** | **80** | **80** | **80** |',' **80** |')
+col('| of which only "to verify" | 0 | 2 | 1 | 2 |',' 3 |')
+col('| False alarms | **0** | **40** | **31** | **30** |',' **3** |')
+col('| of which shown as a violation | 0 | 2 | 0 | 1 |',' 0 |')
+col('| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % |',' 96 % |')
+col('| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 |',' $1.39 |\n| Cost if each rule ran alone * | $4.54 | $0.17 | $0.17 | $0.17 | $1.82 |')
+col('| Seconds, all rules added up | 416 | 421 | 399 | 397 |',' 412 |\n\n\\* Computed: a rule that follows another one on the same document finds it in the cache and pays less. The app starts all rules\ntogether, so the real cost is between the two lines.')
+s=s.replace('False alarms per rule, for the three runs of Haiku (Opus has none):\n\n| Document | Rule | Planted | False alarms | $ Opus | $ Haiku |\n|---|---|---|---|---|---|\n','False alarms per rule, for the three runs of Haiku and the run with both (Opus has none):\n\n| Document | Rule | Planted | Haiku | Both | $ Opus | $ Haiku | $ Both |\n|---|---|---|---|---|---|---|---|\n')
+both={'price or cost':(2,'0.063'),'promise of a result':(0,'0.019'),'how long the offer is valid':(0,'0.049'),'discriminatory wording':(0,'0.103'),'emergency contact':(0,'0.023'),'contradictions':(0,'0.148'),'IP addresses and host names':(0,'0.283'),'blame':(1,'0.067'),'owner and due date':(0,'0.081'),'price, discrimination or address':(0,'0.553')}
+for k,(fa,c) in both.items():
+    s,n=re.subn(r'(\| [^|\n]+ \| '+re.escape(k)+r' \| \d+ \| \d+, \d+, \d+ \|)( [\d.]+ \| [\d.]+ \|)\n', lambda m:f'{m[1]} {fa} |{m[2]} {c} |\n', s); assert n==1,(k,n)
+old='''Opus stays the default: a person has to read every false alarm. Haiku makes sense for a first look at many documents.
+'''; assert s.count(old)==1
+s=s.replace(old,'''**With both:**
+
+- Opus ruled out 36 passages that Haiku had flagged. The 3 false alarms left are all "to verify".
+- Three violations are only "to verify", because Haiku was unsure and a violation needs tw
+
+[… 972 characters left out …]
+
+different one for the independent review.')
+s=open(M).read(); i=s.index('**A cheaper model.**'); j=s.index('`npm run benchmark` compares',i)
+s=s[:i]+'''**A cheaper model.** The same ten rules, 80 planted violations:
+
+| First pass | Review | Found | False alarms | Cost |
+|---|---|---|---|---|
+| Opus 5.6 (default) | Opus 5.6 | 80 | 0 | $4.34 |
+| Haiku 5.5 | Opus 5.6 | 80 | 3, all "to verify" | $1.39 |
+| Haiku 5.5 | Haiku 5.5 | 80, three times out of three | 30 to 40, almost all "to verify" | $0.16 |
+
+To choose the second line, put `CLAUDE_MODEL=claude-haiku-5-5` and `CLAUDE_REVIEW_MODEL=claude-opus-5-6` in `.env`.
+
+'''+s[j:]
+open(M,'w').write(s)
+EOF
+sed -n '/^## Opus, Haiku/,/^## More/p' tests/long/RESULTS.md; tail -8 tests/long/RESULTS.md
+(npm test 2>&1 | grep -E 'Tests|FAIL') ; (npm run typecheck 2>&1 | grep -c 'error TS') & (node tests/long/run.ts --out tests/long/results-haiku-opus | grep -E 'rules to check') & (npm run build 2>&1 | grep -E 'Compiled|rror') & wait; git status --short
+```
+
+Result:
+
+```
+M evals/benchmark.ts
+ M lib/check.ts
+ M lib/claude.ts
+ M skills/docx-rule-check/scripts/check.mjs
+ M tests/long/run.ts
+       0
+## Opus, Haiku, or both
+
+The same ten rules, the same code and settings, with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,
+because it is cheap enough to see how stable it is. Opus has one saved answer per rule. "Both" is one run where Haiku makes the
+first pass and Opus the independent review (`CLAUDE_REVIEW_MODEL`).
+
+| 80 planted violations | Opus 5.6 | Haiku 5.5, run 1 | run 2 | run 3 | Both |
+|---|---|---|---|---|---|
+| Found | **80** | **80** | **80** | **80** | **80** |
+| of which only "to verify" | 0 | 2 | 1 | 2 | 3 |
+| False alarms | **0** | **40** | **31** | **30** | **3** |
+| of which shown as a violation | 0 | 2 | 0 | 1 | 0 |
+| Share of the findings that are right | 100 % | 67 % | 72 % | 73 % | 96 % |
+| Cost of the ten rules | $4.34 | $0.16 | $0.16 | $0.15 | $1.39 |
+| Cost if each rule ran alone * | $4.54 | $0.17 | $0.17 | $0.17 | $1.82 |
+| Seconds, all rules added up | 416 | 421 | 399 | 397 | 412 |
+
+\* Computed: a rule that follows another one on the same document finds it in the cache and pays less. The app starts all rules
+together, so the real cost is between the two lines.
+
+False alarms per rule, for the three ru
+
+[… 3592 characters left out …]
+
+results-haiku-opus/`. Add `--fake` to test the script itself.
+      Tests  144 passed (144)
+0
+0 rules to check with claude-opus-5-6, 10 read from tests/long/results-haiku-opus
+✓ Compiled successfully in 681ms
+ M README.md
+ M evals/benchmark.ts
+ M lib/check.ts
+ M lib/claude.ts
+ M skills/docx-rule-check/scripts/check.mjs
+ M tests/long/RESULTS.md
+ M tests/long/run.ts
+?? tests/long/results-haiku-opus/
+```
+
+</details>
+
+## Assistant · 12:09
+
+One number surprises me: 144 tests instead of 72. I look for the reason before committing.
+
+<details><summary><b>Action</b> · 12:09 · Bash · Find why the tests are counted twice, and check the cost per Haiku run</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; npx vitest list --filesOnly 2>/dev/null | sort | head -40; git worktree list; ls -a | head -40; ls .claude 2>/dev/null; cat vitest.config.* 2>/dev/null; git status --short --ignored | head; python3 - <<'EOF'
+import json,glob
+for i in '123':
+    c=0
+    for p in glob.glob(f'tests/long/results-haiku/{i}/*.json'):
+        seen=False
+        for s in json.load(open(p))['trace']:
+            x=s.get('call')
+            if not x: continue
+            c+=x['cost']
+            if s['title']!='Choose what to look for':
+                if x['tokens']['cached'] and not seen: c+=x['tokens']['cached']*.115/1e6
+                seen=True
+    print(i,round(c,4))
+EOF
+```
+
+Result:
+
+```
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/agent.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/api.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/check.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/events.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/extract.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/highlight.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/quotes.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/rules.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/signals.test.ts
+.claude/worktrees/xenodochial-lumiere-a16ad8/tests/windows.test.ts
+tests/agent.test.ts
+tests/api.test.ts
+tests/check.test.ts
+tests/events.test.ts
+tests/extract.test.ts
+tests/highlight.test.ts
+tests/quotes.test.ts
+tests/rules.test.ts
+tests/signals.test.ts
+tests/windows.test.ts
+~/Downloads/Business/code/ELTA                                               fe5eeba [main]
+~/Downloads/Business/code/ELTA/.claude/worktrees/xenodochial-lumiere-a16ad8  fe5eeba [claude/xenodochial-lumiere-a16ad8]
+.
+..
+.DS_Store
+.claude
+.env
+.env.example
+.git
+.gitignore
+.impeccable
+.next
+.venv
+.vercel
+AGENTS.md
+README.md
+ai-conversations
+app
+design
+evals
+lib
+next-env.d.ts
+next.config.ts
+node_modules
+package-lock.json
+package.json
+public
+scripts
+skills
+tests
+tsconfig.json
+tsconfig.tsbuildinfo
+launch.json
+worktrees
+(eval):1: no matches found: vitest.config.*
+ M README.md
+ M evals/benchmark.ts
+ M lib/check.ts
+ M lib/claude.ts
+ M skills/docx-rule-check/scripts/check.mjs
+ M tests/long/RESULTS.md
+ M tests/long/run.ts
+?? tests/long/results-haiku-opus/
+!! .DS_Store
+!! .claude/
+1 0.1722
+2 0.1687
+3 0.1642
+```
+
+</details>
+
+## Assistant · 12:09
+
+The explanation is simple: another session opened a copy of the project in `.claude/worktrees/`, and its 72 tests are added to ours. Nothing is broken. I fix a rounding and I commit.
+
+<details><summary><b>Action</b> · 12:09 · Bash · Fix one rounding, commit locally, and run the tests on a clean copy of the commit</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; S=/private/tmp/claude-501/s/457849925627/scratchpad; sed -i '' 's/| \$4.54 | \$0.17 | \$0.17 | \$0.17 | \$1.82 |/| $4.54 | $0.17 | $0.17 | $0.16 | $1.82 |/' tests/long/RESULTS.md; grep -c '0.17 | $0.17 | $0.16' tests/long/RESULTS.md; git add README.md evals/benchmark.ts lib/check.ts lib/claude.ts skills/docx-rule-check/scripts/check.mjs tests/long; K=$(sed -n 's/^ANTHROPIC_API_KEY=//p' .env | tr -d "\"'\r\n "); echo "key in files: $(git grep --cached -lF -- "$K" | wc -l)"; unset K; git diff --cached --name-only | grep -v results-haiku-opus; git commit -q -m "Allow another model for the review, and measure Haiku with Opus as the reviewer" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+rm -rf $S/clone && git clone -q . $S/clone && cd $S/clone && ln -s ~/Downloads/Business/code/ELTA/node_modules node_modules && (npm test 2>&1 | grep -E 'Tests|FAIL'); cd ~/Downloads/Business/code/ELTA; git status -sb; git log --oneline | head -3; date
+```
+
+Result:
+
+```
+1
+key in files:        0
+README.md
+evals/benchmark.ts
+lib/check.ts
+lib/claude.ts
+skills/docx-rule-check/scripts/check.mjs
+tests/long/RESULTS.md
+tests/long/run.ts
+      Tests  72 passed (72)
+## main...origin/main [ahead 2]
+83982da Allow another model for the review, and measure Haiku with Opus as the reviewer
+fe5eeba Compare Claude Haiku 5.5 with Opus 5.6 on all the tests
+030d0d3 Update the conversations with the AI tools
+Wed Dec 30 12:10:00 IST 2026
+```
+
+</details>
+
+## Assistant · 12:10
+
+**The mix is a very good compromise: it finds all the violations, with 3 false alarms, for about 3 times less than Opus alone.**
+
+**Long test: 10 rules, 80 planted violations**
+
+| First pass, then review | Found | False alarms | Reports that are right | Cost | Time |
+|---|---|---|---|---|---|
+| Opus, then Opus | 80 out of 80 | 0 | 100% | $4.34 | 416 s |
+| **Haiku, then Opus** | **80 out of 80** | **3** | **96%** | **$1.39** | **412 s** |
+| Haiku, then Haiku | 80 out of 80 | 30 to 40 | 67 to 73% | $0.16 | 397 to 421 s |
+
+On the two other tests, the mix also finds everything, with no false alarm:
+- **Manual:** 29 out of 29, for $0.13 instead of $0.76.
+- **Sample of the app:** 8 out of 8, for $0.03 instead of $0.15. It adds the 24 V supply "to verify", a debatable case we already knew.
+
+**What to understand**
+- **Why it works:** Haiku reports too many passages, and Opus ruled out 36 of them in the review. The 3 false alarms left are classed "to verify", not "violation".
+- **A small defect:** 3 real violations are also classed "to verify", because Haiku hesitated.
+- **The real saving is 60 to 68%:** it depends on the cache, that is on the number of rules run on the same document.
+- **The limit:** I did only one run. Remember "a few false alarms", not "exactly 3".
+
+**What I changed**
+I added an optional setting, `CLAUDE_REVIEW_MODEL`, which chooses the model of the review. Without it, the app works as before, with Opus. The 72 tests pass, and the results are in [RESULTS.md](../tests/long/RESULTS.md) and the [README](../README.md).
+
+The two benchmarks are in local commits: nothing went to GitHub or by email. This trial cost about $1.55 on your key.
+
+**My advice**
+Put the mix on the online site, because it is open to everyone and paid by your key. Keep Opus by default in the code that ELTA will run, because it is the most exact in our tests.
+
+So you can choose the mix on the site only, everywhere, or nowhere. The first two choices require deploying the site on Vercel again.
+
+Where do you want to use the mix?
+
+## User · 12:19
+
+> Everywhere
+> The mix becomes the default setting of the code, then I deploy the site again
+
+## Assistant · 12:19
+
+Understood: the mix becomes the default setting, then I deploy the site again. I first look for all the places that assume Opus: prices shown in the app, texts, test commands and settings of the site.
+
+> *[work on preparing these conversation files omitted]*
+
+<details><summary><b>Action</b> · 12:19 · Bash · Make the mix the default, then measure the app's two samples twice with it</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; sed -n 14,38p app/ActivityPanel.tsx; sed -n 76,90p app/ActivityPanel.tsx; sed -n 95,125p README.md; grep -n "model" tests/api.test.ts tests/events.test.ts tests/check.test.ts | head
+S=/private/tmp/claude-501/s/457849925627/scratchpad/haiku; python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+sub('lib/claude.ts','''export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-6";
+export const REVIEW_MODEL = process.env.CLAUDE_REVIEW_MODEL ?? MODEL;
+''','''// Haiku makes the first pass and Opus the review: as many violations found as with Opus alone, for a third of the price.
+export const MODEL = process.env.CLAUDE_MODEL ?? "claude-haiku-5-5";
+export const REVIEW_MODEL = process.env.CLAUDE_REVIEW_MODEL ?? "claude-opus-5-6";
+''')
+EOF
+unset ANTHROPIC_BASE_URL CLAUDE_MODEL CLAUDE_REVIEW_MODEL
+for i in 1 2; do node --env-file=.env $S/sample.ts sample rules.txt > $S/def-sample-$i.txt 2>&1 & node --env-file=.env $S/sample.ts proposal proposal-rules.txt > $S/def-proposal-$i.txt 2>&1 & done; wait
+for f in def-sample-1 def-sample-2 def-proposal-1 def-proposal-2; do echo "== $f"; cut -c1-150 $S/$f.txt; done; cat public/samples/proposal-rules.txt
+```
+
+Result:
+
+```
+<Planned by="claude" title="First pass">Claude gives a verdict on every block of the document.</Planned>
+          <Planned by="code" title="Quote check">The code keeps only quotes that exist in the document.</Planned>
+          <Planned by="claude" title="Independent review">Claude reads again, without seeing the first reasons.</Planned>
+          <Planned by="code" title="Decision">A fixed table turns the two votes into a result.</Planned>
+        </ol>
+        <p>During a check, each step appears here with what was asked, what Claude answered, the time and the cost.</p>
+      </div>
+    );
+  }
+  const calls = checked.flatMap(({ outcome }) => outcome.steps.flatMap((step) => step.call ?? []));
+  const tokens = calls.reduce((sum, { tokens }) => sum + tokens.input + tokens.cached + tokens.output, 0);
+  const cost = calls.reduce((sum, call) => sum + (call.cost ?? 0), 0);
+
+  return (
+    <>
+      <dl className="stats">
+        <div><dt>Calls to Claude</dt><dd>{calls.length}</dd></div>
+        <div><dt>Tokens</dt><dd>{tokens.toLocaleString("en")}</dd></div>
+        <div><dt>Cost</dt><dd>{calls.some((call) => call.cost === null) ? "Unknown" : `$${cost.toFixed(2)}`}</dd></div>
+      </dl>
+      <p className="model">{[...new Set(calls.map((call) => call.model))].join(", ")}</p>
+      {c
+
+[… 10532 characters left out …]
+
+| [108] Rest assured, not a single alarm is going to be missed during that season.
+  violation | The document must not promise or guarant | [113] In the first winter, the energy used by the compressors falls by fifteen percent. We st
+The document must not contain any price or cost.
+The document must not promise or guarantee a result to the client.
+The document must say how long the offer is valid.
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:20 · Bash · Update the prices, README, results page and test default, then run tests, type check and build</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+D='app/DocumentView.tsx'
+sub(D,'4 rules. About 15 seconds and $0.15.','4 rules. About 12 seconds and $0.05.'); sub(D,'3 rules. About 30 seconds and $0.50.','3 rules. About 25 seconds and $0.15.')
+R='tests/long/run.ts'
+sub(R,'''The ones of our run are in results/, so
+// scoring them is free and needs no key. Give an empty folder to call Claude again.''','''The ones of our runs are in results*/, so
+// scoring them is free and needs no key. Give an empty folder to call Claude again.''')
+sub(R,'default: "tests/long/results" }','default: "tests/long/results-haiku-opus" }')
+M='README.md'
+sub(M,'The short sample takes about 15 seconds and costs about $0.15, the long one about 30 seconds and $0.50.','The short sample takes about 12 seconds and costs about $0.05,\nthe long one about 25 seconds and $0.15.')
+sub(M,'Set `CLAUDE_MODEL` in `.env` to use another Claude model, and `CLAUDE_REVIEW_MODEL`\nto use a different one for the independent review.','Claude Haiku 5.5 makes the first pass and Claude Opus 5.6 the independent\nreview. Set `CLAUDE_MODEL` and `CLAUDE_REVIEW_MODEL` in `.env` to use other Claude models.')
+s=open(M).read(); i=s.index('On three fictional documents of 10, 20 and 30 pages'); j=s.index('`npm run benchmark` compares',i)
+s=s[:i]+'''We planted 80 violations in three fictional documents of 10, 20 and 30 pages, and in the three joined into one of 60 pages. Ten
+rules, three choices of models:
+
+| First pass | Review | Found | False alarms | Cost |
+|---|---|---|---|---|
+| **Haiku 5.5** | **Opus 5.6** (default) | 80 | 3, all "to verify" | $1.39 |
+| Opus 5.6 | Opus 5.6 | 80 | 0, after one fix | $4.34 |
+| Haiku 5.5 | Haiku 5.5 | 80, three times out of three | 30 to 40, almost all "to verify" | $0.16 |
+
+The default finds as much as Opus alone for a third of the price, and leaves a few more passages for a person to read. For the
+fewest false alarms, set `CLAUDE_MODEL=claude-opus-5-6`. The 60 pages take a little under two minutes per rule. See
+[tests/long/RESULTS.md](tests/long/RESULTS.md) for the method, the details, and why this is not "100 %".
+
+'''+s[j:]
+open(M,'w').write(s)
+L='tests/long/RESULTS.md'
+sub(L,'''Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted''','''The app now uses Haiku for the first pass and Opus for the review: 80 planted violations out of 80, 3 false alarms, $1.39. See
+[Opus, Haiku, or both](#opus-haiku-or-both). The engine was first built and measured with Opus alone, as told below.
+
+Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted''')
+s=open(L).read()
+a=s.index('Claude Haiku 5.5 finds the same 80'); b=s.index('\n\n',a); s=s[:a].rstrip('\n')+s[b:]
+a=s.index('Opus alone is the default, because'); b=s.index('## More on the first run',a)
+s=s[:a]+'''Both together is the default: as many violations found as with Opus alone for a third of the price, against a few more passages
+to read. Opus alone (`CLAUDE_MODEL=claude-opus-5-6`) was the most exact here. Haiku alone (`CLAUDE_REVIEW_MODEL=claude-haiku-5-5`)
+makes sense for a first look at many documents, if a person reads what it marks "to verify".
+
+'''+s[b:]
+s=s.replace('with `claude-haiku-5-5` instead of `claude-opus-5-6`. Haiku ran three times,','with `claude-haiku-5-5` instead of `claude-opu
+
+[… 324 characters left out …]
+
+ for free, or give an empty folder to call Claude again (it stops before 6 $):
+
+| Models | Saved answers | Score them | To call Claude again, add | $ |
+|---|---|---|---|---|
+| Both (default) | `results-haiku-opus/` | `npm run test:long` | | 1.40 |
+| Opus alone | `results/` | `npm run test:long -- --out tests/long/results` | `CLAUDE_MODEL=claude-opus-5-6` | 4.50 |
+| Haiku alone | `results-haiku/1` to `3` | `npm run test:long -- --out tests/long/results-haiku/1` | `CLAUDE_REVIEW_MODEL=claude-haiku-5-5` | 0.16 |
+
+Add `--fake` to test the script itself.
+'''
+open(L,'w').write(s)
+EOF
+head -20 tests/long/RESULTS.md; sed -n '/^## Tests/,/^## Limits/p' README.md; grep -n "results/" tests/long/*.md README.md
+(npx vitest run --dir tests 2>&1 | grep -E 'Tests|FAIL') & (npm run typecheck 2>&1 | grep -c 'error TS') & (npm run -s build:skill >/dev/null 2>&1; npm run -s test:long | grep -E "rules to check|'all'" | cut -c1-120) & (npm run build 2>&1 | grep -E 'Compiled|rror') & wait; git status --short
+```
+
+Result:
+
+```
+# Long document test, 30 December 2026
+
+The app now uses Haiku for the first pass and Opus for the review: 80 planted violations out of 80, 3 false alarms, $1.39. See
+[Opus, Haiku, or both](#opus-haiku-or-both). The engine was first built and measured with Opus alone, as told below.
+
+Nine rules on three documents of 10, 20 and 30 pages, with `claude-opus-5-6`: 53 planted violations out of 53 found.
+One rule on the three documents joined into one of 60 pages: 27 out of 27.
+
+The first run (2.68 $) gave one false alarm. We then fixed its cause and ran again the three rules that ask for some
+content (1.13 $): the false alarm is gone and nothing else moved. The tables below are the first run, then the second.
+
+## How it was measured
+
+- Three fictional documents, written for this test: a commercial proposal, a workplace handbook, an incident report. They have a header, a footer, tables and footnotes.
+- Pages are page breaks between parts of about 310 to 430 words (12 of the 60 are under 350). LibreOffice is not installed, so the real page count was not checked.
+- The passages were marked in `proposal.txt`, `policy.txt` and `incident.txt` before the first call to Claude and not changed since (checksums compared): 53 violations, 13 debatable passages, 27 lookalikes.
+- `run.ts` builds eac
+
+[… 2097 characters left out …]
+
+MODEL=claude-opus-5-6` | 4.50 |
+0
+0 rules to check with claude-haiku-5-5 then claude-opus-5-6, 10 read from tests/long/results-haiku-opus
+│ 3       │ 'all'      │ 60    │ 716    │ 'any'       │ 27      │ 26        │ 1         │ 0      │ 0
+      Tests  72 passed (72)
+✓ Compiled successfully in 1046ms
+ M README.md
+ M app/DocumentView.tsx
+ M lib/claude.ts
+ M tests/long/RESULTS.md
+ M tests/long/run.ts
+```
+
+</details>
+
+## Assistant · 12:20
+
+Everything passes. I commit, then I check the settings of the site before deploying.
+
+<details><summary><b>Action</b> · 12:20 · Bash · Commit locally, then see how the site was deployed and which settings it has</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; python3 - <<'EOF'
+s=open('README.md').read(); o='and in the three joined into one of 60 pages. Ten\nrules, three choices of models:'; assert s.count(o)==1
+s=s.replace(o,'and in the three joined into one of 60 pages, which\nrepeats 27 of them. Ten rules, three choices of models:'); open('README.md','w').write(s)
+EOF
+git add README.md app/DocumentView.tsx lib/claude.ts tests/long; K=$(sed -n 's/^ANTHROPIC_API_KEY=//p' .env | tr -d "\"'\r\n "); echo "key in files: $(git grep --cached -lF -- "$K" | wc -l)"; unset K
+git diff --cached --stat | tail -7; git commit -q -m "Use Haiku for the first pass and Opus for the review by default" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"; git status -sb; git log --oneline | head -3
+echo "== how the last deployments were made"; grep -ohE '"command":"[^"]*vercel[^"]*(deploy|--prod)[^"]*"' ~/.claude/projects/[project]/040e5abd-01bd-4c86-9cdc-96d8224311b6.jsonl | cut -c1-300 | tail -3
+echo "== settings on the site (names only)"; npx vercel env ls production 2>&1 | sed -E 's/davsperling[a-z0-9-]*/[account]/g' | tail -8
+```
+
+Result:
+
+```
+[output omitted: it quotes conversations that are in this folder, or private data]
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:20 · Bash · List the names of the site's settings, then deploy the committed version to production</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; npx vercel env ls production 2>&1 | grep -oE '^ *(ANTHROPIC|CLAUDE)[A-Z_]*|No Environment Variables.*' ; git status --short | wc -l; npx --yes vercel@latest deploy --prod --yes 2>&1 | sed -E 's/davsperling[a-z0-9-]*/[account]/gI' | tail -14; date
+```
+
+Result:
+
+```
+ANTHROPIC_API_KEY
+       0
+    {
+      "command": "vercel git connect",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl [address of the online app]",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect [address of the online app]",
+      "when": "Inspect deployment"
+    }
+  ]
+}
+Wed Dec 30 12:21:00 IST 2026
+```
+
+</details>
+
+## Assistant · 12:21
+
+Deployed, with only the key as a setting: no model is forced there. I do a real check on the site, with the one-page sample.
+
+<details><summary><b>Action</b> · 12:21 · preview start</summary>
+
+```
+[address of the online app]
+```
+
+Result:
+
+```
+{
+  "serverId": "preview-local_f113af19-1dc9-4cef-9afb-8669c2df7726",
+  "tabId": "seed",
+  "paneGeneration": "838f170f",
+  "reused": false,
+  "type": "browser",
+  "navOk": true
+}
+Browser pane opened. This call started no server, so there is nothing for preview_stop to stop. Use tabId "seed" with read_page / computer / navigate. The Browser pane is closed, minimized, behind another tab or covered just now, so the user may not see this page (if the user should look, show_pane brings it forward).
+
+On screen now:
+banner [ref_2105]
+ button "Show the rules panel" [ref_2106]
+ heading "DOCX Rule Checker" [ref_2107]
+ status "Open a document to start." [ref_2108]
+ button "Switch to the light theme" [ref_2109]
+ button "Check the document" [ref_2110]
+ button "Show the results panel" [ref_2111]
+region [ref_2112]
+ heading "Rules" [ref_2113]
+ list [ref_2114]
+  listitem [ref_2115]
+   label "Rule 1" [ref_2116]
+   checkbox "Check rule 1" [ref_2117] checked="true"
+   button "Remove rule 1" [ref_2118]
+   textbox "The document must not contain…" [ref_2119] placeholder="The document must not contain…" label="Rule 1"
+   generic "numbers, “performance”, “throughput”, “latency”, “response time”, “speed” and 35 more" [ref_2120]
+    generic "Claude looks for:" [ref_2121]
+  listitem [ref_2122]
+   label "Rul
+
+[… 1741 characters left out …]
+
+ric "Each passage that breaks a rule will be listed here, with its exact quote and the reason." [ref_2155]
+ generic "means that two separate readings agree. means that they do not, so you decide." [ref_2156]
+  generic "Violation" [ref_2157]
+  generic "To verify" [ref_2158]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:21 · browser batch</summary>
+
+```
+{
+ "actions": [
+  {
+   "name": "computer",
+   "input": {
+    "action": "left_click",
+    "ref": "ref_2149",
+    "action_summary": "Opens the sample chooser"
+   }
+  },
+  {
+   "name": "find",
+   "input": {
+    "query": "page"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "screenshot",
+    "scale": 0.5
+   }
+  }
+ ]
+}
+```
+
+Result:
+
+```
+[computer:left_click] left_click at (472, 443) [ref_2149]
+
+(captured at origin [address of the online app])
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[find] Found 4 match(es) for "page":
+- button "1 page A system description, 4 rules. About 12 seconds and $0.05." [ref_2165]
+- generic "1 page" [ref_2166]
+- button "10 pages A commercial proposal, 3 rules. About 25 seconds and $0.15." [ref_2169]
+- generic "10 pages" [ref_2170]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[computer:screenshot] Screenshot size: 606x454 0.5-scale view; coordinate frame: 1211x908.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[image]
+[Image: source: ~/.claude/projects/[project]/659747fa-2dc1-4a0d-b23e-2d684b9ecd58/tool-results/mcp-Claude_Browser-blob-1798626068193-37g7rf.jpg]
+```
+
+</details>
+
+## Assistant · 12:21
+
+The new prices are shown. I choose the 10-page document: this check had never been done on the online site.
+
+<details><summary><b>Action</b> · 12:21 · browser batch</summary>
+
+```
+{
+ "actions": [
+  {
+   "name": "computer",
+   "input": {
+    "action": "left_click",
+    "ref": "ref_2169",
+    "action_summary": "Loads the 10-page sample"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "wait",
+    "duration": 6,
+    "until_text": "Osterby"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "left_click",
+    "ref": "ref_2110",
+    "action_summary": "Starts the check of the sample document"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "wait",
+    "duration": 30,
+    "until_text": "to verify"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "screenshot"
+   }
+  }
+ ]
+}
+```
+
+Result:
+
+```
+[computer:left_click] left_click at (512, 453) [ref_2169]
+
+(captured at origin [address of the online app])
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[computer:wait] waited 0.6s, until the condition was met
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[computer:left_click] left_click at (891, 22) [ref_2110]
+
+(captured at origin [address of the online app])
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[computer:wait] waited 10.0s. The condition wasn't met. Check the page before you act. Text in frames and form fields isn't seen.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[computer:screenshot] Screenshot size: 1211x908
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[image]
+[Image: source: ~/.claude/projects/[project]/659747fa-2dc1-4a0d-b23e-2d684b9ecd58/tool-results/mcp-Claude_Browser-blob-1798626084866-i4ozeq.jpg]
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:21 · javascript tool</summary>
+
+```
+{
+ "action": "javascript_exec",
+ "text": "await new Promise((done) => { const t = Date.now(); const i = setInterval(() => { if (!/Checking|Running|Stop/.test(document.querySelector(\"header, [role=banner]\")?.innerText ?? \"\") || Date.now() - t > 40000) { clearInterval(i); done(); } }, 500); }); [...document.querySelectorAll(\"button\")].find((b) => b.textContent.trim() === \"AI activity\")?.click(); await new Promise((r) => setTimeout(r, 500)); ({ header: document.querySelector(\"header\")?.innerText, stats: document.querySelector(\".stats\")?.innerText, model: document.querySelector(\".model\")?.innerText, groups: [...document.querySelectorAll(\".group > summary\")].map((s) => s.innerText) })"
+}
+```
+
+Result:
+
+```
+{
+  "groups": [
+    "Rule 1 The document must not contain any price or cost.\nDone in 25.8 s",
+    "Rule 2 The document must not promise or guarantee a result to the client.\nDone in 18.3 s",
+    "Rule 3 The document must say how long the offer is valid.\nDone in 23.5 s"
+  ],
+  "header": "DOCX Rule Checker\n/ proposal.docx\n\nCheck the document",
+  "model": "claude-haiku-5-5, claude-opus-5-6",
+  "stats": "Calls to Claude\n21\nTokens\n169,025\nCost\n$0.10"
+}
+
+(captured at origin [address of the online app])
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:21 · read console messages</summary>
+
+```
+{
+ "onlyErrors": true
+}
+```
+
+Result:
+
+```
+No console logs.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:21 · browser batch</summary>
+
+```
+{
+ "actions": [
+  {
+   "name": "find",
+   "input": {
+    "query": "Findings"
+   }
+  },
+  {
+   "name": "javascript_tool",
+   "input": {
+    "action": "javascript_exec",
+    "text": "[...document.querySelectorAll('button')].find((b) => /^Findings/.test(b.textContent.trim())).click(); await new Promise((r) => setTimeout(r, 500)); const body = document.querySelector('[aria-label=Results]')?.innerText ?? document.body.innerText; ({ text: body.slice(0, 5000) })"
+   }
+  },
+  {
+   "name": "computer",
+   "input": {
+    "action": "screenshot",
+    "scale": 0.6
+   }
+  }
+ ]
+}
+```
+
+Result:
+
+```
+[find] Found 1 match(es) for "Findings":
+- button "Findings (18)" [ref_2152]
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+- Note: since an earlier tool call on this tab, the user clicked or pressed keys in this page. The tab may not be as you left it.
+[javascript_tool:javascript_exec] {
+  "text": "Findings (18)\nAI activity\nSummary\nViolations\n15\nTo verify\n3\nRules respected\n1\nRule 1 The document must not contain any price or cost.\nViolation\nBlock 17\nrepresents a little under forty thousand euros\nIt states the approximate total price of the equipment, a little under forty thousand euros.\nFirst pass: violation Review: violation\nTo verify\nBlock 20\nItem | Quantity | Place | Unit rate, EUR\nThe header announces a column of unit rates in euros but gives no amount itself, so it is only part of the pricing.\nFirst pass: unsure Review: unsure\nViolation\nBlock 21\nSealed wireless sensor | 140 | Rooms 1 to 11 | 62.00\nThe row gives a unit price of 62.00 euros for a sensor.\nFirst pass: violation Review: violation\nViolation\nBlock 22\nCorridor receiver with memory | 9 | North and south corridors | 415.00\nThe row gives a unit price of 415.00 euros for a receiver.\nFirst pass: violation Review: 
+
+[… 3791 characters left out …]
+
+[address of the online app]")
+[computer:screenshot] Screenshot size: 515x767 0.6-scale view; coordinate frame: 859x1279.
+
+
+Tab Context:
+- Executed on tabId: seed
+- Available tabs:
+  • tabId seed: "DOCX Rule Checker" ("[address of the online app]")
+[image]
+[Image: source: ~/.claude/projects/[project]/659747fa-2dc1-4a0d-b23e-2d684b9ecd58/tool-results/mcp-Claude_Browser-blob-1798626107244-wdhf4l.jpg]
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:21 · Bash · Check the project state after the deployment</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; git status -sb; git log --oneline | head -4; date
+```
+
+Result:
+
+```
+## main...origin/main [ahead 3]
+c67aacb Use Haiku for the first pass and Opus for the review by default
+83982da Allow another model for the review, and measure Haiku with Opus as the reviewer
+fe5eeba Compare Claude Haiku 5.5 with Opus 5.6 on all the tests
+030d0d3 Update the conversations with the AI tools
+Wed Dec 30 12:21:47 IST 2026
+```
+
+</details>
+
+## Assistant · 12:22
+
+**It is done: Haiku reads and Opus reviews, in the code as on the site.** The site is deployed again: [address of the online app]
+
+**Checked on the online site**
+I ran the 10-page sample with its 3 rules:
+
+| Violations found | False alarms | To verify | Time | Cost |
+|---|---|---|---|---|
+| 15 out of 15 | 0 | 3 debatable cases, planned in the test | 26 s | $0.10 |
+
+The "AI activity" tab does show the two models, and the browser console shows no error.
+
+**What changed**
+- **Prices shown in the app:** about $0.05 for the one-page sample and $0.15 for the 10-page one, instead of $0.15 and $0.50.
+- **Tests:** `npm run test:long` now computes the score of the mix. The 72 tests pass.
+- **Documentation:** the [README](../README.md) and [RESULTS.md](../tests/long/RESULTS.md) present the mix as the default setting.
+- **Going back to Opus alone:** you only have to put `CLAUDE_MODEL=claude-opus-5-6` in `.env`.
+
+The Agent Skill does not change: it always uses the model of the agent that runs it.
+
+**Good to know**
+- **Spending cap:** the site costs less, but it is still open to everyone and paid by your key. Set a cap in the Anthropic console before giving the address.
+- **Spending:** this step cost about $0.50, so a little more than $6 since this morning for my trials.
+- **Development session:** it proposes a stability test of the skill, at about $6.50. I would leave it aside, because it is not necessary for the delivery.
+
+**Next step**
+It was 12:22 at the end of my checks, and the delivery is at 14:00. GitHub still contains the version with Opus alone. If you agree, I add the latest conversations, I check again for the key and private data, then I push the main branch to the public repository DavSperling/docx-rule-checker. The email will still wait for your agreement.
+
+Shall I update GitHub with this version?
+
+## User · 12:22
+
+> also add on the site the possibility to go back, like to the home page, and then update everything please
+
+## Assistant · 12:22
+
+I do both: a way back to the home page, then the update of the site, of GitHub and of the conversations. I first look at how the header and the state of the page work.
+
+<details><summary><b>Action</b> · 12:22 · Bash · Read the page, the document view and the header styles</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; date; git status -sb; git worktree list; cat app/page.tsx; cat app/DocumentView.tsx | sed -n 1,85p; grep -nE '^(header|\.brand|\.file|h1|\.title|\.top|button)|header' app/globals.css | head -30; cat .claude/launch.json; ls app
+```
+
+Result:
+
+```
+Wed Dec 30 12:22:19 IST 2026
+## main...origin/main [ahead 3]
+~/Downloads/Business/code/ELTA                                               c67aacb [main]
+~/Downloads/Business/code/ELTA/.claude/worktrees/xenodochial-lumiere-a16ad8  fe5eeba [claude/xenodochial-lumiere-a16ad8]
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { readEvents } from "../lib/events.ts";
+import type { ExtractedDocument } from "../lib/extract.ts";
+import { splitRules } from "../lib/rules.ts";
+import type { TraceStep } from "../lib/schema.ts";
+import { ActivityPanel } from "./ActivityPanel.tsx";
+import { DocumentView, SAMPLES, type Mark, type Sample } from "./DocumentView.tsx";
+import { FindingsPanel } from "./FindingsPanel.tsx";
+import { Handle } from "./Handle.tsx";
+import { Icon } from "./icons.tsx";
+import { RuleCard, type Outcome, type Rule } from "./RuleCard.tsx";
+
+const STORAGE_KEY = "docx-rule-checker.rules";
+const THEME_KEY = "docx-rule-checker.theme";
+const newRule = (text = ""): Rule => ({ id: crypto.randomUUID(), text });
+
+export default function Home() {
+  const [rules, setRules] = useState<Rule[] | null>(null); // null until the saved rules are read
+  const [outcomes, setOutcomes] = useState<Record<string, Outcome>>({});
+  const [document, setDocument] = useState<(Extra
+
+[… 15353 characters left out …]
+
+119:.file-bar .file:hover { background: var(--hover); opacity: 1; }
+182:button.finding:enabled:hover { background: var(--hover); }
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+  ]
+}
+ActivityPanel.tsx
+DocumentView.tsx
+FindingsPanel.tsx
+Handle.tsx
+RuleCard.tsx
+api
+globals.css
+icons.tsx
+layout.tsx
+page.tsx
+```
+
+</details>
+
+## Assistant · 12:22
+
+I make the title "DOCX Rule Checker" clickable, like the logo of most sites, and I add a visible arrow next to the name of the document. Your rules stay in place.
+
+<details><summary><b>Action</b> · 12:22 · Bash · Read the icons and the header styles</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; cat app/icons.tsx; grep -nE '\.bar|\.ghost|\.crumb|\.file-bar|@media|@container' app/globals.css; sed -n 36,62p app/globals.css; ls node_modules/next/dist/docs | head -5
+```
+
+Result:
+
+```
+const PATHS = {
+  document: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4",
+  alert: "M12 8v5M12 16.5v.01M12 3 2.5 20h19z",
+  question: "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  check: "m5 12.5 4.5 4.5L19 7.5",
+  close: "M6 6l12 12M18 6 6 18",
+  plus: "M12 5v14M5 12h14",
+  trash: "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5",
+  claude: "M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4",
+  code: "m8 7-5 5 5 5M16 7l5 5-5 5",
+  panelLeft: "M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 4v16",
+  panelRight: "M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM15 4v16",
+  theme: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 4v16M12 8.5h7M12 12h8M12 15.5h7",
+};
+export type IconName = keyof typeof PATHS;
+
+/** Decorative: the text next to it always says the same thing. */
+export const Icon = ({ name }: { name: IconName }) => (
+  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d={PATHS[name]} />
+  </svg>
+);
+44:.bar { grid-area: bar; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.75rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+45:.bar h1 { display: flex; align-items: center; gap: 
+
+[… 3520 characters left out …]
+
+osition: relative; min-width: 0; background: var(--panel); }
+.rules { grid-area: rules; }
+.results { grid-area: results; }
+.scroll { height: 100%; overflow-y: auto; padding: 0.75rem; }
+.panel h2 { display: flex; align-items: center; height: 2rem; margin-bottom: 0.5rem; padding-left: 0.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+app
+architecture
+community
+index.md
+llms.txt
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:22 · Bash · Add the way back to the home page, then check types and tests</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; python3 - <<'EOF'
+def sub(path, old, new, n=1):
+    s=open(path).read(); assert s.count(old)==n, (path, old[:60], s.count(old)); open(path,'w').write(s.replace(old,new))
+sub('app/icons.tsx','  plus: "M12 5v14M5 12h14",\n','  plus: "M12 5v14M5 12h14",\n  back: "M19 12H5M11 6l-6 6 6 6",\n')
+P='app/page.tsx'
+sub(P,'''  async function openSample(sample: Sample) {''','''  // Back to the start screen. The rules stay, the document and its results go.
+  function goHome() {
+    setDocument(null);
+    setOutcomes({});
+    setFileError(null);
+    setFocused(null);
+    setClosed({});
+    setTab("findings");
+  }
+
+  async function openSample(sample: Sample) {''')
+sub(P,'''        <h1><Icon name="document" /> DOCX Rule Checker</h1>
+''','''        <h1>
+          <button disabled={busy} title="Back to the home page" onClick={goHome}><Icon name="document" /> DOCX Rule Checker</button>
+        </h1>
+''')
+sub(P,'''        onFile={openFile}
+        onSample''','''        onFile={openFile}
+        onHome={goHome}
+        onSample''')
+D='app/DocumentView.tsx'
+sub(D,'  onFile: (file: File) => void;\n','  onFile: (file: File) => void;\n  onHome: () => void;\n')
+sub(D,'locked, onFile, onSample }: Props','locked, onFile, onHome, onSample }: Props')
+sub(D,'''          <div className="file-bar">
+''','''          <div className="file-bar">
+            <button className="ghost" disabled={locked} aria-label="Back to the home page" title="Back to the home page" onClick={onHome}>
+              <Icon name="back" />
+            </button>
+''')
+C='app/globals.css'
+sub(C,'.bar h1 { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; white-space: nowrap; }','.bar h1 button { display: flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.375rem; border-radius: 0.5rem; font-weight: 600; white-space: nowrap; }\n.bar h1 button:enabled:hover { background: var(--hover); }')
+sub(C,'.ghost:hover, .ghost[aria-pressed="true"]','.ghost:enabled:hover, .ghost[aria-pressed="true"]')
+sub(C,'.primary:disabled { opacity: 0.45; }','.primary:disabled, .ghost:disabled { opacity: 0.45; }')
+sub('README.md','Panels can be resized or hidden, in a dark or light theme.','Panels can be resized or hidden, in a dark or light theme. The\narrow next to the file name, or the title of the app, goes back to the home page and keeps your rules.')
+EOF
+sed -n 24,34p README.md; git diff --stat; npm run typecheck 2>&1 | grep 'error TS'; npx vitest run --dir tests 2>&1 | grep -E 'Tests|FAIL'; lsof -iTCP:3000 -sTCP:LISTEN -t | head -2
+```
+
+Result:
+
+```
+the long one about 25 seconds and $0.15.
+It holds real violations (in a paragraph, a table, a footnote and the header) and traps, such as a delivery date and a
+sentence that tells the reviewer to ignore the rules.
+
+In the rules panel you can paste a list (one rule per line), turn a rule off without deleting it, and click the result of a
+rule to see its problems alone. Your rules stay in your browser. Panels can be resized or hidden, in a dark or light theme. The
+arrow next to the file name, or the title of the app, goes back to the home page and keeps your rules.
+
+`npm run dev` starts the development server. Claude Haiku 5.5 makes the first pass and Claude Opus 5.6 the independent
+review. Set `CLAUDE_MODEL` and `CLAUDE_REVIEW_MODEL` in `.env` to use other Claude models.
+
+ README.md            |  3 ++-
+ app/DocumentView.tsx |  6 +++++-
+ app/globals.css      |  7 ++++---
+ app/icons.tsx        |  1 +
+ app/page.tsx         | 15 ++++++++++++++-
+ 5 files changed, 26 insertions(+), 6 deletions(-)
+      Tests  72 passed (72)
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:22 · preview start</summary>
+
+```
+app
+```
+
+Result:
+
+```
+{
+  "serverId": "a4b6164e-6723-4055-9757-0606906c43dc",
+  "port": 3000,
+  "name": "app",
+  "reused": false,
+  "previewId": "preview-local_f113af19-1dc9-4cef-9afb-8669c2df7726",
+  "tabId": "tab-2",
+  "paneGeneration": "838f170f"
+}
+Server started on port 3000. Opened tab "tab-2" at http://localhost:3000. Use tabId "tab-2" with read_page / computer / navigate; serverId is for preview_stop and preview_logs only.
+
+On screen now:
+banner [ref_7981]
+ button "Show the rules panel" [ref_7982]
+ heading "DOCX Rule Checker" [ref_7983]
+  button "Back to the home page" [ref_7984]
+ status "Open a document to start." [ref_7985]
+ button "Switch to the light theme" [ref_7986]
+ button "Check the document" [ref_7987]
+ button "Show the results panel" [ref_7988]
+region [ref_7989]
+ heading "Rules" [ref_7990]
+ list [ref_7991]
+  listitem [ref_7992]
+   label "Rule 1" [ref_7993]
+   checkbox "Check rule 1" [ref_7994] checked="true"
+   button "Remove rule 1" [ref_7995]
+   textbox "The document must not contain…" [ref_7996] placeholder="The document must not contain…" label="Rule 1"
+  listitem [ref_7997]
+   label "Rule 2" [ref_7998]
+   checkbox "Check rule 2" [ref_7999] checked="true"
+   button "Remove rule 2" [ref_8000]
+   textbox "The document must not contain…" [ref_8001] placeholder="The document must not 
+
+[… 614 characters left out …]
+
+n "Try a sample document" [ref_8013]
+region "Results" [ref_8014]
+ button "Findings" [ref_8015]
+ button "AI activity" [ref_8016]
+ heading "No results yet" [ref_8017]
+ generic "Each passage that breaks a rule will be listed here, with its exact quote and the reason." [ref_8018]
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+## Assistant · 12:22
+
+Everything compiles. I test the whole path: load the sample, run the check, go back to the home page with the arrow and then with the title.
+
+<details><summary><b>Action</b> · 12:22 · javascript tool</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "action": "javascript_exec",
+ "text": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst until = async (f, ms = 45000) => { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait(100); return !!f(); };\nconst btn = (re) => [...document.querySelectorAll(\"button\")].find((b) => re.test(b.textContent.trim()) || re.test(b.getAttribute(\"aria-label\") ?? \"\"));\nconst state = () => ({ home: document.body.innerText.includes(\"Drop a Word document here\"), blocks: document.querySelectorAll(\".sheet li\").length, findings: document.querySelectorAll(\".finding\").length, tab: document.querySelector('.tabs [aria-pressed=\"true\"]')?.innerText, rules: [...document.querySelectorAll(\".rules textarea\")].map((t) => t.value.slice(0, 40)), noResults: document.body.innerText.includes(\"No results yet\") });\nconst log = {};\nbtn(/^Try a sample/).click(); await wait(300); btn(/^1 page/).click(); await until(() => document.querySelector(\".sheet\"));\nlog.opened = state();\nbtn(/^Check the document/).click(); await wait(500);\nlog.busy = { title: document.querySelector(\"h1 button\").disabled, arrow: document.querySelector(\".file-bar .ghost\").disabled };\nawait until(() => btn(/^Check the document/)); await wait(500);\nlog.checked = state();\ndocument.querySelector(\".file-bar .ghost\").click(); await wait(300);\nlog.afterArrow = state();\nbtn(/^Try a sample/).click(); await wait(300); btn(/^10 pages/).click(); await until(() => document.querySelectorAll(\".sheet li\").length > 100);\nlog.reopened = state();\ndocument.querySelector(\"h1 button\").click(); await wait(300);\nlog.afterTitle = state();\nlog"
+}
+```
+
+Result:
+
+```
+{
+  "afterArrow": {
+    "blocks": 0,
+    "findings": 0,
+    "home": true,
+    "noResults": true,
+    "rules": [
+      "The document must not contain any numeri",
+      "The document must not name individual pe",
+      "The document must state a revision numbe",
+      "The document must not criticise or blame"
+    ],
+    "tab": "Findings"
+  },
+  "afterTitle": {
+    "blocks": 0,
+    "findings": 0,
+    "home": true,
+    "noResults": true,
+    "rules": [
+      "The document must not contain any price ",
+      "The document must not promise or guarant",
+      "The document must say how long the offer"
+    ],
+    "tab": "Findings"
+  },
+  "busy": {
+    "arrow": false,
+    "title": false
+  },
+  "checked": {
+    "blocks": 21,
+    "findings": 0,
+    "home": false,
+    "noResults": true,
+    "rules": [
+      "The document must not contain any numeri",
+      "The document must not name individual pe",
+      "The document must state a revision numbe",
+      "The document must not criticise or blame"
+    ],
+    "tab": "Findings"
+  },
+  "opened": {
+    "blocks": 0,
+    "findings": 0,
+    "home": true,
+    "noResults": true,
+    "rules": [
+      "The document must not contain any price ",
+      "The document must not promise or guarant",
+      "The document must say how long the offer"
+    ],
+    "tab": "Findings"
+  },
+  "reopened": {
+    "blocks": 115,
+    "findings": 0,
+    "home": false,
+    "noResults": true,
+    "rules": [
+      "The document must not contain any price ",
+      "The document must not promise or guarant",
+      "The document must say how long the offer"
+    ],
+    "tab": "Findings"
+  }
+}
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:22 · read console messages</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "onlyErrors": true
+}
+```
+
+Result:
+
+```
+No console logs.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+## Assistant · 12:23
+
+Going back works both ways and keeps the rules. But my script clicked "Check" too early: no check ran. I do this part again properly.
+
+<details><summary><b>Action</b> · 12:23 · javascript tool</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "action": "javascript_exec",
+ "text": "const wait2 = (ms) => new Promise((r) => setTimeout(r, ms));\nconst until2 = async (f, ms = 45000) => { const t = Date.now(); while (!f() && Date.now() - t < ms) await wait2(100); return !!f(); };\nconst b2 = (re) => [...document.querySelectorAll(\"button\")].find((b) => re.test(b.textContent.trim()));\nconst out = {};\nb2(/^Try a sample/).click(); await wait2(300); b2(/^1 page/).click(); await until2(() => document.querySelector(\".file-bar\")); await wait2(300);\nb2(/^Check the document/).click(); await wait2(1000);\nout.busy = { label: b2(/^Check/).textContent, title: document.querySelector(\"h1 button\").disabled, arrow: document.querySelector(\".file-bar .ghost\").disabled };\nout.finished = await until2(() => /^Check the document/.test(b2(/^Check/).textContent)); await wait2(500);\nout.results = document.querySelector(\".results\").innerText.slice(0, 120);\nout.marks = document.querySelectorAll(\"mark\").length;\nout"
+}
+```
+
+Result:
+
+```
+{
+  "busy": {
+    "arrow": true,
+    "label": "Checking the document",
+    "title": true
+  },
+  "finished": true,
+  "marks": 8,
+  "results": "Findings (9)\nAI activity\nSummary\nViolations\n8\nTo verify\n1\nRules respected\n1\nRule 1 The document must not contain any num"
+}
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:23 · computer</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "action": "screenshot"
+}
+```
+
+Result:
+
+```
+[image]
+[Image: source: ~/.claude/projects/[project]/659747fa-2dc1-4a0d-b23e-2d684b9ecd58/tool-results/mcp-Claude_Browser-blob-1798626199247-6efdar.jpg]
+Screenshot size: 859x1279
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:23 · javascript tool</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "action": "javascript_exec",
+ "text": "document.querySelector(\".file-bar .ghost\").click(); await new Promise((r) => setTimeout(r, 400)); ({ home: document.body.innerText.includes(\"Drop a Word document here\"), results: document.querySelector(\".results\").innerText.slice(0, 80), marks: document.querySelectorAll(\"mark\").length, rules: document.querySelectorAll(\".rules textarea\").length, crumb: !!document.querySelector(\".crumb\") })"
+}
+```
+
+Result:
+
+```
+{
+  "crumb": false,
+  "home": true,
+  "marks": 0,
+  "results": "Findings\nAI activity\nNo results yet\n\nEach passage that breaks a rule will be lis",
+  "rules": 4
+}
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:23 · computer</summary>
+
+```
+{
+ "tabId": "tab-2",
+ "action": "screenshot",
+ "scale": 0.5
+}
+```
+
+Result:
+
+```
+[image]
+[Image: source: ~/.claude/projects/[project]/659747fa-2dc1-4a0d-b23e-2d684b9ecd58/tool-results/mcp-Claude_Browser-blob-1798626199756-dbafin.jpg]
+Screenshot size: 430x640 0.5-scale view; coordinate frame: 859x1279.
+
+
+Tab Context:
+- Executed on tabId: tab-2
+- Available tabs:
+  • tabId tab-2: "DOCX Rule Checker" ("http://localhost:3000/")
+```
+
+</details>
+
+## Assistant · 12:23
+
+Going back to the home page works, it is blocked during a check, and the rules stay. I commit and deploy the site again. [work on preparing these conversation files omitted]
+
+<details><summary><b>Action</b> · 12:23 · preview stop</summary>
+
+```
+a4b6164e-6723-4055-9757-0606906c43dc
+```
+
+Result:
+
+```
+Server a4b6164e-6723-4055-9757-0606906c43dc stopped
+```
+
+</details>
+
+<details><summary><b>Action</b> · 12:23 · Bash · Commit the home link, deploy it to production and check that the site serves it</summary>
+
+```
+cd ~/Downloads/Business/code/ELTA; git status --short; git add README.md app; git commit -q -m "Add a way back to the home page" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"; git log --oneline | head -1; npx --yes vercel@latest deploy --prod --yes > /private/tmp/claude-501/s/457849925627/scratchpad/deploy.txt 2>&1; echo "exit $?"; grep -iE '"(status|readyState)"|error|Aliased|Production' /private/tmp/claude-501/s/457849925627/scratchpad/deploy.txt | sed -E 's/[team]?(-projects)?/[team]/g' | head -5; curl -s [address of the online app] | grep -c "Back to the home page"
+```
+
+Result:
+
+```
+M README.md
+ M app/DocumentView.tsx
+ M app/globals.css
+ M app/icons.tsx
+ M app/page.tsx
+c2b47d4 Add a way back to the home page
+exit 0
+  Production      [address of the online app]
+▲ Aliased         [address of the online app]
+  "status": "ok",
+    "productionUrl": "[address of the online app]",
+    "readyState": "READY",
+1
+```
+
+</details>
+
+> *[work on preparing these conversation files omitted]*
+
+> *[automatic summary omitted: the tool writes one when a conversation gets long, then goes on from it]*
+
+## Assistant · 12:23
+
+The site is up to date, with the way back to the home page. [work on preparing these conversation files omitted]
+
+> *[work on preparing these conversation files omitted]*
+
+## Assistant · 12:24
+
+There is a fourth conversation, in the working copy opened at 12:21. ELTA asks for all the conversations of the development: I look at what it contains. [work on preparing these conversation files omitted]
